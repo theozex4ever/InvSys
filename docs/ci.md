@@ -99,7 +99,7 @@ local-check workflow, so no hooks are installed.
 | --- | --- | --- |
 | **ruff** (curated families, see `ruff.toml`) | likely bugs, bandit security smells, blind `except`, broad `pytest.raises` | Each disabled rule has a written reason. Enabling `PT011` exposed tests that would pass on the *wrong* validation error. |
 | **ruff format** | unformatted code | No style review in PRs. The one-time reformat is in `.git-blame-ignore-revs`. |
-| **mypy --strict** on the domain core | type errors in store, ledger, bridge, ORM, import/export, backup, launchers | The core owns every inventory invariant. The Qt widget layer is excluded (PySide6 enum stubs are noisy); that list may only shrink. |
+| **mypy --strict** on the domain core | type errors in store, ledger, bridge, ORM, import/export, backup, launchers | The core owns every inventory invariant. Two native smoke probes are excluded (PySide6 enum stubs are noisy); that list may only shrink. |
 | **Lock freshness** | `scripts/lock.sh` would change a lock file | Manifest edits cannot merge without the matching lock; hand-edited locks are rejected. |
 | **pytest**, random order | a failing or order-dependent test | The seed is derived from the commit SHA, so every leg and every re-run of one commit use the same order while each new commit is shuffled differently. The header prints it; rerun locally with `--randomly-seed=<seed>`. |
 | **Failing-test annotations** | — (reporting only) | One `::error` annotation per failing test, from the JUnit report (`scripts/junit_annotations.py`). `gh run view <id>` lists them, so a red run is readable without the full log. GitHub keeps the first 10 per step; the log's short test summary has every failure. |

@@ -1,8 +1,8 @@
 # Desktop frontend roadmap
 
-The pywebview frontend is replacing the PySide6 screens one workflow at a time.
-Both applications share one `InventoryStore` and one SQLite database. The PySide6
-application stays until the frontend reaches agreed feature parity.
+The pywebview frontend is the only InvSys user interface. It replaced the PySide6
+screens one workflow at a time; #58 removes the original screens and launcher. That
+change is not accepted until the [renewed sign-off](retirement.md) is recorded.
 
 For delivered behavior, launch, and the bridge contract, see [desktop.md](desktop.md).
 The approved visual reference is [layout A](phase0-design.md).
@@ -26,8 +26,8 @@ scenario, approved workload and retirement evidence gate from tickets #39/#40.
 | 8 | Read-only BOM explorer with pan/zoom/fit delivered; subtree focus, breadcrumbs deferred | In Progress |
 | 9 | Ctrl+K Part search and original Ctrl+1–9 destinations delivered; command search deferred | In Progress |
 | 10 | Operator/theme, startup/manual backup, five CSV exports, folder access and Parts, Inventory receipt and BOM CSV imports delivered | In Progress |
-| 11 | PySide6 retirement | Not Started |
-| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; release hardening (installers, signing, publication) and #58 (retirement, renewed sign-off for changes after `ec8bc4f`, post-removal re-checks) remain | In Progress |
+| 11 | PySide6 retirement: original screens, widgets, launcher and widget tests removed (#58); renewed operator sign-off and post-removal acceptance record outstanding ([retirement.md](retirement.md)) | In Progress |
+| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; release hardening (installers, signing, publication) and #58's renewed sign-off for changes after `ec8bc4f` and post-removal acceptance record remain | In Progress |
 
 The documented [cutover, restore and rollback](cutover.md) procedure and its copied-data
 upgrade/restore rehearsal (ticket #56) are retirement gates for phase 11; their evidence
@@ -35,10 +35,10 @@ is recorded in [packaging.md](packaging.md#recorded-copied-data-upgrade-and-rest
 
 Update this table when a phase meaningfully changes.
 
-## Migration rules
+## Frontend rules
 
-- Migrate one workflow at a time, preserving tested behavior. Do not change
-  inventory rules as a side effect of a UI migration.
+- Maintain one frontend: no second UI and no compatibility layer.
+- Do not change inventory rules as a side effect of a UI change.
 - Python calculates stock, BOM structure, availability, allocation, and
   eligibility. The frontend never computes them or reads the database.
 - Add narrow bridge use cases rather than generic data or settings access.
@@ -77,18 +77,15 @@ Never silently import malformed data. Include only meaningful settings.
 
 ### 11. PySide6 retirement
 
-Before removal, classify every PySide6 capability (Dashboard, Parts, BOM,
-Receive, Ship, Move, Adjust, History, Settings, import/export, backup, keyboard
-shortcuts, lot behavior, BOM allocation) as Equivalent, Improved, Intentionally
-changed, Not required, or Missing. Remove the old views, widgets, QSS, and launch
-code only when nothing required is Missing and packaging works.
-The one exception: evidence gaps the repository owner accepted on 2026-11-05
-through the blanket sign-off of #57 stay classed Missing (rows 1 and 49, and the
-Missing portions of rows 37, 38, 47 and 48) but do not by themselves block
-removal for behavior unchanged since candidate `ec8bc4f`. Renewed sign-off for
-later observable changes, the post-removal re-checks and the retirement decision
-itself remain required
-([acceptance.md](acceptance.md#required-capability-register)).
+The original views, widgets, styling, shared UI store, launcher and widget tests are
+removed (#58); [retirement.md](retirement.md) lists the replacement coverage, the
+observable changes and the gate that remains. Evidence gaps the repository owner
+accepted on 2026-11-05 through the blanket sign-off of #57 stay classed Missing
+(rows 1 and 49, and the Missing portions of rows 37, 38, 47 and 48) and did not by
+themselves block removal for behavior unchanged since candidate `ec8bc4f`
+([acceptance.md](acceptance.md#required-capability-register)). The phase is complete
+only when the renewed sign-off for later observable changes and the post-removal
+acceptance record exist.
 
 ### 12. Hardening
 
