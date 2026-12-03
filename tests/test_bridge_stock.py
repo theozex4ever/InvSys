@@ -164,8 +164,9 @@ def test_shipment_revalidates_after_review_and_blocks_bom_and_inactive_parts(tmp
     request.update(part_number="KIT", lot_number="K1", quantity=1)
     assert bridge.stock_context("KIT")["data"]["has_bom"] is True
     before = bridge.stock_context("KIT")
-    assert "BOM" in bridge.preview_ship(request)["error"]["message"]
-    assert "BOM" in bridge.ship(request)["error"]["message"]
+    redirect = "This part has a BOM. Review it as a BOM shipment to see component lot allocations."
+    assert bridge.preview_ship(request)["error"]["message"] == redirect
+    assert bridge.ship(request)["error"]["message"] == redirect
     assert bridge.stock_context("KIT") == before
     store.set_part_active("A", False)
     before = bridge.stock_context("A")

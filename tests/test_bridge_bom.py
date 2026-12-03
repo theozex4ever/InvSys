@@ -230,3 +230,27 @@ def test_bom_custom_shipment_reference_search_includes_parent_and_consumption(bo
         "BOM_CONSUME",
         "BOM_CONSUME",
     ]
+
+
+def test_inactive_component_blocks_review_but_not_the_parents_receipt(bom):
+    store, bridge, _ = bom
+    store.set_part_active("LEAF", False)
+    blocked = bridge.preview_bom_ship(request())
+    assert blocked["error"]["code"] == "VALIDATION"
+    assert "LEAF is inactive" in blocked["error"]["message"]
+
+    received = bridge.receive(
+        dict(part_number="KIT", quantity=3, location="Stock", lot_number="NEW", operator="Pat")
+    )
+    assert received["ok"], received
+    assert received["data"]["part"]["quantity"] == 13
+    receipts = [
+        tx
+        for tx in received["data"]["transactions"]
+        if tx["tx_type"] == "RECEIVE" and tx["lot_number"] == "NEW"
+    ]
+    assert [tx["quantity_change"] for tx in receipts] == [3]
+    assert bridge.preview_bom_ship(request())["ok"] is False
+
+    store.set_part_active("LEAF", True)
+    assert bridge.preview_bom_ship(request())["data"]["plan"]["ready"] is True
