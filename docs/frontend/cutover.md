@@ -1,14 +1,17 @@
 # Cutover, restore and rollback
 
-How an existing inventory moves to the replacement desktop packages, how it is
-restored from a backup, and how to go back. Parent spec: #39; this is ticket #56.
+How an existing inventory moves to the desktop packages, how it is
+restored from a backup, and how to go back. Parent spec: #39; this is ticket #56,
+updated by #58, which removed the original application from the source tree. "Old",
+"original" and "retired" below mean that earlier release; it is not maintained or
+supported as a second application, and using it is an emergency rollback only.
 Everything here is a **closed-application procedure done by an operator** on files.
 The application has no restore feature, no database picker and never moves data: the
 database is whatever `--database` names (source launches without it keep
 `data/inventory.db` under the checkout or `INVSYS_HOME`).
 
 Nothing in the replacement changes the database schema. The pre-migration fixture was
-written by the original application as it was before the replacement existed (commit
+written by the original application as it was before the desktop frontend existed (commit
 `a03c887`, see [Last known-good release](#last-known-good-release-rehearsal)), and its
 schema is byte-identical to the one a new application creates; the tests fail if that
 ever stops being true. A migration of the presentation layer therefore has no data
@@ -30,7 +33,7 @@ conversion step, and a new bundle opens an existing inventory as it is.
   session left it. **Manual backup** (`...-manual.db`): taken from Settings. Only the
   newest 20 files are kept. Not every backup is verified: the new application's Create
   backup reopens and integrity-checks the copy and removes it if it fails, but the
-  original application's Settings backup only copies the file (falling back to a raw
+  retired application's Settings backup only copies the file (falling back to a raw
   file copy if SQLite's backup fails) and reports success, and startup backups of
   either application are not checked. [Verify a backup yourself](#verify-a-backup).
 
@@ -60,7 +63,7 @@ File size or a success message alone verifies nothing.
 Do this with the operational inventory only after the bundle for your platform has
 passed its package smoke and the upgrade rehearsal (see [evidence](#evidence)).
 
-1. **Close every InvSys program**, including the original PySide6 application. Check
+1. **Close every InvSys program**, including any copy of the retired PySide6 application. Check
    the task manager/activity monitor: a program still running holds the database.
 2. **Take and verify a backup.** Open the *current* (old) release, Settings > Create
    backup, close the program, then [verify the file](#verify-a-backup): do not rely on
@@ -159,7 +162,11 @@ Where the old release keeps its inventory depends on which release it is: the or
 application at the pinned commit has no database option and uses `data/inventory.db`
 beside its code (so point the new bundle's `--database` at that file and nothing needs
 moving); a later source checkout of the original application uses `INVSYS_HOME` or its
-default `data/` folder. Each release writes its startup and manual backups to its own
+default `data/` folder. If you ran the original application from a checkout of this
+repository, record that commit before updating the checkout and keep a separate copy
+of it (`git worktree add <folder> <commit>`); updating removes
+`inventory_visualizer.py`. The last commit on `main` that contains it is
+`542fc84349edf85294bc75be99a3578f85de5404`. Only the pinned commit is rehearsed. Each release writes its startup and manual backups to its own
 `backups/` folder, which for the pinned release is `backups/` beside `data/`, not the
 `data/backups` folder the new application uses for the same inventory. Verify the
 backups of the release you are about to use before relying on them.

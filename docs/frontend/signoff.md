@@ -13,8 +13,13 @@ not sign-off for #57.
 > `9a3cf7a`, after changes to the application since the recorded candidate (see
 > [candidate drift](#candidate-drift-since-ec8bc4f)). Carrying it over to those
 > changes, and the retirement decision, belong to #58. The original PySide6
-> application, its launcher and its tests stay until #58 decides otherwise. What
+> application, its launcher and its tests stayed until #58. What
 > the sign-off covers is listed under [what remains](#what-remains-before-retirement).
+>
+> **Later (#58):** the removal of the original application, the changes needing
+> renewed sign-off and the open gate are recorded in [retirement.md](retirement.md).
+> The rest of this page is the #57 record as written; it is not updated to the new
+> candidate, and its drift command compares against `ec8bc4f`.
 
 ## Candidate
 

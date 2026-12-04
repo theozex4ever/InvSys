@@ -1,17 +1,20 @@
 # Live desktop inventory workflows
 
-The pywebview frontend covers the dashboard, Parts catalog, Receive, standard and
+This is the InvSys desktop application, the only supported user interface. It covers
+the dashboard, Parts catalog, Receive, standard and
 nested BOM Ship, Move, Adjust Count, BOM authoring, a read-only BOM explorer, History, and Settings CSV exports/backups/Parts, Inventory receipt and BOM imports, using
-[approved layout A](phase0-design.md). The
-original PySide6 application remains available for every other workflow. See the
-[frontend roadmap](roadmap.md) for remaining phases.
+[approved layout A](phase0-design.md). See the
+[frontend roadmap](roadmap.md) for remaining phases and
+[retirement of the original UI](retirement.md) for what #58 removed and what
+acceptance it still needs.
 
 Use the [migration acceptance baseline](acceptance.md) for disposable workflow
 and large-workload inventories, capability classifications and retirement gates.
 
 ## Launch
 
-Install Python dependencies in your environment and build the frontend:
+Install Python dependencies (Python 3.12+) in your environment and build the frontend
+(Node 22+, 22.12+ on the 22.x line):
 
 ```bash
 pip install -r requirements-desktop.txt
@@ -20,16 +23,28 @@ npm run build --prefix frontend
 python inventory_desktop.py
 ```
 
-The Qt backend needs PySide6 with Qt WebEngine, QtPy, a graphical desktop, and the
+That is the source install. For machines without Python or Node, build a
+[standalone bundle](packaging.md).
+
+The Qt backend (the `requirements-desktop.txt` dependencies) needs PySide6 with Qt WebEngine, QtPy, a graphical desktop, and the
 platform's Qt runtime libraries. Linux requires a working X11/Wayland display;
 this launcher is not an offscreen browser. Tested here with Python 3.14, pywebview
 6.2.1, QtPy 2.4.3, and the installed PySide6 WebEngine. Frontend dependencies follow
 the npm lockfile (Vite, strict TypeScript, lucide; no framework).
 
-Normal source launch uses the existing `data/inventory.db`, `backups/`, and
-`logs/` paths. Startup backs up an existing database before opening InventoryStore,
-with the existing retention policy. The original `python inventory_visualizer.py`
-launcher remains available for all inventory operations.
+## Data selection
+
+Normal source launch uses `data/inventory.db`, `backups/`, `exports/` and `logs/`
+under the checkout, or under `INVSYS_HOME` when it is set: the same locations the
+retired application used. `--database <file>` selects another inventory and keeps its
+backups, exports and logs beside that file. A packaged launch
+[requires it](packaging.md#data-selection). Nothing is moved, copied or picked
+automatically. Startup backs up an existing database before opening InventoryStore,
+with the existing retention policy.
+
+Utilities (backups, CSV export and import, folder access) are in
+[Settings](#settings-csv-exports-backups-and-folders); restore and rollback are
+[closed-application procedures](#restore-and-rollback-closed-app-only).
 
 Review with an explicit disposable database:
 
@@ -39,7 +54,7 @@ python inventory_desktop.py --database /tmp/invsys-smoke/inventory.db --smoke-ch
 ```
 
 An explicit database keeps backups, exports and `logs/desktop.log` beside that database.
-Importing the bridge does not initialize the original application's shared store.
+Importing the bridge opens no database; the launcher owns the store.
 The smoke command saves operator `Desktop smoke`, creates `DESKTOP-SMOKE` if
 absent, inspects its drawer, receives lots, ships standard stock, and exercises
 drafts, repeat entry, shortages, duplicate clicks, and lost-response reconciliation.
@@ -154,14 +169,14 @@ Deferred workflows are identified in the shell and drawer (see
 [below](#deferred-workflows)). Dashboard activity opens the exact immutable
 History record using its existing database transaction ID.
 
-Keyboard destinations keep the original application's numbering: Ctrl+1 Dashboard,
+Keyboard destinations are Ctrl+1 Dashboard,
 2 Parts, 3 BOM, 4 Receive, 5 Ship, 6 Move, 7 History, 8 Settings and 9 Adjust (Cmd on
 macOS). Ctrl+K opens Parts search. Shortcuts work from any field, are ignored while
 a dialog is open, and keep drafts, filters and selections like the sidebar. After
 the page loads they focus its primary input: the first Needs-attention Part, catalog
 search, BOM parent, the Part of Receive/Ship/Move/Adjust, History search, or the page
 heading for Settings and for a locked form. The sidebar shows each shortcut and exposes it through `aria-keyshortcuts`;
-the BOM explorer, which the original lacked, has no number. Sidebar clicks keep
+the BOM explorer has no number. Sidebar clicks keep
 focus on the navigation button, so keyboard users can continue through it.
 
 The bridge exposes dashboard, preferences, save operator/theme, locations,
@@ -208,8 +223,7 @@ the page in the status region. History text search keeps the same Unicode case
 folding; ASCII values use SQLite's identical ASCII fold as a fast path.
 
 The read snapshot does not reserve stock or authorize a later shipment; mutations
-still validate at submission. The original PySide6 screens retain their existing
-read paths. No schema or inventory rules changed.
+still validate at submission. No schema or inventory rules changed.
 
 ## BOM explorer
 
@@ -391,7 +405,7 @@ legacy fields such as `barcode` produce warnings. Stock and History stay intact.
 Every CSV import kind rejects ambiguous structure instead of guessing:
 duplicate column names (after trimming and case folding), values beyond the named
 columns (for example an unquoted comma inside `1,000`) and malformed quoting are
-errors, in both applications.
+errors.
 
 Confirm the reviewed catalog changes using the checkbox, then **Commit Parts
 import**. Python rereads the selected file, rejects changed bytes, validates again,
@@ -428,9 +442,8 @@ errors when the Part is missing or inactive, the Location is missing, the Lot is
 blank, the quantity is not a whole number from 1 to 2147483647, or a
 Part/Location/Lot repeats in the file. Other columns, such as `description` or
 `operator` from an Inventory export, produce warnings and are not imported.
-The quantity limit matches desktop Receive. It also applies to the original
-application's Settings import, which previously accepted larger values: an
-intentional compatibility restriction.
+The quantity limit matches Receive. The retired application's import once accepted
+larger values: an intentional compatibility restriction.
 
 Confirm the receipts using the checkbox, then **Commit Inventory import**; an
 operator name is required and attributes every receipt. Python rereads the file,
@@ -509,7 +522,8 @@ There is no in-app restore. [Cutover, restore and rollback](cutover.md) is the
 complete, rehearsed procedure (cutover checklist, failure behaviour, rollback and
 ledger reconciliation). The short form:
 
-1. Close the application (and the original application) so nothing holds the database.
+1. Close every InvSys program (including any retired release still installed) so nothing
+   holds the database.
 2. In the folder holding the database (`data/` for source launch, or the folder of the
    `--database` file), move `inventory.db` **and** any `inventory.db-wal` and
    `inventory.db-shm` files to a safe place outside it. Keep them; moving them away
@@ -529,8 +543,8 @@ displaced database files back together.
 
 ## Deferred workflows
 
-The shell directs operators to the original application for
-location administration. Backup restoration requires closing the app as described above.
+There is no location administration (the retired application had none either).
+Backup restoration requires closing the app as described above.
 Global search is part search only.
 
 Not yet validated: installers on any platform (Linux/Windows/macOS automated package

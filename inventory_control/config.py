@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 
-APP_NAME = "Inventory Control MVP"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # INVSYS_HOME relocates the operational data, backups, exports and logs as a unit.
 # The test suite points it at a throwaway directory so no test can open the real

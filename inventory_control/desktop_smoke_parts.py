@@ -440,3 +440,72 @@ def check_part_creation_recovery(window: Any, wait: Any) -> str:
         flush=True,
     )
     return created
+
+
+def check_stock_eligibility(window: Any, wait: Any) -> None:
+    """Move offers only positive-stock Lots; stock pages block an inactive Part."""
+    run = window.evaluate_js
+
+    def require(script: str, label: str) -> None:
+        if not run(script):
+            raise RuntimeError(f"Stock eligibility smoke failed: {label}")
+
+    def set_active(active: bool) -> None:
+        run(f"""
+            window.smokeGate = null;
+            window.pywebview.api.set_part_active({{part_number:'DESKTOP-GATE', active:{str(active).lower()}, confirm_stock:true}}).then(r => {{ window.smokeGate = r; }});
+        """)
+        wait("window.smokeGate")
+        require("window.smokeGate.ok", "set active state")
+
+    def select(page: str) -> None:
+        run("document.querySelector('[data-page=dashboard]').click()")
+        run(f"document.querySelector('[data-page={page}]').click()")
+        # A completed shipment keeps its form locked until the operator starts another.
+        run(f"document.querySelector('#{page}-result [data-another]')?.click()")
+        wait(
+            f"!document.querySelector('#{page}-part_number').disabled && !!document.querySelector('#{page}-part_number option[value=DESKTOP-GATE]')"
+        )
+        run(
+            f"document.querySelector('#{page}-part_number').value='DESKTOP-GATE'; document.querySelector('#{page}-part_number').dispatchEvent(new Event('change'))"
+        )
+
+    run("""
+        window.smokeGateReady = null;
+        (async () => {
+            const api = window.pywebview.api;
+            if (!(await api.part_detail('DESKTOP-GATE')).ok) {
+                await api.create_part({part_number:'DESKTOP-GATE', description:'Stock eligibility smoke', minimum_quantity:0, location:'Stock'});
+                for (const [lot, quantity] of [['GATE-A', 2], ['GATE-ZERO', 1]]) {
+                    await api.receive({part_number:'DESKTOP-GATE', quantity, location:'Stock', lot_number:lot, operator:'Desktop smoke', reference:'', notes:''});
+                }
+                await api.adjust_count({part_number:'DESKTOP-GATE', location:'Stock', lot_number:'GATE-ZERO', counted:0, expected:1, operator:'Desktop smoke', reason:'Zero-stock Lot', confirmed:false});
+            }
+            await api.set_part_active({part_number:'DESKTOP-GATE', active:true});
+            window.smokeGateReady = await api.part_detail('DESKTOP-GATE');
+        })();
+    """)
+    wait("window.smokeGateReady")
+    require(
+        "window.smokeGateReady.data.balances.some(b => b.lot_number === 'GATE-ZERO' && b.quantity === 0)",
+        "zero-stock Lot setup",
+    )
+    select("move")
+    wait("!!document.querySelector('#move-lot_number option[value=GATE-A]')")
+    require(
+        "!document.querySelector('#move-lot_number option[value=GATE-ZERO]')",
+        "Move omits the zero-stock Lot",
+    )
+
+    set_active(False)
+    for page in ("receive", "ship", "move"):
+        select(page)
+        wait(
+            f"document.querySelector('#{page}-review').textContent.includes('This part is inactive. Reactivate it from its details on the Parts page.')"
+        )
+        require(
+            f"document.querySelector('#{page}-submit').disabled", f"{page} blocks inactive Part"
+        )
+    set_active(True)
+    run("document.querySelector('[data-page=dashboard]').click()")
+    print("Desktop smoke: positive-stock Move Lots and inactive-Part gating passed.", flush=True)

@@ -221,6 +221,11 @@ before the store opens. Source launches keep their defaults (`data/inventory.db`
 `INVSYS_HOME`). Nothing in the bundle opens a socket: the assets load over
 `file://` and the smoke fails if pywebview starts an HTTP server.
 
+Upgrading, restoring a backup and going back to an earlier build are
+closed-application procedures: see [cutover, restore and rollback](cutover.md).
+This bundle and the source launch are the same application; there is no other
+supported frontend ([retirement record](retirement.md)).
+
 Readable failures (exit status, no traceback, nothing written to a failed
 location):
 
