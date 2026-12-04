@@ -4,8 +4,8 @@ Ticket #58 (parent #39, which this record does not edit or close).
 
 > **Status: removal implemented, not accepted.** The code is gone from the candidate,
 > but the owner has **not** signed off the observable changes below. Authorizing the
-> implementation work is not operator acceptance. Story 50 of the
-> [register](acceptance.md#required-capability-register) stays **Missing**, and the
+> implementation work is not operator acceptance. Stories 1 and 50 of the
+> [register](acceptance.md#required-capability-register) stay **Missing**, and the
 > change must not merge until the sign-off record below is filled in by a person.
 > Nothing here publishes a release or cuts over operational inventory.
 
@@ -73,7 +73,7 @@ behaviour unchanged since candidate `ec8bc4f`. These are not covered:
 
 Dependency updates since `ec8bc4f` (PRs #89, #90, #101) change the build inputs
 and packaged assets without an intended behaviour change; the automated and package
-checks must be repeated on the candidate for that reason.
+checks had to be repeated for that reason ([record below](#post-removal-run)).
 
 **Difference to judge before the fallback goes.** The original Part selectors
 accepted typing and matched any part of a number or description. The frontend's
@@ -86,27 +86,117 @@ it or ask for a follow-up ticket.
 
 ## Candidate and automated evidence
 
-The candidate is the latest commit of the #58 change that touches application or
-build inputs. This command must print nothing between the commit that was accepted
-and any later commit offered as the same candidate:
+### Candidate identity
+
+| Commit | Role |
+| --- | --- |
+| `96334d4c02d43bd63e91503b382b90a74affe20a` | The removal. Last commit that changes application, build or test code |
+| `118dbbfbef926485f18f110129e00e0a68f9a6a4` | **Tested commit**: a documentation-only descendant of `96334d4`. Every `bundle-manifest.json` below names it, with `uncommitted_changes: false` |
+| Later documentation commits, including the one adding this record | Not built or named by any record here |
+
+A later commit is offered as the same candidate only while this command prints
+nothing. It printed nothing between `96334d4` and `118dbbf`.
 
 ```bash
-git diff --stat <candidate> HEAD -- \
+git diff --stat 118dbbfbef926485f18f110129e00e0a68f9a6a4 HEAD -- \
   inventory_control frontend inventory_desktop.py \
   requirements-package.txt requirements-package.lock.txt requirements.lock.txt \
   requirements-desktop.txt scripts .github pyproject.toml tests/fixtures
 ```
 
-CI repeats everything on Windows, Linux and macOS for each pushed commit: static
-checks, the five OS/Python test legs, frontend build, desktop smoke, package build,
-the twice-run package smoke, the copied-data upgrade rehearsal and the performance
-run, all on disposable inventories. A pull-request run builds GitHub's integration
-merge commit; a `workflow_dispatch` run of the branch names the candidate commit
-itself in each `bundle-manifest.json`. No post-removal result is recorded in this
-repository yet: record the run link, commit and `package-evidence-*` records after a
-green run. CI artifacts expire (Linux and Windows archives after one day, the macOS
-archive after seven, evidence after 90 days). For a later operator session, build
-the candidate commit with [packaging.md](packaging.md#build).
+While it does, this record stands: a documentation-only commit does not need to be
+recorded again for its own CI run. If it prints anything, repeat the affected checks
+and add a new record. The pull request's required checks still have to be green on
+its latest commit; GitHub holds that result.
+
+### Post-removal run
+
+[CI run 47160118340](https://github.com/theozex4ever/InvSys/actions/runs/47160118340),
+a `workflow_dispatch` of the branch at the tested commit, one attempt, 2026-12-03.
+Python static analysis, the five OS/Python test legs, Frontend build, Desktop E2E
+native smoke, Package build on three platforms, Package smoke, upgrade and
+performance on three platforms (nine jobs), Workflow lint, Dependency audit and
+**CI gate** all succeeded. Dependency review was skipped (pull-request only).
+
+For the same branch head, the pull-request
+[CI run 47159937490](https://github.com/theozex4ever/InvSys/actions/runs/47159937490)
+(including Dependency review) and
+[CodeQL run 47159937657](https://github.com/theozex4ever/InvSys/actions/runs/47159937657)
+succeeded. A pull-request run builds GitHub's integration merge commit, so none of
+its package records is retained here.
+
+[`evidence/candidate-118dbbf/`](evidence/candidate-118dbbf/) holds the nine JSON
+records from the dispatch run's `package-evidence-*` artifacts, byte for byte, and
+[`SHA256SUMS`](evidence/candidate-118dbbf/SHA256SUMS) for them and the three
+archives. From inside that directory, `sha256sum -c --ignore-missing SHA256SUMS`
+checks the JSON files. No automated test reads this directory
+(`tests/test_candidate_evidence.py` covers only `ec8bc4f`).
+
+| | Linux | Windows | macOS |
+| --- | --- | --- | --- |
+| Runner | `ubuntu-24.04`, Ubuntu 24.04.5, x86_64, Python 3.12.16 | `windows-2025`, Windows 10.0.26100 Server, AMD64, Python 3.12.10 | `macos-15`, macOS 15.8.2, Apple M1 virtual, arm64, Python 3.12.10 |
+| Jobs | [smoke](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110560), [upgrade](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110807), [performance](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110592) | [smoke](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110709), [upgrade](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110862), [performance](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110778) | [smoke](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110593), [upgrade](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110785), [performance](https://github.com/theozex4ever/InvSys/actions/runs/47160118340/job/144454110742) |
+| Records | [smoke](evidence/candidate-118dbbf/package-linux.json), [upgrade](evidence/candidate-118dbbf/upgrade-linux.json), [performance](evidence/candidate-118dbbf/performance-linux.json) | [smoke](evidence/candidate-118dbbf/package-windows.json), [upgrade](evidence/candidate-118dbbf/upgrade-windows.json), [performance](evidence/candidate-118dbbf/performance-windows.json) | [smoke](evidence/candidate-118dbbf/package-macos.json), [upgrade](evidence/candidate-118dbbf/upgrade-macos.json), [performance](evidence/candidate-118dbbf/performance-macos.json) |
+| Archive | `invsys-desktop-linux-x86_64.tar.gz` | `invsys-desktop-win32-amd64.zip` | `invsys-desktop-darwin-arm64.tar.gz` |
+| Archive SHA-256 | `b308a8cbc831b8cd716b35479a7b65046d0c06108082c9f0552296afa492970b` | `cd6533327a04a3781bab4c3068999cabd49c40b73a70011928f1f9939dcaa2ca` | `23b8537e9b83ddd7068b00b8cdaa5d300797ee4bcbc1d80dec19a9b9d4fc8a6e` |
+| Bundle | 3,063 files, 634,379,965 B | 3,026 files, 593,982,136 B | 3,314 files, 534,954,050 B |
+| Smoke | passed; runs exit 0 / 0 (81.7 / 80.5 s); six failure checks passed | passed; exit 0 / 0 (127.4 / 117.6 s); seven, including an unmapped drive | passed; exit 0 / 0 (108.1 / 110.8 s); six |
+| Network | empty network namespace | outbound blocked by firewall for the launcher and `QtWebEngineProcess.exe` | **not isolated** |
+| Upgrade rehearsal | nine of nine steps passed | nine of nine | nine of nine |
+| Performance | passed; 29 steps, none failed or missing | same | same |
+
+The archive digests are of the archive files themselves, not of the ZIP that GitHub
+wraps around an artifact (the digest the artifacts API reports). All three package
+jobs on a platform recorded the same value, and the archives downloaded from the run
+on 2026-12-03 hashed to it again. Asset digests are identical across the three
+platforms, and each smoke record verified them against the run's `frontend-dist`.
+
+- **Smoke:** the second run's startup backup held the first run's 45 ledger rows;
+  SQLite integrity was `ok` after both. The macOS bundle's ad-hoc seal verified and
+  Gatekeeper rejected it, as expected for an unsigned build.
+- **Upgrade:** fixture SHA-256
+  `3dac3ae7e53c9f38a525ae89c828bbc433ab38d9fb905a727763a455ec188a9d`, rollback to the
+  source tree of pinned commit `a03c887dd76056695f81e55d0ff1cac4315ee444`; ten restore
+  failure probes per platform passed, one of them marked not applicable on each.
+
+Performance, median / slowest of five measured repeats in milliseconds (selected
+steps; the records have all 29):
+
+| Step | Limit | Linux | Windows | macOS |
+| --- | ---: | ---: | ---: | ---: |
+| `P01.search` | 2,000 | 412 / 452 | 495 / 657 | 428 / 477 |
+| `P01.sort` | 2,000 | 315 / 329 | 375 / 387 | 366 / 403 |
+| `P02.search` | 2,000 | 360 / 378 | 782 / 793 | 491 / 639 |
+| `P02.open_record` | 2,000 | 160 / 280 | 927 / 930 | 76 / 90 |
+| `P03.open_ship` | 2,000 | 727 / 740 | 966 / 1,144 | 726 / 810 |
+| `P03.review_standard` | 2,000 | 244 / 296 | 566 / 688 | 371 / 526 |
+| `P03.review_kit` | 2,000 | 258 / 381 | 599 / 615 | 359 / 451 |
+| `P03.review_root` | 2,000 | 653 / 771 | 1,351 / 1,441 | 801 / 994 |
+| `P04.explore` | 5,000 | 627 / 636 | 1,290 / 1,391 | 599 / 641 |
+| `P04.labels` | 2,000 | 141 / 160 | 503 / 517 | 202 / 261 |
+| `P05.launch` | 10,000 | 1,472 / 1,539 | 2,000 / 2,453 | 1,738 / 2,211 |
+
+These are scripted results on shared virtual machines, not operator observations.
+
+**No production writes.** Every job ran on a GitHub-hosted runner against disposable
+inventories (smoke data, a copy of the committed fixture, a generated performance
+fixture). The smoke records pass `no_writes_outside_selected_inventory` and the
+upgrade records pass `nothing-written-outside-the-selected-inventory`; the
+performance records carry no separate confinement check. Nothing was published
+and no operational inventory was involved.
+
+**Contents of the retained files.** The nine records were inspected before check-in:
+a search for email addresses, credential patterns and personal account names found no
+address or credential; the only name match is the application's public bundle
+identifier, `io.github.theozex4ever.invsys`, in the macOS smoke record. They do contain hosted-runner paths and account names (`runner`,
+`runneradmin`), machine descriptions and synthetic test values. Bundles, databases,
+screenshots and logs are not checked in.
+
+**Retention.** The run's evidence artifacts, with captures and logs, expire on
+2027-03-03. The `package-archive-*` artifacts expire on 2026-12-04, and
+`macos-standalone-bundle` (the same macOS archive) on 2026-12-10. After that, build
+the tested commit with [packaging.md](packaging.md#build) and record the new
+archive's own SHA-256; it is not the archive tested above.
 
 ## Operator checklist
 
@@ -120,8 +210,11 @@ inventory, never operational data. None of these is checked until a person repor
       on the native smoke if the operator accepts that explicitly)
 - [ ] Inactive Part notice on Receive, Ship and Move is understandable, and
       reactivation from Parts works
-- [ ] Daily workflows are complete without the original application, including
-      finding a Part for Receive, Ship, Move and Adjust
+- [ ] Daily workflows are complete without the original application
+- [ ] Finding a Part is acceptable, or a follow-up ticket is requested: the original
+      Part selectors matched typed substrings; Receive, Ship, Move and Adjust have
+      closed lists, and substring search is on the Parts page, whose Part details
+      open those workflows with the Part selected
 - [ ] BOM rejection message accepted (it is reached only through a race or the API;
       `test_bridge_stock.py` asserts it)
 - [ ] Unresolved objections listed, or stated as none
@@ -139,10 +232,9 @@ inventory, never operational data. None of these is checked until a person repor
 
 ## What still blocks acceptance
 
-1. Renewed owner or designated-operator sign-off for the changes above.
-2. A green CI run on the candidate, recorded here with its three-platform package,
-   upgrade and performance evidence.
-3. After both: update story 50, and story 1, in the register, and the roadmap.
+1. Renewed owner or designated-operator sign-off for the changes above. The
+   [post-removal automated record](#post-removal-run) does not stand in for it.
+2. After it: reclassify stories 1 and 50 in the register, and update the roadmap.
 
 Still not established, as in the [#57 record](signoff.md#what-remains-before-retirement):
 a human screen-reader session, operator-designated workstation timings, an

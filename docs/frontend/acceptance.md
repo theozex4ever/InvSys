@@ -24,13 +24,13 @@ retirement, with one exception: evidence gaps the repository owner accepted on
 keep their class here and are **owner-accepted without a recorded observation**;
 they do not by themselves block #58 for behavior unchanged since candidate
 `ec8bc4f`. Still outstanding are #58's own obligations: renewed sign-off for
-observable changes after `ec8bc4f` (PR #93, upcoming #91), the post-removal
-re-checks, and row 50. API regression coverage does not establish operator/package
-acceptance.
+observable changes after `ec8bc4f` (PR #93, upcoming #91) and row 50. The
+post-removal automated re-checks are [recorded](retirement.md#post-removal-run).
+API regression coverage does not establish operator/package acceptance.
 
 | Stories | Original capability / required outcome | Classification at freeze | Replacement evidence / outstanding work |
 | --- | --- | --- | --- |
-| 1 | Complete inventory work in one application | Missing | The #58 candidate removes the original application; renewed sign-off and the post-removal record are outstanding ([retirement.md](retirement.md)) |
+| 1 | Complete inventory work in one application | Missing | The #58 candidate removes the original application; post-removal automated evidence is [recorded](retirement.md#post-removal-run); renewed operator sign-off is outstanding |
 | 2 | Dashboard active counts, Low stock, recent activity | Equivalent | `test_bridge_reads.py`; native dashboard smoke |
 | 3 | Contextual Dashboard actions and selected Part | Improved | Dashboard Receive/low-stock/activity links and drawer Receive, Ship, Move, Adjust, History and Edit actions open the selected Part; native smoke returns from contextual Move to preserved catalog filters, sort and selection (#51) |
 | 4 | Parts search, active/inactive/Low stock filters, numeric sorting | Equivalent | Bridge reads and native catalog smoke |
@@ -79,7 +79,7 @@ acceptance.
 | 47 | Approved workloads meet response limits | Partial | Measured on the frozen bundles of the hosted Linux/Windows/macOS runners and one local Linux machine, every measured repeat within its limit: [performance.md](performance.md). Not measured on operator-designated workstations; operator judgement of responsiveness is Missing, owner-accepted by the blanket #57 sign-off of 2026-11-05 without a recorded observation; candidate `ec8bc4f` measured on all three hosted runners, every repeat within its limit ([signoff.md](signoff.md#candidate-performance)) |
 | 48 | Copied-data upgrade and restart | Mixed | Rehearsal automated (#56): a pre-migration fixture written by the original application at pinned commit `a03c887` (the last commit before the desktop frontend) copied, opened by the replacement, restarted and reopened after restore with every pre-existing record, component snapshot and the schema unchanged. Retained results: all three CI platforms passed at `73b6d0f` with the historical-code fixture ([packaging.md](packaging.md#recorded-copied-data-upgrade-and-restore-evidence)). **Missing:** a database copied from an operator's real historical inventory (none is in the repository); owner-accepted by the blanket #57 sign-off of 2026-11-05 without a recorded observation |
 | 49 | Operator sign-off and all-platform acceptance | Missing; owner-accepted (2026-11-05) | Evidence record below and [signoff.md](signoff.md): candidate-specific package, upgrade and performance evidence retained for all three platforms. On 2026-11-05 the repository owner signed off on #57 ("on issue 57 I sign-off. Its ok. go ahead", given in an agent chat session, not a GitHub comment) as a blanket statement with no itemized observations, while `main` was at `9a3cf7a`, after changes since candidate `ec8bc4f`. The class is not changed to Equivalent: no human accessibility review or workstation observation is recorded. Carrying the sign-off over to those changes is #58 |
-| 50 | Remove old screens/launcher/tests/docs after acceptance | Missing | Not owner-accepted by #57. The removal is implemented in the #58 candidate with [replacement coverage](retirement.md#replacement-coverage-for-removed-widget-tests), but the story is not complete: renewed sign-off for observable changes after `ec8bc4f` and the post-removal acceptance record are outstanding ([retirement.md](retirement.md#what-still-blocks-acceptance)) |
+| 50 | Remove old screens/launcher/tests/docs after acceptance | Missing | Not owner-accepted by #57. The removal is implemented in the #58 candidate with [replacement coverage](retirement.md#replacement-coverage-for-removed-widget-tests), and post-removal automated evidence is [recorded](retirement.md#post-removal-run), but the story is not complete: renewed sign-off for observable changes after `ec8bc4f` is outstanding ([retirement.md](retirement.md#what-still-blocks-acceptance)) |
 
 ## Original interaction contract
 

@@ -26,8 +26,8 @@ scenario, approved workload and retirement evidence gate from tickets #39/#40.
 | 8 | Read-only BOM explorer with pan/zoom/fit delivered; subtree focus, breadcrumbs deferred | In Progress |
 | 9 | Ctrl+K Part search and original Ctrl+1–9 destinations delivered; command search deferred | In Progress |
 | 10 | Operator/theme, startup/manual backup, five CSV exports, folder access and Parts, Inventory receipt and BOM CSV imports delivered | In Progress |
-| 11 | PySide6 retirement: original screens, widgets, launcher and widget tests removed (#58); renewed operator sign-off and post-removal acceptance record outstanding ([retirement.md](retirement.md)) | In Progress |
-| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; release hardening (installers, signing, publication) and #58's renewed sign-off for changes after `ec8bc4f` and post-removal acceptance record remain | In Progress |
+| 11 | PySide6 retirement: original screens, widgets, launcher and widget tests removed (#58); post-removal automated evidence recorded, renewed operator sign-off outstanding ([retirement.md](retirement.md)) | In Progress |
+| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; release hardening (installers, signing, publication) and #58's renewed sign-off for changes after `ec8bc4f` remains | In Progress |
 
 The documented [cutover, restore and rollback](cutover.md) procedure and its copied-data
 upgrade/restore rehearsal (ticket #56) are retirement gates for phase 11; their evidence
@@ -84,8 +84,8 @@ accepted on 2026-11-05 through the blanket sign-off of #57 stay classed Missing
 (rows 1 and 49, and the Missing portions of rows 37, 38, 47 and 48) and did not by
 themselves block removal for behavior unchanged since candidate `ec8bc4f`
 ([acceptance.md](acceptance.md#required-capability-register)). The phase is complete
-only when the renewed sign-off for later observable changes and the post-removal
-acceptance record exist.
+only when the renewed sign-off for later observable changes exists; the
+post-removal automated record is in [retirement.md](retirement.md#post-removal-run).
 
 ### 12. Hardening
 
