@@ -8,13 +8,19 @@ launch, scope, the bridge contract, and recovery behavior.
 ```bash
 npm ci
 npm run check
+npm test
 npm run build
 ```
 
-`npm run build` checks types and then builds the assets. CI runs `npm run check`
-and `npm run build:assets` as separate steps. The project requires Node 22+;
-use Node 22.12+ on the 22.x line to satisfy the locked Vite release. CI uses
-Node 22. No frontend test runner is installed.
+`npm run build` checks types and then builds the assets. CI runs `npm run check`,
+`npm test` and `npm run build:assets` as separate steps. The project requires Node
+22+; use Node 22.12+ on the 22.x line to satisfy the locked Vite release, and 22.18+
+for `npm test`. CI uses Node 22.
+
+`npm test` runs `tests/*.test.ts` with Node's built-in runner and type stripping, so
+only modules without DOM or bundler dependencies are tested there. `tsconfig.node.json`
+type-checks them and the Vite config with Node types and no DOM; `tsconfig.json`
+checks the page code without Node globals.
 
 `npm run dev` serves the UI, but a normal browser has no Python bridge, so it
 deliberately shows an unavailable-connection state. Use the desktop launcher from
@@ -30,6 +36,10 @@ server or build plugin. All icons and styles are bundled locally.
 - `src/bridge.ts`: strict use-case client and response DTOs. Waits for
   `pywebviewready` and reports a timeout with a reconnect action. Never falls
   back to fixture data or retries mutations.
+- `src/mutationRecovery.ts`: when a mutating workflow may read, submit, reconcile and
+  unlock. No DOM and no imports; the page passes its transport calls and draws the
+  locks. Used by `src/move.ts`.
+- `src/move.ts`: Move draft, review and uncertain submission reconciliation.
 - `src/main.ts`: shell, Ctrl+1–9/Ctrl+K navigation, dashboard, Parts catalog and drawer, dialogs, theme.
 - `src/partEdit.ts`: Part editing, deactivate/reactivate, discard confirmation, and
   uncertain-save reconciliation inside the Part drawer.

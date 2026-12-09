@@ -112,7 +112,8 @@ decision. That decision (issue #91) is an explicit, **temporary** raise of the
 `app.js` budget to 35,000 B (CSS and HTML unchanged). The room is for the operator-name
 fixes in Adjust and Receive and for migrating the stock workflows to one Mutation
 recovery module; at that issue's checkpoint the budget is lowered to the measured size
-plus a small margin.
+plus a small margin. The module and Move's migration took `app.js` from 34,050 B to
+34,975 B gzip, **25 B under the budget**.
 
 ## Standalone bundle
 
@@ -255,10 +256,13 @@ and no writes; a review never reserves stock, so a stale confirmation is
 rejected at submission and availability is re-read.
 
 Drafts survive navigation and availability refreshes on return. Duplicate
-submissions are blocked while a request is pending. An ambiguous transport or
-internal failure locks the draft until the operator reads current stock and audit
-records and states whether the move completed; a failed recovery read keeps the
-lock. After confirmed success the dashboard, Parts, and History reload.
+submissions are blocked while a request is pending. An Uncertain outcome (a lost
+response, an internal error, or any failure without a response code) locks the
+draft and disables Refresh availability until the operator reads current stock and
+audit records and states whether the move completed; a failed recovery read keeps
+the lock, and opening Move from a Part meanwhile says why it is locked. These locks
+come from `frontend/src/mutationRecovery.ts`. After confirmed success the dashboard,
+Parts, and History reload.
 
 ## Drafts and uncertain submissions
 
