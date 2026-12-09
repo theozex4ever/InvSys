@@ -148,8 +148,8 @@ jobs:
           # at the minimum supported Python.
           - os: windows-2025
             python: "3.12"
-          - os: macos-15
-            python: "3.12"
+          # macOS legs are paused (slow, hosted-runner capacity queues); the
+          # macOS-only steps below stay in place for re-enabling.
     env:
       QT_QPA_PLATFORM: offscreen
       # Coverage is measured on one leg only. Python 3.14 traces branches with
@@ -381,8 +381,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-          # Apple silicon; the bundle targets the runner's architecture only.
-          - os: macos-15
+          # macOS (macos-15, Apple silicon) is paused; see python-tests.
           - os: windows-2025
     steps:
       - name: Check out source
@@ -466,15 +465,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        # macOS (macos-15, bundle invsys-desktop.app) is paused; its steps remain.
+        os: [ubuntu-24.04, windows-2025]
         check: [smoke, upgrade, performance]
         # Includes augment every check on the matching OS.
         include:
           - os: ubuntu-24.04
             bundle: invsys-desktop
-          # Apple silicon; the bundle targets the runner's architecture only.
-          - os: macos-15
-            bundle: invsys-desktop.app
           - os: windows-2025
             bundle: invsys-desktop
     env:
