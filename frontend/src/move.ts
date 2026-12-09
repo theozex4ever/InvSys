@@ -9,7 +9,7 @@ type API = Awaited<ReturnType<typeof ready>>;
 // keeps one request at a time and locks the form after an Uncertain outcome until Reconciliation.
 export function moveWorkflow(getAPI: () => API, operator: () => string, changed: () => Promise<void>, toast: (text: string, summary?: string) => void) {
   // `before` counts the Part's audit records at review, so Reconciliation can show the newer ones.
-  const flow = recovery<{ request: MoveRequest; before: number }>({ draw: lock, operator, reread: () => { void refresh(); }, explain: () => {} });
+  const flow = recovery<{ request: MoveRequest; before: number }>({ draw: lock, operator, reread: () => { void refresh(); }, explain: () => feedback('Verify the uncertain move before starting another.', true) });
   const blocked = () => isBusy(flow.state) || isUncertain(flow.state);
   let context: StockContext | null = null;
   let preview: MovePreview | null = null;
@@ -180,7 +180,7 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
   }
   return {
     async open(number?: string) {
-      flow.enter();
+      flow.enter(!!number);
       if (dialog().open && !isBusy(flow.state)) dialog().close();
       preview = null;
       if (blocked()) return;
