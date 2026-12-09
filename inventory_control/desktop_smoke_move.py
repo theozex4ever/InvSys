@@ -107,7 +107,7 @@ def check_move(window: Any, wait: Any) -> None:
     wait("!document.querySelector('#move-recovery').hidden")
     run("window.pywebview.api.move = window.moveReal")
     require(
-        "document.querySelector('#move-error').textContent.includes('Completion is uncertain') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').disabled && document.querySelector('#move-quantity').value === '2'",
+        "document.querySelector('#move-error').textContent.includes('Completion is uncertain') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').disabled && document.querySelector('#move-quantity').value === '2' && document.querySelector('#move-refresh').disabled",
         "ambiguous result locks and preserves the draft",
     )
     run("""

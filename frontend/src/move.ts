@@ -59,11 +59,10 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
   };
 
   function lock() {
-    const busy = isBusy(flow.state);
     form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(element => { element.disabled = blocked(); });
     control<HTMLButtonElement>('submit').disabled = blocked() || !context || !context.part.active;
-    control<HTMLButtonElement>('refresh').disabled = busy;
-    control<HTMLButtonElement>('confirm-submit').disabled = control<HTMLButtonElement>('cancel').disabled = busy;
+    control<HTMLButtonElement>('refresh').disabled = blocked();
+    control<HTMLButtonElement>('confirm-submit').disabled = control<HTMLButtonElement>('cancel').disabled = isBusy(flow.state);
   }
   function renderLots() {
     const select = control<HTMLSelectElement>('lot_number'); const saved = select.value;
