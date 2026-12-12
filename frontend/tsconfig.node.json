@@ -1,0 +1,13 @@
+// Code that runs on Node: the Vite config and the tests. Kept apart from tsconfig.json so Node
+// globals never type-check in page code. No DOM lib, so a tested module cannot touch the page.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"],
+    // `node --test` strips types: imports name the .ts file and only erasable syntax runs.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["vite.config.ts", "tests"]
+}
