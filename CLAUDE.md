@@ -19,11 +19,11 @@ migration phases and rules.
 
 Follow `AGENTS.md` for validation: push the change and wait for green CI on
 the latest commit before reporting completion. CI executes the tests, including
-the five OS/Python legs and native desktop and package smoke checks.
+the four OS/Python legs (macOS is paused) and native desktop and package smoke checks.
 See `docs/ci.md` for the wait helper, failure reporting, and optional local
 debugging commands.
 
-The standalone Linux, Windows and macOS bundles are built and smoke-tested with
+The standalone Linux and Windows bundles are built and smoke-tested (macOS CI legs are paused) with
 `scripts/package_bundle.py` (locked `requirements-package.lock.txt`); see
 `docs/frontend/packaging.md`. CI runs it as `package-build` and `package-smoke`.
 

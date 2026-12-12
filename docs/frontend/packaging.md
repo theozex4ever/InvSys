@@ -341,7 +341,8 @@ parity acceptance is ticket 18 and is not claimed here.
 
 ## CI
 
-The `package-build` matrix (`ubuntu-24.04`, `windows-2025`, `macos-15`)
+The `package-build` matrix (`ubuntu-24.04`, `windows-2025`; `macos-15` is
+[paused](../ci.md#shape), with its steps kept for re-enabling)
 downloads the exact `frontend-dist` artifact, installs the hash-locked packaging
 tools, builds one archive per OS and verifies the checkout stayed clean. It
 uploads archives as `package-archive-<os>` for one day, and build logs as
@@ -352,11 +353,11 @@ separate runners for smoke, upgrade/restore and performance checks. Every check
 uses the same built bytes. Linux smoke/upgrade uses Xvfb and empty network
 namespaces; Windows uses an interactive desktop and outbound firewall rules;
 macOS uses the logged-in session and verifies the application seal. Performance
-runs in isolation from the other probes. All builds and all nine checks feed
+runs in isolation from the other probes. All builds and all six checks feed
 **CI gate**.
 
 Validation records, logs, captures and archive checksums remain in
-`package-evidence-<os>-<check>` for 90 days, including failed-step output. The
+`package-evidence-<os>-<check>` for 90 days, including failed-step output. When enabled, the
 macOS smoke leg also uploads the intact archive and `SHA256SUMS` as
 `macos-standalone-bundle` for seven days for native-panel acceptance. It appears
 once smoke passes, before upgrade and performance finish, so use it only from a run
