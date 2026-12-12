@@ -178,7 +178,7 @@ only when all of these do:
 | --- | --- |
 | Workflow lint | actionlint + shellcheck and zizmor (pedantic) on the workflows themselves |
 | Python static analysis | ruff lint and format, `mypy --strict` on the domain core, lock files in sync |
-| Tests | Ubuntu (Python 3.12, 3.13, 3.14), Windows and macOS; random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
+| Tests | Ubuntu (Python 3.12, 3.13, 3.14) and Windows (macOS paused); random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
 | Frontend build | install without scripts, registry signatures, strict `tsc`, self-contained assets within size budgets, reproducible build |
 | Desktop E2E | the native `--smoke-check` (pywebview + Qt WebEngine under Xvfb) against the exact assets built above, twice, with screenshots |
 | Dependency audit / review | pip-audit and npm audit over the locked trees; PRs may not add vulnerable dependencies |
