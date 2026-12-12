@@ -1,0 +1,2421 @@
+{
+  "recorded_at": "2026-12-03T17:31:37+00:00",
+  "result": "passed",
+  "verdict": {
+    "passed": true,
+    "failed_steps": [],
+    "missing_steps": [],
+    "errors": []
+  },
+  "targets_ms": {
+    "interaction": 2000,
+    "graph": 5000,
+    "launch": 10000
+  },
+  "method": {
+    "warmups": 1,
+    "measured_repeats": 5,
+    "timing": "in-page performance.now() from the action to two painted frames after the expected, correct state (external_ms adds this runner's polling); launch is process spawn to the usable marker on the runner's monotonic clock",
+    "cache": "warm OS file cache after the warm-up run; no cache dropping",
+    "shared_runner_note": "GitHub-hosted runners are shared virtual machines: timings are noisy"
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "kernel": "7.0.0-1020-azure",
+    "libc": "glibc 2.39",
+    "logical_cpus": 4,
+    "display": ":99",
+    "ci_image": "ubuntu24 20261122.23.1",
+    "os": "Ubuntu 24.04.5 LTS",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "memory": "16367500 kB"
+  },
+  "bundle": {
+    "directory": "invsys-desktop",
+    "file_count": 3063,
+    "size_bytes": 634379965,
+    "executable_sha256": "2c7b6c107cee4c538b7709be18edac42afd1cc4148104b1ecc9b825ab1e0c768",
+    "manifest": {
+      "app": "invsys-desktop",
+      "source": {
+        "commit": "118dbbfbef926485f18f110129e00e0a68f9a6a4",
+        "uncommitted_changes": false
+      },
+      "python": "3.12.16",
+      "platform": "linux-x86_64",
+      "packages": {
+        "pyinstaller": "6.22.3",
+        "pyinstaller-hooks-contrib": "2026.8",
+        "PySide6": "6.11.2",
+        "pywebview": "6.2.1",
+        "QtPy": "2.4.3"
+      },
+      "assets": {
+        "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+        "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
+        "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
+      }
+    }
+  },
+  "fixture": {
+    "database_sha256": "a9fbb8296228c4e9797798bd03fad66d93e8892b041fd7aae65c965de4aa28a7",
+    "size_bytes": 18923520,
+    "manifest": {
+      "version": 1,
+      "profile": "large",
+      "database": "inventory.db",
+      "parts": 10000,
+      "transactions": 100000,
+      "expanded_bom_nodes": 1000,
+      "bom_root": "PERF-ROOT",
+      "shipments": [
+        "SHP-20261203-0001",
+        "SHP-20261203-0002"
+      ]
+    },
+    "truth": {
+      "parts": 10000,
+      "active_parts": 9549,
+      "inactive_parts": 451,
+      "transactions": 100000,
+      "shipments": 2,
+      "bom_components": 1002,
+      "balance_rows": 2709,
+      "balance_units": 100048,
+      "ledger_units": 100046
+    },
+    "storage": "/home/runner/work/_temp/invsys-package-perf/fixture"
+  },
+  "probe_environment": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "window": "1366x768",
+    "pixel_ratio": 1,
+    "screen": "1920x1080",
+    "reduced_motion": true
+  },
+  "steps": [
+    {
+      "id": "P01.search",
+      "scenario": "P01",
+      "label": "Search PERF-00999",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        384.4
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        396.9,
+        399.6,
+        424.5,
+        452.1,
+        412.0
+      ],
+      "min_ms": 396.9,
+      "median_ms": 412.0,
+      "max_ms": 452.1,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 384.4,
+          "ready_ms": 326.5,
+          "frames": 2,
+          "external_ms": 394.2,
+          "marks": {
+            "api_ms": 323.5
+          }
+        },
+        {
+          "run": 1,
+          "ms": 396.9,
+          "ready_ms": 332.7,
+          "frames": 2,
+          "external_ms": 405.2,
+          "marks": {
+            "api_ms": 329.5
+          }
+        },
+        {
+          "run": 2,
+          "ms": 399.6,
+          "ready_ms": 338.3,
+          "frames": 2,
+          "external_ms": 405.1,
+          "marks": {
+            "api_ms": 334.5
+          }
+        },
+        {
+          "run": 3,
+          "ms": 424.5,
+          "ready_ms": 366.5,
+          "frames": 2,
+          "external_ms": 430.1,
+          "marks": {
+            "api_ms": 364.1
+          }
+        },
+        {
+          "run": 4,
+          "ms": 452.1,
+          "ready_ms": 386.6,
+          "frames": 2,
+          "external_ms": 460.3,
+          "marks": {
+            "api_ms": 383.2
+          }
+        },
+        {
+          "run": 5,
+          "ms": 412,
+          "ready_ms": 346.1,
+          "frames": 2,
+          "external_ms": 419.8,
+          "marks": {
+            "api_ms": 342.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.open_part",
+      "scenario": "P01",
+      "label": "Open the Part drawer",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        147.6
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        159.2,
+        158.0,
+        149.6,
+        161.4,
+        282.9
+      ],
+      "min_ms": 149.6,
+      "median_ms": 159.2,
+      "max_ms": 282.9,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 147.6,
+          "ready_ms": 13.6,
+          "frames": 2,
+          "external_ms": 150.4,
+          "marks": {
+            "api_ms": 10.3
+          }
+        },
+        {
+          "run": 1,
+          "ms": 159.2,
+          "ready_ms": 8.2,
+          "frames": 2,
+          "external_ms": 166.3,
+          "marks": {
+            "api_ms": 5.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 158,
+          "ready_ms": 6.9,
+          "frames": 2,
+          "external_ms": 171.5,
+          "marks": {
+            "api_ms": 5.3
+          }
+        },
+        {
+          "run": 3,
+          "ms": 149.6,
+          "ready_ms": 6.8,
+          "frames": 2,
+          "external_ms": 152.5,
+          "marks": {
+            "api_ms": 5.3
+          }
+        },
+        {
+          "run": 4,
+          "ms": 161.4,
+          "ready_ms": 8.2,
+          "frames": 2,
+          "external_ms": 169.2,
+          "marks": {
+            "api_ms": 5.1
+          }
+        },
+        {
+          "run": 5,
+          "ms": 282.9,
+          "ready_ms": 6.9,
+          "frames": 2,
+          "external_ms": 293.6,
+          "marks": {
+            "api_ms": 6.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.clear",
+      "scenario": "P01",
+      "label": "Clear the search",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        327.8
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        329.8,
+        349.4,
+        320.3,
+        311.8,
+        278.1
+      ],
+      "min_ms": 278.1,
+      "median_ms": 320.3,
+      "max_ms": 349.4,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 327.8,
+          "ready_ms": 274.8,
+          "frames": 2,
+          "external_ms": 339.3,
+          "marks": {
+            "api_ms": 248.5
+          }
+        },
+        {
+          "run": 1,
+          "ms": 329.8,
+          "ready_ms": 276.7,
+          "frames": 2,
+          "external_ms": 341.4,
+          "marks": {
+            "api_ms": 250.4
+          }
+        },
+        {
+          "run": 2,
+          "ms": 349.4,
+          "ready_ms": 296.4,
+          "frames": 2,
+          "external_ms": 360.4,
+          "marks": {
+            "api_ms": 274.3
+          }
+        },
+        {
+          "run": 3,
+          "ms": 320.3,
+          "ready_ms": 266.8,
+          "frames": 2,
+          "external_ms": 323.0,
+          "marks": {
+            "api_ms": 242.9
+          }
+        },
+        {
+          "run": 4,
+          "ms": 311.8,
+          "ready_ms": 258.8,
+          "frames": 2,
+          "external_ms": 323.9,
+          "marks": {
+            "api_ms": 234.2
+          }
+        },
+        {
+          "run": 5,
+          "ms": 278.1,
+          "ready_ms": 274,
+          "frames": 2,
+          "external_ms": 287.4,
+          "marks": {
+            "api_ms": 248.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.inactive",
+      "scenario": "P01",
+      "label": "Filter inactive Parts",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        256.6
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        204.4,
+        222.4,
+        252.7,
+        230.4,
+        268.1
+      ],
+      "min_ms": 204.4,
+      "median_ms": 230.4,
+      "max_ms": 268.1,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 256.6,
+          "ready_ms": 203.5,
+          "frames": 2,
+          "external_ms": 268.0,
+          "marks": {
+            "api_ms": 179
+          }
+        },
+        {
+          "run": 1,
+          "ms": 204.4,
+          "ready_ms": 181.7,
+          "frames": 2,
+          "external_ms": 215.0,
+          "marks": {
+            "api_ms": 180.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 222.4,
+          "ready_ms": 202.9,
+          "frames": 2,
+          "external_ms": 233.3,
+          "marks": {
+            "api_ms": 201.6
+          }
+        },
+        {
+          "run": 3,
+          "ms": 252.7,
+          "ready_ms": 233.1,
+          "frames": 2,
+          "external_ms": 263.8,
+          "marks": {
+            "api_ms": 231.9
+          }
+        },
+        {
+          "run": 4,
+          "ms": 230.4,
+          "ready_ms": 210.3,
+          "frames": 2,
+          "external_ms": 241.2,
+          "marks": {
+            "api_ms": 209.1
+          }
+        },
+        {
+          "run": 5,
+          "ms": 268.1,
+          "ready_ms": 215.1,
+          "frames": 2,
+          "external_ms": 268.8,
+          "marks": {
+            "api_ms": 195.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.active",
+      "scenario": "P01",
+      "label": "Filter active Parts",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        300.6
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        322.3,
+        265.1,
+        328.6,
+        314.1,
+        260.2
+      ],
+      "min_ms": 260.2,
+      "median_ms": 314.1,
+      "max_ms": 328.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 300.6,
+          "ready_ms": 247.6,
+          "frames": 2,
+          "external_ms": 312.3,
+          "marks": {
+            "api_ms": 221.1
+          }
+        },
+        {
+          "run": 1,
+          "ms": 322.3,
+          "ready_ms": 265.2,
+          "frames": 2,
+          "external_ms": 331.9,
+          "marks": {
+            "api_ms": 238.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 265.1,
+          "ready_ms": 260.9,
+          "frames": 2,
+          "external_ms": 273.2,
+          "marks": {
+            "api_ms": 237.7
+          }
+        },
+        {
+          "run": 3,
+          "ms": 328.6,
+          "ready_ms": 275.4,
+          "frames": 2,
+          "external_ms": 340.7,
+          "marks": {
+            "api_ms": 250.6
+          }
+        },
+        {
+          "run": 4,
+          "ms": 314.1,
+          "ready_ms": 260.9,
+          "frames": 2,
+          "external_ms": 315.3,
+          "marks": {
+            "api_ms": 238.3
+          }
+        },
+        {
+          "run": 5,
+          "ms": 260.2,
+          "ready_ms": 238.3,
+          "frames": 2,
+          "external_ms": 271.0,
+          "marks": {
+            "api_ms": 236.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.low_stock",
+      "scenario": "P01",
+      "label": "Filter Low stock",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        294.7
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        302.9,
+        296.8,
+        251.8,
+        346.6,
+        316.9
+      ],
+      "min_ms": 251.8,
+      "median_ms": 302.9,
+      "max_ms": 346.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 294.7,
+          "ready_ms": 241.6,
+          "frames": 2,
+          "external_ms": 306.5,
+          "marks": {
+            "api_ms": 215.1
+          }
+        },
+        {
+          "run": 1,
+          "ms": 302.9,
+          "ready_ms": 249.8,
+          "frames": 2,
+          "external_ms": 315.9,
+          "marks": {
+            "api_ms": 223.1
+          }
+        },
+        {
+          "run": 2,
+          "ms": 296.8,
+          "ready_ms": 243.8,
+          "frames": 2,
+          "external_ms": 307.5,
+          "marks": {
+            "api_ms": 222
+          }
+        },
+        {
+          "run": 3,
+          "ms": 251.8,
+          "ready_ms": 247.7,
+          "frames": 2,
+          "external_ms": 259.0,
+          "marks": {
+            "api_ms": 223.5
+          }
+        },
+        {
+          "run": 4,
+          "ms": 346.6,
+          "ready_ms": 293.5,
+          "frames": 2,
+          "external_ms": 357.4,
+          "marks": {
+            "api_ms": 268.6
+          }
+        },
+        {
+          "run": 5,
+          "ms": 316.9,
+          "ready_ms": 312.8,
+          "frames": 2,
+          "external_ms": 325.0,
+          "marks": {
+            "api_ms": 286.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.clear_filters",
+      "scenario": "P01",
+      "label": "Clear filters",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        301.1
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        323.7,
+        283.6,
+        363.4,
+        306.7,
+        327.3
+      ],
+      "min_ms": 283.6,
+      "median_ms": 323.7,
+      "max_ms": 363.4,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 301.1,
+          "ready_ms": 248.1,
+          "frames": 2,
+          "external_ms": 312.9,
+          "marks": {
+            "api_ms": 221.7
+          }
+        },
+        {
+          "run": 1,
+          "ms": 323.7,
+          "ready_ms": 270.4,
+          "frames": 2,
+          "external_ms": 335.7,
+          "marks": {
+            "api_ms": 244
+          }
+        },
+        {
+          "run": 2,
+          "ms": 283.6,
+          "ready_ms": 279.4,
+          "frames": 2,
+          "external_ms": 290.9,
+          "marks": {
+            "api_ms": 254.8
+          }
+        },
+        {
+          "run": 3,
+          "ms": 363.4,
+          "ready_ms": 310.4,
+          "frames": 2,
+          "external_ms": 363.8,
+          "marks": {
+            "api_ms": 287.8
+          }
+        },
+        {
+          "run": 4,
+          "ms": 306.7,
+          "ready_ms": 253.6,
+          "frames": 2,
+          "external_ms": 317.3,
+          "marks": {
+            "api_ms": 231.8
+          }
+        },
+        {
+          "run": 5,
+          "ms": 327.3,
+          "ready_ms": 274.1,
+          "frames": 2,
+          "external_ms": 339.3,
+          "marks": {
+            "api_ms": 250
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.sort",
+      "scenario": "P01",
+      "label": "Sort by Stock, descending",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        330.3
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        314.7,
+        273.4,
+        329.2,
+        321.9,
+        306.9
+      ],
+      "min_ms": 273.4,
+      "median_ms": 314.7,
+      "max_ms": 329.2,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 330.3,
+          "ready_ms": 277.1,
+          "frames": 2,
+          "external_ms": 341.7,
+          "marks": {
+            "api_ms": 252.6
+          }
+        },
+        {
+          "run": 1,
+          "ms": 314.7,
+          "ready_ms": 261.5,
+          "frames": 2,
+          "external_ms": 326.3,
+          "marks": {
+            "api_ms": 237.8
+          }
+        },
+        {
+          "run": 2,
+          "ms": 273.4,
+          "ready_ms": 269.3,
+          "frames": 2,
+          "external_ms": 280.6,
+          "marks": {
+            "api_ms": 248.9
+          }
+        },
+        {
+          "run": 3,
+          "ms": 329.2,
+          "ready_ms": 276.2,
+          "frames": 2,
+          "external_ms": 342.1,
+          "marks": {
+            "api_ms": 249.4
+          }
+        },
+        {
+          "run": 4,
+          "ms": 321.9,
+          "ready_ms": 268.8,
+          "frames": 2,
+          "external_ms": 324.6,
+          "marks": {
+            "api_ms": 244.8
+          }
+        },
+        {
+          "run": 5,
+          "ms": 306.9,
+          "ready_ms": 253.8,
+          "frames": 2,
+          "external_ms": 319.9,
+          "marks": {
+            "api_ms": 232.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01.next_page",
+      "scenario": "P01",
+      "label": "Next 100-row catalog page",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        21.4
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        24.8,
+        49.6,
+        17.7,
+        20.4,
+        19.2
+      ],
+      "min_ms": 17.7,
+      "median_ms": 20.4,
+      "max_ms": 49.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 21.4,
+          "ready_ms": 16.7,
+          "frames": 2,
+          "external_ms": 32.2
+        },
+        {
+          "run": 1,
+          "ms": 24.8,
+          "ready_ms": 20.8,
+          "frames": 2,
+          "external_ms": 35.5
+        },
+        {
+          "run": 2,
+          "ms": 49.6,
+          "ready_ms": 17.4,
+          "frames": 2,
+          "external_ms": 58.2
+        },
+        {
+          "run": 3,
+          "ms": 17.7,
+          "ready_ms": 13.6,
+          "frames": 2,
+          "external_ms": 28.8
+        },
+        {
+          "run": 4,
+          "ms": 20.4,
+          "ready_ms": 16.1,
+          "frames": 2,
+          "external_ms": 31.3
+        },
+        {
+          "run": 5,
+          "ms": 19.2,
+          "ready_ms": 14.9,
+          "frames": 2,
+          "external_ms": 30.0
+        }
+      ]
+    },
+    {
+      "id": "P02.open",
+      "scenario": "P02",
+      "label": "Open History",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        352.2
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        366.0,
+        374.8,
+        297.8,
+        309.2,
+        320.7
+      ],
+      "min_ms": 297.8,
+      "median_ms": 320.7,
+      "max_ms": 374.8,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 352.2,
+          "ready_ms": 336.7,
+          "frames": 2,
+          "external_ms": 355.6,
+          "marks": {
+            "api_ms": 322.7
+          }
+        },
+        {
+          "run": 1,
+          "ms": 366,
+          "ready_ms": 300.7,
+          "frames": 2,
+          "external_ms": 366.7,
+          "marks": {
+            "api_ms": 286.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 374.8,
+          "ready_ms": 317.6,
+          "frames": 2,
+          "external_ms": 385.2,
+          "marks": {
+            "api_ms": 300.2
+          }
+        },
+        {
+          "run": 3,
+          "ms": 297.8,
+          "ready_ms": 277.8,
+          "frames": 2,
+          "external_ms": 304.8,
+          "marks": {
+            "api_ms": 266.5
+          }
+        },
+        {
+          "run": 4,
+          "ms": 309.2,
+          "ready_ms": 291.6,
+          "frames": 2,
+          "external_ms": 317.9,
+          "marks": {
+            "api_ms": 280.7
+          }
+        },
+        {
+          "run": 5,
+          "ms": 320.7,
+          "ready_ms": 297,
+          "frames": 2,
+          "external_ms": 322.9,
+          "marks": {
+            "api_ms": 285.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02.search",
+      "scenario": "P02",
+      "label": "Search PERF-RECEIPT-050000",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        361.1
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        377.6,
+        352.7,
+        358.1,
+        360.5,
+        363.1
+      ],
+      "min_ms": 352.7,
+      "median_ms": 360.5,
+      "max_ms": 377.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 361.1,
+          "ready_ms": 308,
+          "frames": 2,
+          "external_ms": 372.0,
+          "marks": {
+            "api_ms": 305.4
+          }
+        },
+        {
+          "run": 1,
+          "ms": 377.6,
+          "ready_ms": 311,
+          "frames": 2,
+          "external_ms": 385.2,
+          "marks": {
+            "api_ms": 308.2
+          }
+        },
+        {
+          "run": 2,
+          "ms": 352.7,
+          "ready_ms": 299.6,
+          "frames": 2,
+          "external_ms": 363.3,
+          "marks": {
+            "api_ms": 296.4
+          }
+        },
+        {
+          "run": 3,
+          "ms": 358.1,
+          "ready_ms": 300.8,
+          "frames": 2,
+          "external_ms": 366.2,
+          "marks": {
+            "api_ms": 298.4
+          }
+        },
+        {
+          "run": 4,
+          "ms": 360.5,
+          "ready_ms": 303.2,
+          "frames": 2,
+          "external_ms": 365.9,
+          "marks": {
+            "api_ms": 300.8
+          }
+        },
+        {
+          "run": 5,
+          "ms": 363.1,
+          "ready_ms": 306,
+          "frames": 2,
+          "external_ms": 368.9,
+          "marks": {
+            "api_ms": 303.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02.open_record",
+      "scenario": "P02",
+      "label": "Open the exact History record",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        279.4
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        280.1,
+        278.8,
+        159.7,
+        159.1,
+        158.4
+      ],
+      "min_ms": 158.4,
+      "median_ms": 159.7,
+      "max_ms": 280.1,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 279.4,
+          "ready_ms": 15.7,
+          "frames": 2,
+          "external_ms": 289.7,
+          "marks": {
+            "api_ms": 6.6
+          }
+        },
+        {
+          "run": 1,
+          "ms": 280.1,
+          "ready_ms": 9.5,
+          "frames": 2,
+          "external_ms": 282.6,
+          "marks": {
+            "api_ms": 6.7
+          }
+        },
+        {
+          "run": 2,
+          "ms": 278.8,
+          "ready_ms": 8.7,
+          "frames": 2,
+          "external_ms": 279.8,
+          "marks": {
+            "api_ms": 6.7
+          }
+        },
+        {
+          "run": 3,
+          "ms": 159.7,
+          "ready_ms": 7.2,
+          "frames": 2,
+          "external_ms": 164.3,
+          "marks": {
+            "api_ms": 5.5
+          }
+        },
+        {
+          "run": 4,
+          "ms": 159.1,
+          "ready_ms": 7.9,
+          "frames": 2,
+          "external_ms": 166.2,
+          "marks": {
+            "api_ms": 5.5
+          }
+        },
+        {
+          "run": 5,
+          "ms": 158.4,
+          "ready_ms": 7.4,
+          "frames": 2,
+          "external_ms": 164.1,
+          "marks": {
+            "api_ms": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02.clear",
+      "scenario": "P02",
+      "label": "Clear History filters",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        115.3
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        140.3,
+        157.7,
+        170.1,
+        142.9,
+        143.9
+      ],
+      "min_ms": 140.3,
+      "median_ms": 143.9,
+      "max_ms": 170.1,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 115.3,
+          "ready_ms": 86.9,
+          "frames": 2,
+          "external_ms": 123.2,
+          "marks": {
+            "api_ms": 71.4
+          }
+        },
+        {
+          "run": 1,
+          "ms": 140.3,
+          "ready_ms": 87.2,
+          "frames": 2,
+          "external_ms": 152.8,
+          "marks": {
+            "api_ms": 73.5
+          }
+        },
+        {
+          "run": 2,
+          "ms": 157.7,
+          "ready_ms": 82.3,
+          "frames": 2,
+          "external_ms": 170.3,
+          "marks": {
+            "api_ms": 67.6
+          }
+        },
+        {
+          "run": 3,
+          "ms": 170.1,
+          "ready_ms": 117.1,
+          "frames": 2,
+          "external_ms": 181.6,
+          "marks": {
+            "api_ms": 103.6
+          }
+        },
+        {
+          "run": 4,
+          "ms": 142.9,
+          "ready_ms": 81.7,
+          "frames": 2,
+          "external_ms": 147.2,
+          "marks": {
+            "api_ms": 66.6
+          }
+        },
+        {
+          "run": 5,
+          "ms": 143.9,
+          "ready_ms": 81.5,
+          "frames": 2,
+          "external_ms": 146.7,
+          "marks": {
+            "api_ms": 68.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02.next_page",
+      "scenario": "P02",
+      "label": "Next 50-row page",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        94.0
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        136.0,
+        131.0,
+        134.2,
+        134.5,
+        136.8
+      ],
+      "min_ms": 131.0,
+      "median_ms": 134.5,
+      "max_ms": 136.8,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 94,
+          "ready_ms": 76.9,
+          "frames": 2,
+          "external_ms": 101.0,
+          "marks": {
+            "api_ms": 65.9
+          }
+        },
+        {
+          "run": 1,
+          "ms": 136,
+          "ready_ms": 83,
+          "frames": 2,
+          "external_ms": 147.6,
+          "marks": {
+            "api_ms": 69.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 131,
+          "ready_ms": 77.9,
+          "frames": 2,
+          "external_ms": 142.5,
+          "marks": {
+            "api_ms": 64.2
+          }
+        },
+        {
+          "run": 3,
+          "ms": 134.2,
+          "ready_ms": 81.2,
+          "frames": 2,
+          "external_ms": 149.0,
+          "marks": {
+            "api_ms": 67.5
+          }
+        },
+        {
+          "run": 4,
+          "ms": 134.5,
+          "ready_ms": 81.5,
+          "frames": 2,
+          "external_ms": 146.6,
+          "marks": {
+            "api_ms": 67.9
+          }
+        },
+        {
+          "run": 5,
+          "ms": 136.8,
+          "ready_ms": 83.7,
+          "frames": 2,
+          "external_ms": 148.1,
+          "marks": {
+            "api_ms": 69.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02.type_filter",
+      "scenario": "P02",
+      "label": "Filter by transaction type",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        148.9
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        141.7,
+        137.9,
+        136.3,
+        133.9,
+        136.9
+      ],
+      "min_ms": 133.9,
+      "median_ms": 136.9,
+      "max_ms": 141.7,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 148.9,
+          "ready_ms": 82.4,
+          "frames": 2,
+          "external_ms": 159.7,
+          "marks": {
+            "api_ms": 71.6
+          }
+        },
+        {
+          "run": 1,
+          "ms": 141.7,
+          "ready_ms": 81.6,
+          "frames": 2,
+          "external_ms": 145.0,
+          "marks": {
+            "api_ms": 70.8
+          }
+        },
+        {
+          "run": 2,
+          "ms": 137.9,
+          "ready_ms": 84.7,
+          "frames": 2,
+          "external_ms": 149.7,
+          "marks": {
+            "api_ms": 70.8
+          }
+        },
+        {
+          "run": 3,
+          "ms": 136.3,
+          "ready_ms": 83.3,
+          "frames": 2,
+          "external_ms": 147.9,
+          "marks": {
+            "api_ms": 69.1
+          }
+        },
+        {
+          "run": 4,
+          "ms": 133.9,
+          "ready_ms": 80.8,
+          "frames": 2,
+          "external_ms": 145.1,
+          "marks": {
+            "api_ms": 67.4
+          }
+        },
+        {
+          "run": 5,
+          "ms": 136.9,
+          "ready_ms": 83.7,
+          "frames": 2,
+          "external_ms": 149.5,
+          "marks": {
+            "api_ms": 68.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.open_ship",
+      "scenario": "P03",
+      "label": "Open Ship",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        675.9
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        725.3,
+        705.6,
+        726.6,
+        739.9,
+        727.5
+      ],
+      "min_ms": 705.6,
+      "median_ms": 726.6,
+      "max_ms": 739.9,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 675.9,
+          "ready_ms": 646.4,
+          "frames": 2,
+          "external_ms": 683.4,
+          "marks": {
+            "api_ms": 513.6
+          }
+        },
+        {
+          "run": 1,
+          "ms": 725.3,
+          "ready_ms": 668.6,
+          "frames": 2,
+          "external_ms": 738.0,
+          "marks": {
+            "api_ms": 664.9
+          }
+        },
+        {
+          "run": 2,
+          "ms": 705.6,
+          "ready_ms": 651.6,
+          "frames": 2,
+          "external_ms": 710.9,
+          "marks": {
+            "api_ms": 646.2
+          }
+        },
+        {
+          "run": 3,
+          "ms": 726.6,
+          "ready_ms": 664.6,
+          "frames": 2,
+          "external_ms": 731.5,
+          "marks": {
+            "api_ms": 652.9
+          }
+        },
+        {
+          "run": 4,
+          "ms": 739.9,
+          "ready_ms": 678.5,
+          "frames": 2,
+          "external_ms": 749.6,
+          "marks": {
+            "api_ms": 667.5
+          }
+        },
+        {
+          "run": 5,
+          "ms": 727.5,
+          "ready_ms": 678.2,
+          "frames": 2,
+          "external_ms": 730.4,
+          "marks": {
+            "api_ms": 671.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.select_standard",
+      "scenario": "P03",
+      "label": "Select STANDARD for review",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        45.5
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        51.1,
+        90.5,
+        60.5,
+        94.0,
+        96.0
+      ],
+      "min_ms": 51.1,
+      "median_ms": 90.5,
+      "max_ms": 96.0,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 45.5,
+          "ready_ms": 20.8,
+          "frames": 2,
+          "external_ms": 55.5,
+          "marks": {
+            "api_ms": 16.9
+          }
+        },
+        {
+          "run": 1,
+          "ms": 51.1,
+          "ready_ms": 10.3,
+          "frames": 2,
+          "external_ms": 61.6,
+          "marks": {
+            "api_ms": 7.3
+          }
+        },
+        {
+          "run": 2,
+          "ms": 90.5,
+          "ready_ms": 11.2,
+          "frames": 2,
+          "external_ms": 91.5,
+          "marks": {
+            "api_ms": 8
+          }
+        },
+        {
+          "run": 3,
+          "ms": 60.5,
+          "ready_ms": 11.5,
+          "frames": 2,
+          "external_ms": 68.1,
+          "marks": {
+            "api_ms": 7.1
+          }
+        },
+        {
+          "run": 4,
+          "ms": 94,
+          "ready_ms": 11.2,
+          "frames": 2,
+          "external_ms": 94.6,
+          "marks": {
+            "api_ms": 8.4
+          }
+        },
+        {
+          "run": 5,
+          "ms": 96,
+          "ready_ms": 24.1,
+          "frames": 2,
+          "external_ms": 107.8,
+          "marks": {
+            "api_ms": 20.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.review_standard",
+      "scenario": "P03",
+      "label": "Review STANDARD lot A, quantity 2",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        232.2
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        187.4,
+        251.2,
+        244.5,
+        240.1,
+        296.1
+      ],
+      "min_ms": 187.4,
+      "median_ms": 244.5,
+      "max_ms": 296.1,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 232.2,
+          "ready_ms": 159.5,
+          "frames": 2,
+          "external_ms": 243.0,
+          "marks": {
+            "api_ms": 83.5
+          }
+        },
+        {
+          "run": 1,
+          "ms": 187.4,
+          "ready_ms": 183.3,
+          "frames": 2,
+          "external_ms": 194.1,
+          "marks": {
+            "api_ms": 13.5
+          }
+        },
+        {
+          "run": 2,
+          "ms": 251.2,
+          "ready_ms": 174.1,
+          "frames": 2,
+          "external_ms": 262.1,
+          "marks": {
+            "api_ms": 89.4
+          }
+        },
+        {
+          "run": 3,
+          "ms": 244.5,
+          "ready_ms": 167.7,
+          "frames": 2,
+          "external_ms": 255.3,
+          "marks": {
+            "api_ms": 85
+          }
+        },
+        {
+          "run": 4,
+          "ms": 240.1,
+          "ready_ms": 165.9,
+          "frames": 2,
+          "external_ms": 250.9,
+          "marks": {
+            "api_ms": 88.2
+          }
+        },
+        {
+          "run": 5,
+          "ms": 296.1,
+          "ready_ms": 177.8,
+          "frames": 2,
+          "external_ms": 306.2,
+          "marks": {
+            "api_ms": 11.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.select_kit",
+      "scenario": "P03",
+      "label": "Select KIT for review",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        177.1
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        163.1,
+        166.8,
+        161.7,
+        159.5,
+        88.5
+      ],
+      "min_ms": 88.5,
+      "median_ms": 161.7,
+      "max_ms": 166.8,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 177.1,
+          "ready_ms": 82.2,
+          "frames": 2,
+          "external_ms": 189.0,
+          "marks": {
+            "api_ms": 6.8
+          }
+        },
+        {
+          "run": 1,
+          "ms": 163.1,
+          "ready_ms": 79.1,
+          "frames": 2,
+          "external_ms": 172.4,
+          "marks": {
+            "api_ms": 6.6
+          }
+        },
+        {
+          "run": 2,
+          "ms": 166.8,
+          "ready_ms": 76.6,
+          "frames": 2,
+          "external_ms": 176.0,
+          "marks": {
+            "api_ms": 6.6
+          }
+        },
+        {
+          "run": 3,
+          "ms": 161.7,
+          "ready_ms": 79.1,
+          "frames": 2,
+          "external_ms": 164.8,
+          "marks": {
+            "api_ms": 7.4
+          }
+        },
+        {
+          "run": 4,
+          "ms": 159.5,
+          "ready_ms": 77.3,
+          "frames": 2,
+          "external_ms": 172.6,
+          "marks": {
+            "api_ms": 7
+          }
+        },
+        {
+          "run": 5,
+          "ms": 88.5,
+          "ready_ms": 11.9,
+          "frames": 2,
+          "external_ms": 98.6,
+          "marks": {
+            "api_ms": 7.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.review_kit",
+      "scenario": "P03",
+      "label": "Review KIT BOM shipment, quantity 2",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        378.4
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        375.8,
+        250.0,
+        258.2,
+        380.6,
+        252.0
+      ],
+      "min_ms": 250.0,
+      "median_ms": 258.2,
+      "max_ms": 380.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 378.4,
+          "ready_ms": 247.9,
+          "frames": 2,
+          "external_ms": 392.8,
+          "marks": {
+            "api_ms": 93.1
+          }
+        },
+        {
+          "run": 1,
+          "ms": 375.8,
+          "ready_ms": 245.2,
+          "frames": 2,
+          "external_ms": 391.1,
+          "marks": {
+            "api_ms": 92.6
+          }
+        },
+        {
+          "run": 2,
+          "ms": 250,
+          "ready_ms": 244.3,
+          "frames": 2,
+          "external_ms": 257.0,
+          "marks": {
+            "api_ms": 90.5
+          }
+        },
+        {
+          "run": 3,
+          "ms": 258.2,
+          "ready_ms": 252.4,
+          "frames": 2,
+          "external_ms": 263.8,
+          "marks": {
+            "api_ms": 95.4
+          }
+        },
+        {
+          "run": 4,
+          "ms": 380.6,
+          "ready_ms": 249.9,
+          "frames": 2,
+          "external_ms": 394.0,
+          "marks": {
+            "api_ms": 95.8
+          }
+        },
+        {
+          "run": 5,
+          "ms": 252,
+          "ready_ms": 172.6,
+          "frames": 2,
+          "external_ms": 261.5,
+          "marks": {
+            "api_ms": 91.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.select_root",
+      "scenario": "P03",
+      "label": "Select PERF-ROOT for review",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        111.4
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        129.3,
+        242.6,
+        119.7,
+        112.7,
+        234.5
+      ],
+      "min_ms": 112.7,
+      "median_ms": 129.3,
+      "max_ms": 242.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 111.4,
+          "ready_ms": 78.3,
+          "frames": 2,
+          "external_ms": 121.6,
+          "marks": {
+            "api_ms": 8.4
+          }
+        },
+        {
+          "run": 1,
+          "ms": 129.3,
+          "ready_ms": 48.6,
+          "frames": 2,
+          "external_ms": 131.5,
+          "marks": {
+            "api_ms": 45.2
+          }
+        },
+        {
+          "run": 2,
+          "ms": 242.6,
+          "ready_ms": 83,
+          "frames": 2,
+          "external_ms": 257.6,
+          "marks": {
+            "api_ms": 7
+          }
+        },
+        {
+          "run": 3,
+          "ms": 119.7,
+          "ready_ms": 82.9,
+          "frames": 2,
+          "external_ms": 127.4,
+          "marks": {
+            "api_ms": 7.8
+          }
+        },
+        {
+          "run": 4,
+          "ms": 112.7,
+          "ready_ms": 75.9,
+          "frames": 2,
+          "external_ms": 121.5,
+          "marks": {
+            "api_ms": 7
+          }
+        },
+        {
+          "run": 5,
+          "ms": 234.5,
+          "ready_ms": 78.9,
+          "frames": 2,
+          "external_ms": 248.8,
+          "marks": {
+            "api_ms": 6.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03.review_root",
+      "scenario": "P03",
+      "label": "Review PERF-ROOT BOM shipment, quantity 1",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        729.7
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        534.1,
+        770.9,
+        653.3,
+        643.5,
+        728.5
+      ],
+      "min_ms": 534.1,
+      "median_ms": 653.3,
+      "max_ms": 770.9,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 729.7,
+          "ready_ms": 598.9,
+          "frames": 2,
+          "external_ms": 740.0,
+          "marks": {
+            "api_ms": 332.2
+          }
+        },
+        {
+          "run": 1,
+          "ms": 534.1,
+          "ready_ms": 525.9,
+          "frames": 2,
+          "external_ms": 536.2,
+          "marks": {
+            "api_ms": 255.4
+          }
+        },
+        {
+          "run": 2,
+          "ms": 770.9,
+          "ready_ms": 642.5,
+          "frames": 2,
+          "external_ms": 782.6,
+          "marks": {
+            "api_ms": 377.6
+          }
+        },
+        {
+          "run": 3,
+          "ms": 653.3,
+          "ready_ms": 643.9,
+          "frames": 2,
+          "external_ms": 664.1,
+          "marks": {
+            "api_ms": 379.6
+          }
+        },
+        {
+          "run": 4,
+          "ms": 643.5,
+          "ready_ms": 634,
+          "frames": 2,
+          "external_ms": 643.9,
+          "marks": {
+            "api_ms": 362.6
+          }
+        },
+        {
+          "run": 5,
+          "ms": 728.5,
+          "ready_ms": 596.8,
+          "frames": 2,
+          "external_ms": 737.8,
+          "marks": {
+            "api_ms": 312.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04.explore",
+      "scenario": "P04",
+      "label": "PERF-ROOT explorer: 1,000 nodes laid out and usable",
+      "target_ms": 5000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        653.1
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        635.8,
+        627.1,
+        611.8,
+        619.3,
+        627.2
+      ],
+      "min_ms": 611.8,
+      "median_ms": 627.1,
+      "max_ms": 635.8,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 653.1,
+          "ready_ms": 587,
+          "frames": 2,
+          "external_ms": 656.2,
+          "marks": {
+            "api_ms": 243.3,
+            "rendered": 571.2
+          }
+        },
+        {
+          "run": 1,
+          "ms": 635.8,
+          "ready_ms": 582.6,
+          "frames": 2,
+          "external_ms": 641.0,
+          "marks": {
+            "api_ms": 255.3,
+            "rendered": 568.1
+          }
+        },
+        {
+          "run": 2,
+          "ms": 627.1,
+          "ready_ms": 572.1,
+          "frames": 2,
+          "external_ms": 628.7,
+          "marks": {
+            "api_ms": 217.3,
+            "rendered": 556.1
+          }
+        },
+        {
+          "run": 3,
+          "ms": 611.8,
+          "ready_ms": 558.6,
+          "frames": 2,
+          "external_ms": 612.9,
+          "marks": {
+            "api_ms": 227.4,
+            "rendered": 546.4
+          }
+        },
+        {
+          "run": 4,
+          "ms": 619.3,
+          "ready_ms": 554.7,
+          "frames": 2,
+          "external_ms": 623.9,
+          "marks": {
+            "api_ms": 262.9,
+            "rendered": 537.2
+          }
+        },
+        {
+          "run": 5,
+          "ms": 627.2,
+          "ready_ms": 565.4,
+          "frames": 2,
+          "external_ms": 639.1,
+          "marks": {
+            "api_ms": 219.5,
+            "rendered": 550.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04.zoom",
+      "scenario": "P04",
+      "label": "Zoom the 1,000-node graph",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        14.5
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        12.9,
+        16.9,
+        12.5,
+        16.2,
+        12.7
+      ],
+      "min_ms": 12.5,
+      "median_ms": 12.9,
+      "max_ms": 16.9,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 14.5,
+          "ready_ms": 0.4,
+          "frames": 2,
+          "external_ms": 25.8
+        },
+        {
+          "run": 1,
+          "ms": 12.9,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 24.2
+        },
+        {
+          "run": 2,
+          "ms": 16.9,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 30.8
+        },
+        {
+          "run": 3,
+          "ms": 12.5,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 30.2
+        },
+        {
+          "run": 4,
+          "ms": 16.2,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 23.0
+        },
+        {
+          "run": 5,
+          "ms": 12.7,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 30.5
+        }
+      ]
+    },
+    {
+      "id": "P04.pan",
+      "scenario": "P04",
+      "label": "Pan the 1,000-node graph",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        29.7
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        16.9,
+        19.6,
+        11.4,
+        19.4,
+        11.6
+      ],
+      "min_ms": 11.4,
+      "median_ms": 16.9,
+      "max_ms": 19.6,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 29.7,
+          "ready_ms": 1,
+          "frames": 2,
+          "external_ms": 33.2
+        },
+        {
+          "run": 1,
+          "ms": 16.9,
+          "ready_ms": 0.4,
+          "frames": 2,
+          "external_ms": 25.3
+        },
+        {
+          "run": 2,
+          "ms": 19.6,
+          "ready_ms": 0.6,
+          "frames": 2,
+          "external_ms": 22.8
+        },
+        {
+          "run": 3,
+          "ms": 11.4,
+          "ready_ms": 0.5,
+          "frames": 2,
+          "external_ms": 22.9
+        },
+        {
+          "run": 4,
+          "ms": 19.4,
+          "ready_ms": 0.5,
+          "frames": 2,
+          "external_ms": 22.1
+        },
+        {
+          "run": 5,
+          "ms": 11.6,
+          "ready_ms": 0.6,
+          "frames": 2,
+          "external_ms": 22.3
+        }
+      ]
+    },
+    {
+      "id": "P04.fit",
+      "scenario": "P04",
+      "label": "Fit the 1,000-node graph",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        52.7
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        52.2,
+        52.9,
+        52.3,
+        55.4,
+        53.0
+      ],
+      "min_ms": 52.2,
+      "median_ms": 52.9,
+      "max_ms": 55.4,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 52.7,
+          "ready_ms": 0.5,
+          "frames": 2,
+          "external_ms": 63.7
+        },
+        {
+          "run": 1,
+          "ms": 52.2,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 60.3
+        },
+        {
+          "run": 2,
+          "ms": 52.9,
+          "ready_ms": 0.2,
+          "frames": 2,
+          "external_ms": 61.1
+        },
+        {
+          "run": 3,
+          "ms": 52.3,
+          "ready_ms": 0.5,
+          "frames": 2,
+          "external_ms": 60.3
+        },
+        {
+          "run": 4,
+          "ms": 55.4,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 63.7
+        },
+        {
+          "run": 5,
+          "ms": 53,
+          "ready_ms": 0.3,
+          "frames": 2,
+          "external_ms": 64.5
+        }
+      ]
+    },
+    {
+      "id": "P04.select",
+      "scenario": "P04",
+      "label": "Select a node in the 1,000-node graph",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        51.2
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        48.2,
+        42.4,
+        24.8,
+        48.2,
+        46.0
+      ],
+      "min_ms": 24.8,
+      "median_ms": 46.0,
+      "max_ms": 48.2,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 51.2,
+          "ready_ms": 8.4,
+          "frames": 2,
+          "external_ms": 59.5
+        },
+        {
+          "run": 1,
+          "ms": 48.2,
+          "ready_ms": 5.2,
+          "frames": 2,
+          "external_ms": 56.5
+        },
+        {
+          "run": 2,
+          "ms": 42.4,
+          "ready_ms": 5.5,
+          "frames": 2,
+          "external_ms": 50.7
+        },
+        {
+          "run": 3,
+          "ms": 24.8,
+          "ready_ms": 6.5,
+          "frames": 2,
+          "external_ms": 34.5
+        },
+        {
+          "run": 4,
+          "ms": 48.2,
+          "ready_ms": 5.3,
+          "frames": 2,
+          "external_ms": 60.6
+        },
+        {
+          "run": 5,
+          "ms": 46,
+          "ready_ms": 5.3,
+          "frames": 2,
+          "external_ms": 59.5
+        }
+      ]
+    },
+    {
+      "id": "P04.labels",
+      "scenario": "P04",
+      "label": "Zoom to 100% so every node's text is laid out",
+      "target_ms": 2000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        160.3
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        140.6,
+        160.5,
+        137.4,
+        134.7,
+        144.9
+      ],
+      "min_ms": 134.7,
+      "median_ms": 140.6,
+      "max_ms": 160.5,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 160.3,
+          "ready_ms": 42,
+          "frames": 2,
+          "external_ms": 171.2
+        },
+        {
+          "run": 1,
+          "ms": 140.6,
+          "ready_ms": 42.1,
+          "frames": 2,
+          "external_ms": 151.5
+        },
+        {
+          "run": 2,
+          "ms": 160.5,
+          "ready_ms": 48.7,
+          "frames": 2,
+          "external_ms": 172.2
+        },
+        {
+          "run": 3,
+          "ms": 137.4,
+          "ready_ms": 38.1,
+          "frames": 2,
+          "external_ms": 150.8
+        },
+        {
+          "run": 4,
+          "ms": 134.7,
+          "ready_ms": 40.3,
+          "frames": 2,
+          "external_ms": 145.1
+        },
+        {
+          "run": 5,
+          "ms": 144.9,
+          "ready_ms": 45.3,
+          "frames": 2,
+          "external_ms": 155.9
+        }
+      ]
+    },
+    {
+      "id": "P05.launch",
+      "scenario": "P05",
+      "label": "Launch to a usable dashboard",
+      "target_ms": 10000,
+      "status": "pass",
+      "reason": "",
+      "warmup_ms": [
+        5993.2
+      ],
+      "warmup_over_target": false,
+      "measured_ms": [
+        1470.1,
+        1501.6,
+        1465.7,
+        1539.2,
+        1471.8
+      ],
+      "min_ms": 1465.7,
+      "median_ms": 1471.8,
+      "max_ms": 1539.2,
+      "samples": [
+        {
+          "run": 0,
+          "ms": 5993.2,
+          "page_ms": 1703.2,
+          "exit_code": 0,
+          "seconds": 6.1
+        },
+        {
+          "run": 1,
+          "ms": 1470.1,
+          "page_ms": 700.1,
+          "exit_code": 0,
+          "seconds": 1.5
+        },
+        {
+          "run": 2,
+          "ms": 1501.6,
+          "page_ms": 697.5,
+          "exit_code": 0,
+          "seconds": 1.6
+        },
+        {
+          "run": 3,
+          "ms": 1465.7,
+          "page_ms": 695.1,
+          "exit_code": 0,
+          "seconds": 1.5
+        },
+        {
+          "run": 4,
+          "ms": 1539.2,
+          "page_ms": 711.0,
+          "exit_code": 0,
+          "seconds": 1.6
+        },
+        {
+          "run": 5,
+          "ms": 1471.8,
+          "page_ms": 716.3,
+          "exit_code": 0,
+          "seconds": 1.5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "snapshots": {
+    "P03.review_standard": "Part\nSTANDARD\nLocation / lot\nStock / A\nReviewed lot impact\nBefore\n10\nShipping\n2\nLot remaining after shipment\n8\nTotal location stock\n16\nQuantity\n2\nRecipient\nPerformance customer\nOperator\nAcceptance operator\nCarrier\n\u2014\nTracking\n\u2014\nReference\n\u2014\n\nConfirmation creates a real shipment. Python rechecks available stock at submission.",
+    "P03.review_kit": "Part\nKIT\nLocation / lot\nStock / Automatic component lots\nReady to ship\nBOM build capacity at this location\n3\nAggregated leaf requirements\nMATERIAL\tREQUIRED\tAVAILABLE\tSHORTAGE\nLEAF\nAcceptance LEAF\t14\t21\t0\nLeaf lot allocations\nMATERIAL\tLOT / LOCATION\tCONSUME\tLOT STOCK\nLEAF\tB\nStock\t14\t21\n\nParent and intermediate assembly stock stays unchanged. Only these leaf lots are consumed.\n\nQuantity\n2\nRecipient\nPerformance customer\nOperator\nAcceptance operator\nCarrier\n\u2014\nTracking\n\u2014\nReference\n\u2014\n\nConfirmation creates a real shipment. Python rechecks available stock at submission.",
+    "P03.review_root": "Part\nPERF-ROOT\nLocation / lot\nStock / Automatic component lots\nReady to ship\nBOM build capacity at this location\n111\nAggregated leaf requirements\nMATERIAL\tREQUIRED\tAVAILABLE\tSHORTAGE\nPERF-00100\nPerformance PERF-00100\t1\t112\t0\nPERF-00101\nPerformance PERF-00101\t1\t112\t0\nPERF-00102\nPerformance PERF-00102\t1\t112\t0\nPERF-00103\nPerformance PERF-00103\t1\t112\t0\nPERF-00104\nPerformance PERF-00104\t1\t112\t0\nPERF-00105\nPerformance PERF-00105\t1\t112\t0\nPERF-00106\nPerformance PERF-00106\t1\t112\t0\nPERF-00107\nPerformance PERF-00107\t1\t112\t0\nPERF-00108\nPerformance PERF-00108\t1\t112\t0\nPERF-00109\nPerformance PERF-00109\t1\t112\t0\nPERF-00110\nPerformance PERF-00110\t1\t112\t0\nPERF-00111\nPerformance PERF-00111\t1\t112\t0\nPERF-00112\nPerformance PERF-00112\t1\t112\t0\nPERF-00113\nPerformance PERF-00113\t1\t112\t0\nPERF-00114\nPerformance PERF-00114\t1\t112\t0\nPERF-00115\nPerformance PERF-00115\t1\t112\t0\nPERF-00116\nPerformance PERF-00116\t1\t112\t0\nPERF-00117\nPerformance PERF-00117\t1\t112\t0\nPERF-00118\nPerformance PERF-00118\t1\t112\t0\nPERF-00119\nPerformance PERF-00119\t1\t112\t0\nPERF-00120\nPerformance PERF-00120\t1\t112\t0\nPERF-00121\nPerformance PERF-00121\t1\t112\t0\nPERF-00122\nPerformance PERF-00122\t1\t112\t0\nPERF-00123\nPerformance PERF-00123\t1\t112\t0\nPERF-00124\nPerformance PERF-00124\t1\t112\t0\nPERF-00125\nPerformance PERF-00125\t1\t112\t0\nPERF-00126\nPerformance PERF-00126\t1\t112\t0\nPERF-00127\nPerformance PERF-00127\t1\t112\t0\nPERF-00128\nPerformance PERF-00128\t1\t112\t0\nPERF-00129\nPerformance PERF-00129\t1\t112\t0\nPERF-00130\nPerformance PERF-00130\t1\t112\t0\nPERF-00131\nPerformance PERF-00131\t1\t112\t0\nPERF-00132\nPerformance PERF-00132\t1\t112\t0\nPERF-00133\nPerformance PERF-00133\t1\t112\t0\nPERF-00134\nPerformance PERF-00134\t1\t112\t0\nPERF-00135\nPerformance PERF-00135\t1\t112\t0\nPERF-00136\nPerformance PERF-00136\t1\t112\t0\nPERF-00137\nPerformance PERF-00137\t1\t112\t0\nPERF-00138\nPerformance PERF-00138\t1\t112\t0\nPERF-00139\nPerformance PERF-00139\t1\t112\t0\nPERF-00140\nPerformance PERF-00140\t1\t112\t0\nPERF-00141\nPerformance PERF-00141\t1\t112\t0\nPERF-00142\nPerformance PERF-00142\t1\t112\t0\nPERF-00143\n"
+  }
+}

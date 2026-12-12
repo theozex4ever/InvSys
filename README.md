@@ -4,7 +4,7 @@
 [![CodeQL](https://github.com/theozex4ever/InvSys/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/theozex4ever/InvSys/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/theozex4ever/InvSys/badge)](https://scorecard.dev/viewer/?uri=github.com/theozex4ever/InvSys)
 
-A local-first desktop inventory management application built with Python and PySide6. Designed to replace scattered Excel sheets for small operations — parts tracking, stock movement, and shipping records in a single, auditable application.
+A local-first desktop inventory management application: a TypeScript interface hosted by pywebview (Qt WebEngine) over a Python inventory core. Designed to replace scattered Excel sheets for small operations — parts tracking, stock movement, and shipping records in a single, auditable application.
 
 ---
 
@@ -15,22 +15,23 @@ This application handles the core inventory workflows that matter most to operat
 - **Receive stock** — add incoming inventory with a full transaction record
 - **Ship stock** — reduce inventory and generate a shipment record in one action
 - **Nested BOM shipping** — ship an assembly/kit and automatically consume the required component parts
-- **BOM flowchart** — follow nested assemblies to their materials, see how many final products current stock can build, and spot low capacity at 500 builds or critical capacity at 100 builds
+- **BOM authoring and explorer** — maintain direct components, follow nested assemblies to their materials, see how many final products current stock can build, and spot low capacity at 500 builds or critical capacity at 100 builds
 - **Move stock** — relocate parts between locations with paired MOVE_OUT / MOVE_IN transactions
 - **Adjust stock** — correct physical count discrepancies with a required reason field
 - **Parts catalog** — searchable part master with active/inactive state, minimum quantities, and per-location balances
 - **Transaction history** — every balance change is logged; nothing is ever deleted or silently overwritten
 - **Dashboard** — low-stock alerts, recent activity, and quick-action buttons visible at a glance
+- **Settings** — CSV exports, reviewed CSV imports, backups and access to the backup and export folders
 
 The design philosophy is: **make the correct action obvious, make mistakes hard, and make recovery easy.**
 
-The sidebar groups related work into **Catalog** (Parts and BOM) and **Stock** (Receive, Ship, Move, and Adjust). Dashboard, History, and Settings remain separate destinations. Dashboard quick actions and global part search open the matching subtab directly.
+The sidebar groups related work into **Catalog** (Parts, BOM and BOM explorer) and **Stock** (Receive, Ship, Move, and Adjust). Dashboard, History, and Settings remain separate destinations. Ctrl+1–9 (Cmd on macOS) open the numbered destinations and Ctrl+K searches Parts.
 
 ---
 
 ## Screenshots
 
-The newer [pywebview desktop frontend](#optional-live-desktop-frontend) shown below uses sample inventory in a temporary database.
+The screenshots use sample inventory in a temporary database.
 
 **Dashboard** — low-stock alerts, inventory summaries, and quick actions.
 
@@ -51,7 +52,7 @@ The newer [pywebview desktop frontend](#optional-live-desktop-frontend) shown be
 | Layer | Technology |
 |---|---|
 | Language | Python 3.12+ |
-| UI | PySide6 (Qt6) |
+| UI | TypeScript (Vite build) in pywebview with Qt WebEngine (PySide6) |
 | Data | SQLite + SQLAlchemy ORM |
 | Packaging | PyInstaller (Linux, Windows and macOS standalone bundles) |
 | Tests | pytest |
@@ -64,35 +65,25 @@ The store is SQLite-backed through SQLAlchemy while preserving a small UI-facing
 ## Architecture
 
 ```
+inventory_desktop.py        # The application launcher
 inventory_control/
-├── app.py                  # PySide6 entry point — startup backup, store, style, main window
-├── desktop.py              # pywebview entry point — launch options, logging, window
+├── desktop.py              # Launch options, startup backup, logging, pywebview window
 ├── bridge.py               # InventoryBridge — narrow validated use cases for the frontend
+├── utilities.py            # Launch-aware paths, file dialog and folder opening
 ├── desktop_smoke*.py       # Native desktop smoke check (--smoke-check)
 ├── backup.py               # SQLite backup helper with retention
 ├── import_export.py        # CSV export and validated import preview/commit
-├── config.py               # Path constants (data/, backups/, exports/, logs/)
+├── config.py               # Default path constants (data/, backups/, exports/, logs/)
 ├── db.py                   # SQLite engine/session setup and pragmas
 ├── migrations.py           # Lightweight schema bootstrap/version setting
 ├── models.py               # Detached dataclass DTOs returned by the store
 ├── orm.py                  # SQLAlchemy ORM tables
-├── store.py                # InventoryStore — SQLite-backed service facade + subscriber pattern
-└── ui/
-    ├── store.py            # Shared operational store for the PySide6 UI
-    ├── main_window.py      # MainWindow + grouped sidebar navigation
-    ├── views.py            # Task-based views, including BOM and Settings
-    ├── bom_flowchart.py    # Nested BOM flowchart and build capacity
-    ├── widgets.py          # Shared components: Card, BaseView, PartCombo, Toast, ToastManager, add_field()
-    └── style.py            # Global QSS theme
-frontend/                   # Optional pywebview frontend (Vite + TypeScript)
+├── ledger.py               # Only writer of balance quantities and transaction rows
+└── store.py                # InventoryStore — SQLite-backed service facade
+frontend/                   # The user interface (Vite + TypeScript)
 ```
 
-**Data flow:** Views gather input → call `STORE` methods → display results via toast notifications. No business logic lives inside views, and views never write database rows directly.
-
-Store notifications refresh subscribed views after mutations commit. A failed
-observer is logged without rejecting the committed operation or stopping other
-observers. Shipment drafts with ineligible BOM components display a blocked
-preview until the eligibility issue is resolved.
+**Data flow:** the frontend gathers input → calls the typed bridge → the bridge validates and calls `InventoryStore` → the frontend displays the result. Inventory rules live in Python; the frontend never computes stock or reads the database.
 
 ---
 
@@ -100,11 +91,11 @@ preview until the eligibility issue is resolved.
 
 **Transaction-first inventory.** Every balance change produces a transaction record. The balance table is for fast lookup; the transaction log is the source of truth. Balances can be recalculated from transactions at any time.
 
-**No negative stock.** Shipping, moving, or scrapping beyond available quantity raises a `ValueError` with a plain-language message. The UI catches it and shows a toast — operators never see a stack trace.
+**No negative stock.** Shipping, moving, or scrapping beyond available quantity raises a `ValueError` with a plain-language message. The bridge returns it as a readable error — operators never see a stack trace.
 
 **No hard deletes.** Parts and locations use `active = False`. Transaction and shipment records are never removed; mistakes are corrected with reversing transactions (e.g., `RETURN` corrects an erroneous `SHIP`).
 
-**Business logic in services, not views.** Views are input collectors and result displayers. This boundary keeps the service layer independently testable and the UI layer replaceable.
+**Business logic in services, not the frontend.** The frontend collects input and displays results. This boundary keeps the service layer independently testable.
 
 **Move = two atomic transaction rows.** A stock move creates `MOVE_OUT` from the source and `MOVE_IN` to the destination inside a single database transaction — both succeed or both roll back.
 
@@ -131,41 +122,59 @@ RETURN        Reversal of an erroneous outbound transaction
 
 ---
 
-## Running the App
+## Install and run
 
-```bash
-pip install PySide6 SQLAlchemy
-python inventory_visualizer.py
-```
+InvSys has one desktop application. It runs either from a source checkout or from
+a standalone bundle.
 
-No database setup required — default locations (`Receiving`, `Stock`, `Shipping Bench`, `Scrap`) are created on first launch.
-
----
-
-## Optional Live Desktop Frontend
-
-The new pywebview shell provides a live Attention first dashboard and parts
-catalog: search/filter/sort, create parts, inspect lot/location stock, receive real
-lots, review and ship standard stock or existing nested BOM parents, move lots
-between locations, reconcile Adjust Count, and search and sort History with persisted
-shipment/component traceability. The original Ctrl+1–9 destinations and Ctrl+K work. Drafts survive session
-navigation; results and audit records survive restart. It uses the existing InventoryStore
-and SQLite schema and remembers operator/theme choices. BOM authoring, a read-only
-BOM explorer, and Settings with five CSV exports, backups and folder access, and reviewed Parts, Inventory receipt and BOM CSV imports are
-available in the shell; other workflows remain in the original PySide6 application.
+**From source** — Python 3.12+, Node 22+ (22.12+ on the 22.x line) and a graphical
+desktop:
 
 ```bash
 pip install -r requirements-desktop.txt
 npm ci --prefix frontend
 npm run build --prefix frontend
-python inventory_desktop.py --database /tmp/invsys-review/inventory.db
+python inventory_desktop.py
 ```
 
-Omit `--database` to use the existing operational data and startup backups.
-Built assets load offline without a frontend development server or HTTP server.
-See [desktop launch, scope, and validation](docs/frontend/desktop.md), the
-[standalone offline bundle](docs/frontend/packaging.md) (build, install and package
-smoke; Linux, Windows and macOS) and the [frontend roadmap](docs/frontend/roadmap.md).
+On Linux, Qt WebEngine needs a few shared system libraries; the list is
+`QT_APT_PACKAGES` in [`ci.yml`](.github/workflows/ci.yml). Built assets load
+offline over `file://`: no development server, CDN or HTTP service is involved.
+
+**Standalone bundle** — Linux, Windows and macOS bundles are built from the
+checkout with `scripts/package_bundle.py` and need no Python or Node on the
+operator's machine. [Standalone offline bundle](docs/frontend/packaging.md) covers
+build, install, prerequisites and the package smoke. Installers, code signing and
+published releases do not exist.
+
+## Choosing the data
+
+| Launch | Database | Backups, exports, logs |
+| --- | --- | --- |
+| `python inventory_desktop.py` | `data/inventory.db` in the checkout | `backups/`, `exports/`, `logs/` in the checkout |
+| the same with `INVSYS_HOME` set | `$INVSYS_HOME/data/inventory.db` | under `$INVSYS_HOME` |
+| `python inventory_desktop.py --database <file>` | `<file>` | beside `<file>` |
+| standalone bundle | `--database <file>` is **required** | beside `<file>` |
+
+No database setup is required: default locations (`Receiving`, `Stock`,
+`Shipping Bench`, `Scrap`) are created on first launch. Nothing is moved or copied
+for you. To try the application without touching real inventory, pass a
+disposable `--database`.
+
+## Utilities, restore and rollback
+
+- **Backups:** one is taken at every launch before the database is opened, and
+  Settings > Create backup takes a verified one on demand. The newest 20 are kept.
+- **CSV:** Settings exports Parts, Inventory, Transactions, Shipments and BOM
+  definitions, and imports Parts, Inventory receipts and BOM definitions after a
+  row-level preview and explicit confirmation.
+- **Restore and rollback** are closed-application, operator-assisted file
+  procedures; there is no in-app restore. Follow
+  [cutover, restore and rollback](docs/frontend/cutover.md). A restored backup lacks
+  every later stock change, so reconcile the ledger before resuming work.
+
+See [desktop behaviour and the bridge contract](docs/frontend/desktop.md) and the
+[roadmap](docs/frontend/roadmap.md).
 
 ---
 
@@ -209,7 +218,7 @@ uses a throwaway one).
 
 ## Database
 
-The app stores data locally at `data/inventory.db`. Startup backups are written to `backups/inventory-YYYYMMDD-HHMMSS.db`, with the latest 20 backups retained.
+The app stores data locally in one SQLite file (see [choosing the data](#choosing-the-data)). Startup backups are written to `backups/inventory-YYYYMMDD-HHMMSS-startup.db`, with the latest 20 backups retained.
 
 SQLite is opened with foreign keys, WAL mode, and a busy timeout enabled.
 
@@ -248,13 +257,14 @@ Shipment number format: `SHP-YYYYMMDD-0001` (counter resets per day).
 - Persistent nested BOM tables and BOM shipment component snapshots
 - Required lot tracking for stock-changing workflows
 - Automatic startup backups and a manual backup button
+- Standalone Linux, Windows and macOS bundles
 - CSV export (parts, inventory, transactions, shipments, BOM definitions)
 - CSV import (parts, inventory receipts, BOM) with row-level preview and validation
 - Service facade with regression and persistence tests
 
 **Remaining**
-- Application log file for the original application (`logs/app.log`)
-- PyInstaller packaging and MVP hardening
+- Installers, code signing and release publication
+- MVP hardening
 
 **Should-have**
 - Barcode field on parts; barcode-compatible search input
@@ -281,25 +291,25 @@ Shipment number format: `SHP-YYYYMMDD-0001` (counter resets per day).
 | 5 | Move / Adjust UI | Done |
 | 6 | Dashboard + History | Done |
 | 7 | CSV import/export + backup | Done |
-| 8 | MVP hardening + PyInstaller | Planned |
+| 8 | MVP hardening (PyInstaller bundles delivered) | In Progress |
 
 ---
 
 ## Restoring a Backup
 
-```
-1. Close the app.
-2. Open the backups/ folder.
-3. Copy the desired backup file.
-4. Rename it to inventory.db.
-5. Move the current data/inventory.db and any inventory.db-wal / inventory.db-shm
-   files somewhere safe (never leave the -wal/-shm files beside the restored file).
-6. Put the renamed backup at data/inventory.db.
-7. Restart the app.
-```
+Short form; the [full procedure](docs/frontend/cutover.md#restore-from-a-backup-closed-application)
+covers failures and reconciliation.
 
-Stock changes made after the backup are not in it. Reconcile ledger activity recorded
-since the backup before resuming work; see `docs/frontend/desktop.md` for the full procedure.
+```
+1. Close every InvSys program.
+2. Move inventory.db and any inventory.db-wal / inventory.db-shm files from the
+   database folder to a safe place. Never delete them, and never leave the -wal/-shm
+   files beside the restored file.
+3. Copy the chosen backup from that inventory's backups/ folder into the database
+   folder as inventory.db.
+4. Launch with the same data selection and check Parts, Lots and History.
+5. Reconcile stock changes made after the backup before resuming work.
+```
 
 ---
 

@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from inventory_control.bridge import InventoryBridge
 from inventory_control.store import InventoryStore
 
@@ -76,6 +78,24 @@ def test_catalog_search_filters_sort_and_balances(tmp_path):
     assert bridge.search_parts({"sort": "unknown"})["error"]["code"] == "VALIDATION"
 
 
+@pytest.mark.parametrize("field", ["quantity", "minimum_quantity"])
+def test_catalog_sorts_quantities_as_numbers(tmp_path, field):
+    store = InventoryStore(tmp_path / "inventory.db", seed=False)
+    # Part numbers run against the quantities, and "10" sorts before "9" as text.
+    for number, value in (("A", 100), ("B", 10), ("C", 9), ("D", 2)):
+        store.add_part(number, number, minimum_quantity=value)
+        store.receive(number, value, "Stock", "L1", "Pat")
+    bridge = InventoryBridge(store)
+
+    def ordered(descending):
+        found = bridge.search_parts({"sort": field, "descending": descending})["data"]
+        return [part[field] for part in found]
+
+    assert ordered(False) == [2, 9, 10, 100]
+    assert ordered(True) == [100, 10, 9, 2]
+    store.engine.dispose()
+
+
 def test_creation_errors_and_restart(tmp_path):
     path = tmp_path / "inventory.db"
     store = InventoryStore(path, seed=False)
@@ -101,6 +121,8 @@ def test_creation_errors_and_restart(tmp_path):
         {**request, "minimum_quantity": 1.5},
         {**request, "minimum_quantity": -1},
         {**request, "description": ""},
+        {**request, "part_number": ""},
+        {**request, "part_number": "   "},
         {**request, "part_number": "B", "location": "unknown"},
         {**request, "active": False},
     ):

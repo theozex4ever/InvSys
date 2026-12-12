@@ -383,7 +383,7 @@ class InventoryBridge:
             raise ValueError("Recipient required.")
         if check_inventory and self._store.bom_children(fields["part_number"]):
             raise ValueError(
-                "BOM shipping is unavailable here. Use the original application to review allocations."
+                "This part has a BOM. Review it as a BOM shipment to see component lot allocations."
             )
         return fields
 
