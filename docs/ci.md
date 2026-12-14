@@ -15,7 +15,7 @@ pull_request / push main / merge_group / weekly
 ├─ Python static analysis ── ruff lint, ruff format, mypy --strict, lock freshness
 ├─ Tests ×4 ──────────────── Ubuntu 3.12 · 3.13 · 3.14 (+coverage), Windows 3.12
 ├─ Frontend build ─────────► dist artifact ─┬─► Desktop E2E (native smoke, Xvfb)
-│                                          └─► Package build ×2 ─► smoke / upgrade / performance ×2 (separate runners)
+│    (tsc, node:test, build)               └─► Package build ×2 ─► smoke / upgrade / performance ×2 (separate runners)
 ├─ Dependency audit ──────── pip-audit (hash-locked set), npm audit
 ├─ Dependency review ─────── PR-only: blocks newly introduced vulnerable deps
 │
@@ -116,7 +116,8 @@ local-check workflow, so no hooks are installed.
 | **Hermetic tests** | the run writes anything into the checkout | Tests once created `data/inventory.db`, the *operational* database path. `INVSYS_HOME` now points them at a throwaway directory. |
 | **OS matrix** | Windows-only failures (macOS paused, see above) | It is a desktop app; operators are unlikely to run Ubuntu. |
 | **npm ci --ignore-scripts** + `npm audit signatures` | install hooks, unsigned or tampered packages | No dependency code runs during install. |
-| **Strict tsc** | type errors incl. unchecked indexing, inexact optionals | `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and friends. |
+| **Strict tsc** | type errors incl. unchecked indexing, inexact optionals | `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and friends. Page code and Node-run code (tests, Vite config) are separate programs, so neither sees the other's globals. |
+| **node:test** (`npm test`) | a Mutation recovery rule breaks: what locks, what counts as a rejection, what unlocks | The lock that stops a repeated stock submission is a pure module, so every phase is tested without a browser. |
 | **check-dist** | missing/empty assets, any network URL, gzipped size over budget, module scripts | The desktop shell loads `file://` with no server: a CDN link or `type="module"` would break offline use. |
 | **Reproducible build** | two builds of one commit differ | Cheap proof the artifact depends only on the source and lockfile. |
 | **Desktop E2E** | any step of the native smoke | Real pywebview + Qt WebEngine against the *exact* bytes the frontend job built: receipts, shipments, BOM review, reconciliation after lost responses, both themes, four viewports, keyboard focus, restart persistence, a startup backup on the second launch. Screenshots are uploaded. |

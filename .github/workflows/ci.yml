@@ -273,6 +273,9 @@ jobs:
       - name: Type-check (strict tsc)
         run: npm run check
 
+      - name: Unit tests (node:test, no browser)
+        run: npm test
+
       - name: Build
         run: npm run build:assets
 
