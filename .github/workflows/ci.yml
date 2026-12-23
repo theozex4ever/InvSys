@@ -119,7 +119,7 @@ jobs:
         run: mypy
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.32"
           enable-cache: false
@@ -148,8 +148,8 @@ jobs:
           # at the minimum supported Python.
           - os: windows-2025
             python: "3.12"
-          - os: macos-15
-            python: "3.12"
+          # macOS legs are paused (slow, hosted-runner capacity queues); the
+          # macOS-only steps below stay in place for re-enabling.
     env:
       QT_QPA_PLATFORM: offscreen
       # Coverage is measured on one leg only. Python 3.14 traces branches with
@@ -257,7 +257,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
@@ -272,6 +272,9 @@ jobs:
 
       - name: Type-check (strict tsc)
         run: npm run check
+
+      - name: Unit tests (node:test, no browser)
+        run: npm test
 
       - name: Build
         run: npm run build:assets
@@ -381,8 +384,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-          # Apple silicon; the bundle targets the runner's architecture only.
-          - os: macos-15
+          # macOS (macos-15, Apple silicon) is paused; see python-tests.
           - os: windows-2025
     steps:
       - name: Check out source
@@ -466,15 +468,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        # macOS (macos-15, bundle invsys-desktop.app) is paused; its steps remain.
+        os: [ubuntu-24.04, windows-2025]
         check: [smoke, upgrade, performance]
         # Includes augment every check on the matching OS.
         include:
           - os: ubuntu-24.04
             bundle: invsys-desktop
-          # Apple silicon; the bundle targets the runner's architecture only.
-          - os: macos-15
-            bundle: invsys-desktop.app
           - os: windows-2025
             bundle: invsys-desktop
     env:
@@ -746,7 +746,7 @@ jobs:
             -r requirements-package.lock.txt
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           package-manager-cache: false
@@ -766,7 +766,7 @@ jobs:
       # Blocks a PR that *introduces* a vulnerable or low-trust dependency,
       # comparing the PR's manifests against its base.
       - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           show-openssf-scorecard: true

@@ -19,11 +19,11 @@ migration phases and rules.
 
 Follow `AGENTS.md` for validation: push the change and wait for green CI on
 the latest commit before reporting completion. CI executes the tests, including
-the five OS/Python legs and native desktop and package smoke checks.
+the four OS/Python legs (macOS is paused) and native desktop and package smoke checks.
 See `docs/ci.md` for the wait helper, failure reporting, and optional local
 debugging commands.
 
-The standalone Linux, Windows and macOS bundles are built and smoke-tested with
+The standalone Linux and Windows bundles are built and smoke-tested (macOS CI legs are paused) with
 `scripts/package_bundle.py` (locked `requirements-package.lock.txt`); see
 `docs/frontend/packaging.md`. CI runs it as `package-build` and `package-smoke`.
 
@@ -63,6 +63,9 @@ The launcher owns its store and exposes narrow use cases through `InventoryBridg
 in `bridge.py`. Built Vite/TypeScript assets load offline through pywebview with
 no HTTP server. `frontend/src/bridge.ts` defines the typed client and DTOs;
 `main.ts`, `stock.ts`, and `history.ts` handle page and workflow state.
+`frontend/src/mutationRecovery.ts` holds the Mutation recovery rule below as a
+state machine with no DOM or imports. Move uses it; the other mutating pages keep
+their own copy until issue #91 moves them.
 
 **Existing utilities** — `backup.py` handles SQLite backups and retention;
 `import_export.py` provides CSV export and validated import previews/commits.
@@ -91,7 +94,9 @@ For desktop use cases, test the public bridge against a real temporary SQLite
 database. Assert externally observable results and persistence, keeping the
 existing service and Qt regressions. Strict TypeScript checking and production
 builds complement the native desktop workflow and keyboard smoke checks.
-No frontend test runner is installed. Report only checks actually executed.
+Frontend modules without DOM access are tested with `node:test` in `frontend/tests`
+(`npm test --prefix frontend`, Node 22.18+); page code has no unit tests.
+Report only checks actually executed.
 
 ## Transaction Types
 

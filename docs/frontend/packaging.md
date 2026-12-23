@@ -1,5 +1,9 @@
 # Standalone offline bundle
 
+**Target platforms:** Windows 11 is the primary operator platform and Linux is
+occasional. macOS is not a target; its build path and evidence below are retained
+history, and its CI legs are paused.
+
 `scripts/package_bundle.py` turns the built frontend and the pywebview launcher into
 a self-contained, one-directory bundle that runs without Python, Node, a frontend
 development server, a CDN or any inventory HTTP service. Linux (ticket #52),
@@ -121,10 +125,10 @@ and logs live beside the selected database, never in the bundle.
 
 Prerequisites on the operator's workstation:
 
-- 64-bit Windows 10 or 11 (Qt 6's supported Windows versions) and a normal desktop
-  session. **Verified target:** the GitHub `windows-2025` runner (Windows Server 2025
-  Datacenter, build 26100), see the evidence below. Windows 10/11 desktop editions
-  have not been run.
+- 64-bit Windows 11 and a normal desktop session. Windows 10 is not a supported
+  target. **Verified target:** the GitHub `windows-2025` runner (Windows Server 2025
+  Datacenter, build 26100, the same build line as Windows 11 24H2), see the evidence
+  below. Windows 11 desktop editions have not been run in CI.
 - Nothing else: the bundle carries Python, Qt and Qt WebEngine with the runtime
   libraries they ship. Qt WebEngine falls back to software rendering without a GPU (the CI
   runner has none). No .NET runtime, WebView2, Node or Python install is needed.
@@ -341,7 +345,8 @@ parity acceptance is ticket 18 and is not claimed here.
 
 ## CI
 
-The `package-build` matrix (`ubuntu-24.04`, `windows-2025`, `macos-15`)
+The `package-build` matrix (`ubuntu-24.04`, `windows-2025`; `macos-15` is
+[paused](../ci.md#shape), with its steps kept for re-enabling)
 downloads the exact `frontend-dist` artifact, installs the hash-locked packaging
 tools, builds one archive per OS and verifies the checkout stayed clean. It
 uploads archives as `package-archive-<os>` for one day, and build logs as
@@ -352,11 +357,11 @@ separate runners for smoke, upgrade/restore and performance checks. Every check
 uses the same built bytes. Linux smoke/upgrade uses Xvfb and empty network
 namespaces; Windows uses an interactive desktop and outbound firewall rules;
 macOS uses the logged-in session and verifies the application seal. Performance
-runs in isolation from the other probes. All builds and all nine checks feed
+runs in isolation from the other probes. All builds and all six checks feed
 **CI gate**.
 
 Validation records, logs, captures and archive checksums remain in
-`package-evidence-<os>-<check>` for 90 days, including failed-step output. The
+`package-evidence-<os>-<check>` for 90 days, including failed-step output. When enabled, the
 macOS smoke leg also uploads the intact archive and `SHA256SUMS` as
 `macos-standalone-bundle` for seven days for native-panel acceptance. It appears
 once smoke passes, before upgrade and performance finish, so use it only from a run
@@ -381,7 +386,7 @@ launcher contract (explicit `--database`, `--smoke-check`) is unchanged.
 
 See the recorded Linux, Windows and macOS runs and pending manual acceptance below. Not established
 by these tickets:
-Windows 10/11 desktop editions, Linux distributions and macOS versions other than the recorded
+Windows 11 desktop editions, Linux distributions and macOS versions other than the recorded
 ones, Intel Macs, the glibc compatibility matrix, Gatekeeper approval of a
 quarantined download, performance on designated workstations (measured on the hosted runners and one local Linux machine: [performance.md](performance.md)), human
 operator acceptance, Developer ID signing, notarization, installers, auto-update

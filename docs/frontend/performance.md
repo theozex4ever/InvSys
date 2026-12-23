@@ -145,7 +145,7 @@ was 34,000 B, **exactly at it, with no headroom**. Issue #91 has since raised th
 `app.js` budget to 35,000 B as an explicit, **temporary** decision, for the operator-name
 fixes in Adjust and Receive and for migrating to one Mutation recovery module. It is
 lowered to the measured size plus a small margin at that issue's checkpoint (see
-[desktop.md](desktop.md)).
+[desktop.md](desktop.md)). With the module and Move migrated, `app.js` is 34,975 B.
 
 Not changed, and why it matters: opening Ship still reads and builds a 10,000-option
 list for the Part (about 1.2 s locally, 0.9 s of it Python's answer and transfer). It

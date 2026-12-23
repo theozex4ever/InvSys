@@ -53,7 +53,7 @@ The newer [pywebview desktop frontend](#optional-live-desktop-frontend) shown be
 | Language | Python 3.12+ |
 | UI | PySide6 (Qt6) |
 | Data | SQLite + SQLAlchemy ORM |
-| Packaging | PyInstaller (Linux, Windows and macOS standalone bundles) |
+| Packaging | PyInstaller standalone bundles: Windows 11 (primary target) and Linux |
 | Tests | pytest |
 | Lint / Format | ruff |
 
@@ -165,7 +165,7 @@ Omit `--database` to use the existing operational data and startup backups.
 Built assets load offline without a frontend development server or HTTP server.
 See [desktop launch, scope, and validation](docs/frontend/desktop.md), the
 [standalone offline bundle](docs/frontend/packaging.md) (build, install and package
-smoke; Linux, Windows and macOS) and the [frontend roadmap](docs/frontend/roadmap.md).
+smoke; Windows 11 and Linux) and the [frontend roadmap](docs/frontend/roadmap.md).
 
 ---
 
@@ -178,8 +178,8 @@ only when all of these do:
 | --- | --- |
 | Workflow lint | actionlint + shellcheck and zizmor (pedantic) on the workflows themselves |
 | Python static analysis | ruff lint and format, `mypy --strict` on the domain core, lock files in sync |
-| Tests | Ubuntu (Python 3.12, 3.13, 3.14), Windows and macOS; random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
-| Frontend build | install without scripts, registry signatures, strict `tsc`, self-contained assets within size budgets, reproducible build |
+| Tests | Ubuntu (Python 3.12, 3.13, 3.14) and Windows (macOS paused); random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
+| Frontend build | install without scripts, registry signatures, strict `tsc`, `node:test` unit tests, self-contained assets within size budgets, reproducible build |
 | Desktop E2E | the native `--smoke-check` (pywebview + Qt WebEngine under Xvfb) against the exact assets built above, twice, with screenshots |
 | Dependency audit / review | pip-audit and npm audit over the locked trees; PRs may not add vulnerable dependencies |
 
