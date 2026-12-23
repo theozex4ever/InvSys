@@ -107,8 +107,15 @@ def check_move(window: Any, wait: Any) -> None:
     wait("!document.querySelector('#move-recovery').hidden")
     run("window.pywebview.api.move = window.moveReal")
     require(
-        "document.querySelector('#move-error').textContent.includes('Completion is uncertain') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').disabled && document.querySelector('#move-quantity').value === '2'",
+        "document.querySelector('#move-error').textContent.includes('Completion is uncertain') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').disabled && document.querySelector('#move-quantity').value === '2' && document.querySelector('#move-refresh').disabled",
         "ambiguous result locks and preserves the draft",
+    )
+    run(
+        "document.querySelector('[data-page=dashboard]').click(); const entry = document.createElement('button'); entry.dataset.stock = 'move'; entry.dataset.number = 'DESKTOP-MOVE'; document.body.append(entry); entry.click(); entry.remove()"
+    )
+    require(
+        "!document.querySelector('#move').hidden && document.querySelector('#move-error').textContent.includes('Verify the uncertain move before starting another.') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').value === '2'",
+        "contextual entry while uncertain explains the lock",
     )
     run("""
         window.moveContext = window.pywebview.api.stock_context;

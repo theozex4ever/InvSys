@@ -18,11 +18,11 @@ phases and frontend rules.
 
 Follow `AGENTS.md` for validation: push the change and wait for green CI on
 the latest commit before reporting completion. CI executes the tests, including
-the five OS/Python legs and native desktop and package smoke checks.
+the four OS/Python legs (macOS is paused) and native desktop and package smoke checks.
 See `docs/ci.md` for the wait helper, failure reporting, and optional local
 debugging commands.
 
-The standalone Linux, Windows and macOS bundles are built and smoke-tested with
+The standalone Linux and Windows bundles are built and smoke-tested (macOS CI legs are paused) with
 `scripts/package_bundle.py` (locked `requirements-package.lock.txt`); see
 `docs/frontend/packaging.md`. CI runs it as `package-build` and `package-smoke`.
 
@@ -56,7 +56,10 @@ and schema bootstrap live in `db.py` and `migrations.py`.
 store and exposes narrow use cases through `InventoryBridge` in `bridge.py`. Built
 Vite/TypeScript assets load offline through pywebview (Qt WebEngine) with no HTTP
 server. `frontend/src/bridge.ts` defines the typed client and DTOs; `main.ts`,
-`stock.ts`, and `history.ts` handle page and workflow state. Other pages:
+`stock.ts`, and `history.ts` handle page and workflow state.
+`mutationRecovery.ts` holds the Mutation recovery rule below as a state machine with
+no DOM or imports; Move uses it, and the other mutating pages keep their own copy
+until issue #91 moves them. Other pages:
 `partEdit.ts`, `move.ts`, `adjust.ts`, BOM authoring (`bom.ts`), the read-only BOM
 explorer (`bom-explore.ts`) and Settings backups/folders, CSV exports and
 Parts/Inventory receipt/BOM CSV imports (`settings.ts`, `imports.ts`).
@@ -87,7 +90,9 @@ For desktop use cases, test the public bridge against a real temporary SQLite
 database. Assert externally observable results and persistence, keeping the
 existing service regressions and the native smoke probes. Strict TypeScript checking and production
 builds complement the native desktop workflow and keyboard smoke checks.
-No frontend test runner is installed. Report only checks actually executed.
+Frontend modules without DOM access are tested with `node:test` in `frontend/tests`
+(`npm test --prefix frontend`, Node 22.18+); page code has no unit tests.
+Report only checks actually executed.
 
 ## Transaction Types
 

@@ -54,7 +54,7 @@ The screenshots use sample inventory in a temporary database.
 | Language | Python 3.12+ |
 | UI | TypeScript (Vite build) in pywebview with Qt WebEngine (PySide6) |
 | Data | SQLite + SQLAlchemy ORM |
-| Packaging | PyInstaller (Linux, Windows and macOS standalone bundles) |
+| Packaging | PyInstaller standalone bundles: Windows 11 (primary target) and Linux |
 | Tests | pytest |
 | Lint / Format | ruff |
 
@@ -141,7 +141,7 @@ On Linux, Qt WebEngine needs a few shared system libraries; the list is
 `QT_APT_PACKAGES` in [`ci.yml`](.github/workflows/ci.yml). Built assets load
 offline over `file://`: no development server, CDN or HTTP service is involved.
 
-**Standalone bundle** — Linux, Windows and macOS bundles are built from the
+**Standalone bundle** — Windows 11 (primary target) and Linux bundles are built from the
 checkout with `scripts/package_bundle.py` and need no Python or Node on the
 operator's machine. [Standalone offline bundle](docs/frontend/packaging.md) covers
 build, install, prerequisites and the package smoke. Installers, code signing and
@@ -187,8 +187,8 @@ only when all of these do:
 | --- | --- |
 | Workflow lint | actionlint + shellcheck and zizmor (pedantic) on the workflows themselves |
 | Python static analysis | ruff lint and format, `mypy --strict` on the domain core, lock files in sync |
-| Tests | Ubuntu (Python 3.12, 3.13, 3.14), Windows and macOS; random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
-| Frontend build | install without scripts, registry signatures, strict `tsc`, self-contained assets within size budgets, reproducible build |
+| Tests | Ubuntu (Python 3.12, 3.13, 3.14) and Windows (macOS paused); random order, warnings as errors, 85 % branch-coverage floor, no writes into the checkout |
+| Frontend build | install without scripts, registry signatures, strict `tsc`, `node:test` unit tests, self-contained assets within size budgets, reproducible build |
 | Desktop E2E | the native `--smoke-check` (pywebview + Qt WebEngine under Xvfb) against the exact assets built above, twice, with screenshots |
 | Dependency audit / review | pip-audit and npm audit over the locked trees; PRs may not add vulnerable dependencies |
 
@@ -257,7 +257,7 @@ Shipment number format: `SHP-YYYYMMDD-0001` (counter resets per day).
 - Persistent nested BOM tables and BOM shipment component snapshots
 - Required lot tracking for stock-changing workflows
 - Automatic startup backups and a manual backup button
-- Standalone Linux, Windows and macOS bundles
+- Standalone Windows 11 and Linux bundles (macOS validation is paused)
 - CSV export (parts, inventory, transactions, shipments, BOM definitions)
 - CSV import (parts, inventory receipts, BOM) with row-level preview and validation
 - Service facade with regression and persistence tests
