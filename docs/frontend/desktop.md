@@ -130,7 +130,9 @@ recovery module. The module and Move's migration took `app.js` from 34,050 B to
 34,975 B gzip. Adjust's migration, with the Part and Lot option helpers it now shares
 with Move, Receive, Ship and BOM, left it at 34,950 B; Receive and Ship, with the recovery wording and audit list all four
 pages now share, at 34,878 B. The checkpoint then lowered the budget to **34,950 B**, the
-measured size plus a small margin.
+measured size plus a small margin. With BOM authoring, Part edit, Create Part and CSV
+imports migrated as well, `app.js` is 34,934 B. Settings kept its own backup lock: its
+other actions need no recovery, so the module would only have added code.
 
 ## Standalone bundle
 

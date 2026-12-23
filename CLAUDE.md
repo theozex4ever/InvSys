@@ -58,8 +58,8 @@ Vite/TypeScript assets load offline through pywebview (Qt WebEngine) with no HTT
 server. `frontend/src/bridge.ts` defines the typed client and DTOs; `main.ts`,
 `stock.ts`, and `history.ts` handle page and workflow state.
 `mutationRecovery.ts` holds the Mutation recovery rule below as a state machine with
-no DOM or imports; every mutating page uses it except CSV imports and Settings, which
-keep their own copy until issue #91 moves them. Other pages:
+no DOM or imports, and every mutating page uses it; Settings keeps its own backup lock
+but decides what is uncertain with the module's `isRejection`. Other pages:
 `partEdit.ts`, `move.ts`, `adjust.ts`, BOM authoring (`bom.ts`), the read-only BOM
 explorer (`bom-explore.ts`) and Settings backups/folders, CSV exports and
 Parts/Inventory receipt/BOM CSV imports (`settings.ts`, `imports.ts`).
