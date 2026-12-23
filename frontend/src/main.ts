@@ -248,11 +248,12 @@ document.addEventListener('click', event => {
   if (target.dataset.shipment && api) { void history.inspect(target.dataset.shipment, target); }
   if (target.dataset.page) navigate(target.dataset.page as Page);
   if (target.dataset.part && api) void openPart(target.dataset.part, target);
-  if (target.dataset.stock && api && !target.closest('#drawer-data')) {
-    const mode = target.dataset.stock as 'receive' | 'ship' | 'move';
-    navigate(mode, false); void (mode === 'move' ? move.open(target.dataset.number) : stock.open(mode, target.dataset.number));
+  const mode = target.dataset.adjust ? 'adjust' : target.dataset.stock as 'receive' | 'ship' | 'move' | undefined;
+  if (mode && api) {
+    const number = target.dataset.adjust ?? target.dataset.number;
+    if (target.closest('#drawer-data')) leaveDrawer();
+    navigate(mode, false); void (mode === 'move' ? move.open(number) : mode === 'adjust' ? adjust.open(number) : stock.open(mode, number));
   }
-  if (target.dataset.adjust && api && !target.closest('#drawer-data')) { navigate('adjust', false); void adjust.open(target.dataset.adjust); }
   if (target.hasAttribute('data-new')) openCreate(target);
   if (target.hasAttribute('data-low-stock')) {
     search.query = ''; search.status = 'all'; search.low_stock = true;
@@ -280,11 +281,6 @@ $('#drawer-data').onclick = event => {
     void history.open(target.dataset.partHistory);
     $('#history-query').focus();
   }
-  if (target?.dataset.stock && api) {
-    const mode = target.dataset.stock as 'receive' | 'ship' | 'move';
-    leaveDrawer(); navigate(mode, false); void (mode === 'move' ? move.open(target.dataset.number) : stock.open(mode, target.dataset.number));
-  }
-  if (target?.dataset.adjust && api) { leaveDrawer(); navigate('adjust', false); void adjust.open(target.dataset.adjust); }
 };
 $('#operator').addEventListener('input', () => { stock.operatorChanged(); move.operatorChanged(); adjust.operatorChanged(); imports.forEach(item => item.operatorChanged()); });
 // Select the kept query so typing replaces it.
