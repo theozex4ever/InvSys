@@ -423,6 +423,28 @@ def check_part_creation_recovery(window: Any, wait: Any) -> str:
         "JSON.stringify(window.smokeCreated) === '[1,1]' && window.smokeCreateCalls === 2",
         "each Part persisted exactly once without automatic retries",
     )
+    # A drawer's close event is queued: when it arrives after the drawer has reopened, the
+    # new Part must still load. The held read makes the event arrive first.
+    run(f"""
+        window.smokeDrawerOpen = number => {{ const entry = document.createElement('button'); entry.dataset.part = number; document.body.append(entry); entry.click(); entry.remove(); }};
+        window.smokeDrawerOpen('{created}');
+    """)
+    wait(f"document.querySelector('#drawer-data').textContent.includes('{created}')")
+    run(f"""
+        window.smokeDrawerRelease = null;
+        window.smokeAPI.part_detail = async number => {{
+            const result = await window.smokePartRead(number);
+            return await new Promise(resolve => {{ window.smokeDrawerRelease = () => resolve(result); }});
+        }};
+        window.smokeDrawerClosed = false;
+        document.querySelector('#drawer').addEventListener('close', () => {{ window.smokeDrawerClosed = true; }}, {{once: true}});
+        document.querySelector('#drawer').close(); window.smokeDrawerOpen('{unsent}');
+    """)
+    wait("window.smokeDrawerClosed && !!window.smokeDrawerRelease")
+    run("window.smokeAPI.part_detail = window.smokePartRead; window.smokeDrawerRelease()")
+    wait(f"document.querySelector('#drawer-data').textContent.includes('{unsent}')")
+    run("document.querySelector('#close-drawer').click()")
+    wait("!document.querySelector('#drawer').open")
     # Resubmitting an existing number is rejected by Python rather than duplicated.
     run("document.querySelector('#add-part').click()")
     wait("document.querySelector('#create-dialog').open")
