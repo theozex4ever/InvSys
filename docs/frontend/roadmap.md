@@ -35,6 +35,13 @@ is recorded in [packaging.md](packaging.md#recorded-copied-data-upgrade-and-rest
 
 Update this table when a phase meaningfully changes.
 
+## Deferred UI SDK integration
+
+A selective [UI SDK integration pilot](ui-sdk-integration.md) for searchable Part and
+Lot selectors is deferred until #58 and #91 are finished. It would use
+`vercel-labs/ui` Web Components with the existing TypeScript/CSS frontend, and needs
+its own JavaScript budget decision first. Nothing has been implemented.
+
 ## Frontend rules
 
 - Maintain one frontend: no second UI and no compatibility layer.
