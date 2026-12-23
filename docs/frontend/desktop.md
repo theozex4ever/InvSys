@@ -124,13 +124,13 @@ work of ticket #55 (paged Parts, explorer text level of detail, Ship review fold
 in the same budget: 34,000 B, **exactly at the budget with no headroom** (pager focus
 and announcement were the last bytes), so the next frontend change needed its own size
 decision. That decision (issue #91) is an explicit, **temporary** raise of the
-`app.js` budget to 35,000 B (CSS and HTML unchanged). The room is for the operator-name
+`app.js` budget to 35,000 B (CSS and HTML unchanged). The room was for the operator-name
 fixes in Adjust and Receive and for migrating the stock workflows to one Mutation
-recovery module; at that issue's checkpoint the budget is lowered to the measured size
-plus a small margin. The module and Move's migration took `app.js` from 34,050 B to
+recovery module. The module and Move's migration took `app.js` from 34,050 B to
 34,975 B gzip. Adjust's migration, with the Part and Lot option helpers it now shares
-with Move, Receive, Ship and BOM, leaves it at 34,950 B. Receive and Ship, with the recovery wording and audit list all four
-pages now share, leave it at 34,878 B, **122 B under the budget**.
+with Move, Receive, Ship and BOM, left it at 34,950 B; Receive and Ship, with the recovery wording and audit list all four
+pages now share, at 34,878 B. The checkpoint then lowered the budget to **34,950 B**, the
+measured size plus a small margin.
 
 ## Standalone bundle
 
