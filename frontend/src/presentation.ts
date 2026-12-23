@@ -25,3 +25,10 @@ export function reconciled(transactions: Activity[], before: number, more = '') 
   const rows = newest(transactions, before).map(tx => `<div class="status">${esc([tx.timestamp, tx.tx_type, (tx.quantity_change > 0 ? '+' : '') + tx.quantity_change, tx.lot_number, [tx.location_from, tx.location_to].filter(Boolean).join(' → '), tx.operator, tx.reference, tx.notes].filter(Boolean).join(' · '))}</div>`).join('');
   return `<h3>Audit records added since review</h3>${rows || '<p>No new audit records were found.</p>'}${more}<p class="help">Other operators may also have recorded stock. Compare the submitted entry with the records; stock totals alone cannot prove completion. No request is retried automatically.</p><button class="btn" data-recovery="completed">I verified completion</button> <button class="btn" data-recovery="absent">I verified it did not complete — unlock draft</button>`;
 }
+// While a stock change is uncertain, every other page says so: a second change could count the same stock twice.
+// `what` names the change, or is false once it is decided. styles.css hides the line on its own page.
+export function warnElsewhere(page: string, what: string | false) {
+  const shown = document.querySelector(`[data-uncertain=${page}]`);
+  if (!what) shown?.remove();
+  else if (!shown) $('#uncertain').insertAdjacentHTML('beforeend', `<div class="alert error" data-uncertain="${page}"><span>Uncertain ${esc(what)}. Verify it before changing this stock.</span><button class="btn small" data-page="${page}">Open ${page}</button></div>`);
+}

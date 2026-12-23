@@ -1,4 +1,4 @@
-import { esc, message, pair, partOptions, setOptions, readRecords, reconciled, unfinished } from './presentation';
+import { esc, message, pair, partOptions, setOptions, readRecords, reconciled, unfinished, warnElsewhere } from './presentation';
 import { allParts, read, type ready, type CountDraft, type CountReview, type CountSubmission, type StockContext } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -61,6 +61,8 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
     return { part_number: part, location, lot_number: lot, counted };
   }
   function lock() {
+    const sent = flow.state.sent?.request;
+    warnElsewhere('adjust', isUncertain(flow.state) && `count of ${sent!.part_number}, lot ${sent!.lot_number}`);
     form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(element => { element.disabled = blocked(); });
     control<HTMLButtonElement>('submit').disabled = blocked() || !context;
     control<HTMLButtonElement>('refresh').disabled = blocked();

@@ -1,4 +1,4 @@
-import { $, esc, pair, status, message } from './presentation';
+import { $, esc, pair, status, message, warnElsewhere } from './presentation';
 import { read, type ready, type ImportKind, type ImportReview, type ImportResult } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -38,6 +38,7 @@ export function importWorkflow(getAPI: () => API, operator: () => string, change
   const ready = () => confirmed && review?.state === 'reviewed' && review.preview.can_import && !!operator().trim();
 
   function render() {
+    if (kind === 'inventory') warnElsewhere('settings', isUncertain(flow.state) && 'inventory CSV import');
     const preview = review?.preview, pending = isBusy(flow.state), uncertain = isUncertain(flow.state);
     $(id('review')).innerHTML = preview ? `${pair('Selected CSV', preview.path)}${pair('Data rows', preview.row_count)}${pair('Valid rows', preview.valid_count)}${pair('Commit eligibility', preview.can_import ? 'Eligible after confirmation' : 'Blocked — correct the errors and select again')}${preview.errors.length || preview.warnings.length ? `<div class="table-scroll"><table><thead><tr><th>Level</th><th>Row</th><th>Field</th><th>Issue</th></tr></thead><tbody>${[...preview.errors, ...preview.warnings].map(issue => `<tr><td>${esc(issue.level)}</td><td>${issue.row_number}</td><td>${esc(issue.field || 'File')}</td><td>${esc(issue.message)}</td></tr>`).join('')}</tbody></table></div>` : status('No row errors or warnings.')}` : '';
     $(id('result')).innerHTML = resultText ? status(resultText, error) : '';

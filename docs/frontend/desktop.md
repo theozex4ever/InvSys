@@ -134,7 +134,8 @@ measured size plus a small margin. With BOM authoring, Part edit, Create Part an
 imports migrated as well, `app.js` is 34,934 B. Settings kept its own backup lock: its
 other actions need no recovery, so the module would only have added code.
 Writing icons as inline SVG instead of running Lucide's `createIcons()` after each render
-then saved 1,103 B: `app.js` is 33,831 B and the budget **34,200 B**.
+then saved 1,103 B, to 33,831 B, and the budget became **34,200 B**. The cross-page warning (#92)
+brings `app.js` to 34,051 B.
 
 ## Standalone bundle
 
@@ -295,6 +296,11 @@ lock further submissions. Read current stock and the audit records added since
 the pre-submit read. Compare quantity, lot, location, operator, reference, receipt
 notes, and shipment details before explicitly verifying completion or unlocking
 an operation that did not complete. A failed recovery read keeps the draft locked.
+
+While a receipt, shipment, move, count correction or inventory CSV import is uncertain,
+every other page names it above its content and offers to open it, because a second change
+could count the same stock twice. It is a warning, not a lock. It lasts for the session:
+after a restart, use History to see what was recorded.
 
 Reconciliation is operator-assisted: other operators/processes can produce similar
 records, and a stock total cannot prove completion. There is no durable request
