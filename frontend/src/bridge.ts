@@ -124,6 +124,11 @@ declare global { interface Window { pywebview?: { api: API } } }
 export class RequestError extends Error {
   constructor(public code: string, message: string) { super(message); }
 }
+// Turns one expected code into a value, so it counts as an answer rather than a failure.
+export const expected = (code: string) => (error: unknown) => {
+  if (error instanceof RequestError && error.code === code) return error;
+  throw error;
+};
 export function ready(): Promise<API> {
   return new Promise((resolve, reject) => {
     const loaded = () => {

@@ -1,4 +1,5 @@
 import { $, esc, status, message } from './presentation';
+import { isLocked, isUncertain, recovery } from './mutationRecovery';
 import './styles.css';
 import { bomWorkflow } from './bom';
 import { historyWorkflow } from './history';
@@ -10,7 +11,7 @@ import { adjustWorkflow } from './adjust';
 import { partEditor } from './partEdit';
 import { moveWorkflow } from './move';
 import { createIcons, Boxes, LayoutDashboard, Package, Moon, Sun, Plus, X, RefreshCw, ArrowDownToLine, ArrowUpFromLine, ArrowRight, ArrowLeftRight, TriangleAlert, Search as SearchIcon, Check, History, ListTree, Network, Settings, ClipboardCheck } from 'lucide';
-import { ready, read, RequestError, type Search, type Part, type PartDetail, type Dashboard } from './bridge';
+import { expected, ready, read, RequestError, type Search, type Part, type PartDetail, type Dashboard } from './bridge';
 
 const icons = () => createIcons({ icons: { Boxes, LayoutDashboard, Package, Moon, Sun, Plus, X, RefreshCw, ArrowDownToLine, ArrowUpFromLine, ArrowRight, ArrowLeftRight, TriangleAlert, Search: SearchIcon, Check, History, ListTree, Network, Settings, ClipboardCheck } });
 const icon = (name: string) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
@@ -33,9 +34,6 @@ let currentPart: PartDetail | null = null;
 let returnFocus: HTMLElement | null = null;
 let drawerScroll = { x: 0, y: 0 };
 let createReturnFocus: HTMLElement | null = null;
-let creating = false;
-let uncertain = false;
-let submittedNumber = '';
 let theme: 'light' | 'dark' = 'light';
 
 $('#app').innerHTML = `<div class="app-shell"><aside class="sidebar" aria-label="Main navigation">
@@ -166,34 +164,38 @@ async function loadParts(strict = false) {
   try {
     const parts = await read(api.search_parts({ ...search }));
     if (version !== searchVersion) { if (strict) throw new Error('Another refresh started while reconciling. Check the outcome again.'); return; }
-    if (uncertain && !$<HTMLDialogElement>('#create-dialog').open) await reconcileCreation();
+    if (isUncertain(creation.state) && !$<HTMLDialogElement>('#create-dialog').open) await reconcileCreation();
     if (version !== searchVersion) { if (strict) throw new Error('Another refresh started while reconciling. Check the outcome again.'); return; }
     catalog = parts; partsPage = Math.min(partsPage, pageCount() - 1); renderParts();
   } catch (error) { if (version === searchVersion) $('#parts-data').innerHTML = status(message(error), true); if (strict) throw error; }
 }
+// Create Part: what is sent is its number. The form always shows why it is locked, so nothing needs explaining on entry.
+const creation = recovery<string>({ draw: lockCreate, reread: () => { void loadParts(); }, explain: () => {} });
 // Entries stay disabled during a submission and, if its outcome is uncertain, until the operator decides.
-function lockCreateFields(locked: boolean) {
-  $<HTMLFormElement>('#new-part').querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(field => { field.disabled = locked; });
+function lockCreate() {
+  $<HTMLFormElement>('#new-part').querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input, select, #create-submit').forEach(field => { field.disabled = isLocked(creation.state); });
+  $<HTMLButtonElement>('#close-create').disabled = submitting();
 }
+const submitting = () => creation.state.phase === 'submitting';
 // Reads the submitted Part, then waits for the operator's explicit decision.
 // A failed read withdraws any earlier decision and keeps the form locked.
 async function reconcileCreation() {
-  const number = submittedNumber;
   $('#create-error').innerHTML = status('Completion is uncertain. Refresh the catalog to read the current part. Your entries are preserved and locked.', true);
-  let created = true;
-  try { await read(api.part_detail(number)); }
-  catch (error) { if (!(error instanceof RequestError) || error.code !== 'NOT_FOUND') return; created = false; }
+  const outcome = await creation.reconcile(number => read(api.part_detail(number)).catch(expected('NOT_FOUND')));
+  if (outcome.kind !== 'fresh') return;
+  const created = !(outcome.value instanceof RequestError), number = creation.state.sent;
   const text = created ? `${number} was created.` : `${number} was not created. Your preserved entries can be corrected and submitted.`;
   notice(`${text} Open New part to confirm the outcome.`);
   $('#create-error').innerHTML = `${status(text)}<button type="button" class="btn" data-create-decision="${created ? 'created' : 'absent'}">${created ? 'Accept created part' : 'Allow resubmission'}</button>`;
 }
 $('#create-error').onclick = event => {
   const decision = (event.target as HTMLElement).closest<HTMLElement>('[data-create-decision]')?.dataset.createDecision;
-  if (!decision) return;
-  uncertain = false; $('#create-error').textContent = ''; $<HTMLButtonElement>('#create-submit').disabled = false; lockCreateFields(false);
-  if (decision === 'absent') { $('#number').focus(); return; }
+  const decided = decision && creation.decide(decision);
+  if (!decided) return;
+  $('#create-error').textContent = '';
+  if (decided.verdict === 'absent') { $('#number').focus(); return; }
   $<HTMLFormElement>('#new-part').reset(); $<HTMLDialogElement>('#create-dialog').close();
-  void openPart(submittedNumber, $('#add-part'));
+  void openPart(decided.sent, $('#add-part'));
 };
 function detailHTML(part: PartDetail) {
   return `<div class="dialog-body"><div class="review-part">${esc(part.part_number)}</div><p class="description">${esc(part.description)}</p><p style="margin-top:16px">${badges(part)}</p>
@@ -237,8 +239,8 @@ $('#close-drawer').onclick = async () => { if (await editor.mayClose()) $<HTMLDi
 $<HTMLDialogElement>('#drawer').addEventListener('cancel', event => { if (editor.active()) { event.preventDefault(); $('#close-drawer').click(); } });
 $('#add-part').onclick = () => openCreate($('#add-part'));
 $<HTMLDialogElement>('#create-dialog').addEventListener('close', () => { createReturnFocus?.focus({ preventScroll: true }); });
-$('#close-create').onclick = () => { if (!creating) $<HTMLDialogElement>('#create-dialog').close(); };
-$<HTMLDialogElement>('#create-dialog').addEventListener('cancel', event => { if (creating) event.preventDefault(); });
+$('#close-create').onclick = () => { if (!submitting()) $<HTMLDialogElement>('#create-dialog').close(); };
+$<HTMLDialogElement>('#create-dialog').addEventListener('cancel', event => { if (submitting()) event.preventDefault(); });
 document.addEventListener('click', event => {
   const target = (event.target as HTMLElement).closest<HTMLElement>('button');
   if (!target) return;
@@ -336,28 +338,19 @@ $('#theme').onclick = async () => {
   finally { $<HTMLButtonElement>('#theme').disabled = false; }
 };
 $('#new-part').addEventListener('submit', async event => {
-  event.preventDefault(); if (creating || uncertain) return;
-  creating = true; $<HTMLButtonElement>('#create-submit').disabled = true;
-  $<HTMLButtonElement>('#close-create').disabled = true; $('#create-error').textContent = '';
+  event.preventDefault(); if (isLocked(creation.state)) return;
+  $('#create-error').textContent = '';
   const form = $<HTMLFormElement>('#new-part');
-  const fields = new FormData(form);
-  submittedNumber = String(fields.get('part_number'));
-  lockCreateFields(true);
-  try {
-    const part = await read(api.create_part({ part_number: String(fields.get('part_number')), description: String(fields.get('description')), minimum_quantity: Number(fields.get('minimum_quantity')), location: String(fields.get('location')) }));
-    form.reset(); $<HTMLDialogElement>('#create-dialog').close();
-    notice(`Created ${part.part_number}.`);
-    await Promise.all([loadParts(), loadDashboard()]);
-    navigate('parts', false);
-    await openPart(part.part_number, $('#add-part'));
-  } catch (error) {
-    uncertain = error instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(error.code);
-    $('#create-error').innerHTML = status(message(error) + (uncertain ? ' Completion is uncertain. Close this form and refresh the catalog to read the current part. Your entries are preserved and locked.' : ''), true);
-  } finally {
-    lockCreateFields(uncertain);
-    creating = false; $<HTMLButtonElement>('#create-submit').disabled = uncertain;
-    $<HTMLButtonElement>('#close-create').disabled = false;
-  }
+  const fields = new FormData(form), number = String(fields.get('part_number'));
+  const outcome = await creation.submit(number, () => read(api.create_part({ part_number: number, description: String(fields.get('description')), minimum_quantity: Number(fields.get('minimum_quantity')), location: String(fields.get('location')) })));
+  if (outcome.kind === 'rejected' || outcome.kind === 'uncertain') $('#create-error').innerHTML = status(message(outcome.error) + (outcome.kind === 'uncertain' ? ' Completion is uncertain. Close this form and refresh the catalog to read the current part. Your entries are preserved and locked.' : ''), true);
+  if (outcome.kind !== 'done') return;
+  const part = outcome.value;
+  form.reset(); $<HTMLDialogElement>('#create-dialog').close();
+  notice(`Created ${part.part_number}.`);
+  await Promise.all([loadParts(), loadDashboard()]);
+  navigate('parts', false);
+  await openPart(part.part_number, $('#add-part'));
 });
 async function start() {
   try {

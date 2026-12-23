@@ -1,4 +1,4 @@
-import { esc, message, optionalPair as pair, status } from './presentation';
+import { $, esc, message, optionalPair as pair, status } from './presentation';
 import { read, RequestError, type ready, type BackupInfo, type ExportKind, type Folder, type UtilityContext } from './bridge';
 
 type API = Awaited<ReturnType<typeof ready>>;
@@ -12,7 +12,6 @@ export function settingsWorkflow(getAPI: () => API) {
   let pending = false;
   // An uncertain backup locks Create backup until a read that lists the backups and an explicit decision.
   let backupUncertain = false;
-  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   $('main').insertAdjacentHTML('beforeend', `<section id="settings" hidden><div class="page-heading"><div><h1>Settings</h1><p>CSV exports, backups and folders for the inventory selected at launch.</p></div><button id="settings-refresh" class="btn" disabled>Refresh</button></div><div id="settings-result" aria-live="polite"></div><div id="settings-data">${status('Connecting to the desktop…')}</div></section>`);
 
   function render(context: UtilityContext) {

@@ -1,8 +1,8 @@
 import { optionalPair as pair, $, esc, status, message } from './presentation';
-import { read, RequestError, type ready, type PartDetail, type UpdatePart } from './bridge';
+import { expected, read, RequestError, type ready, type PartDetail, type UpdatePart } from './bridge';
+import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
-const ambiguous = (error: unknown) => error instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(error.code);
 
 interface Hooks {
   show(part: PartDetail): void;
@@ -16,8 +16,11 @@ interface Pending { title: string; submitted: string; resumeLabel: string; appli
 export function partEditor(getAPI: () => API, hooks: Hooks) {
   $('#app').insertAdjacentHTML('afterend', `<dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-heading"><h2 id="confirm-title"></h2></div><div class="dialog-body"><p id="confirm-body" class="description"></p><div class="dialog-actions"><button id="confirm-cancel" class="btn" type="button"></button><button id="confirm-accept" class="btn primary" type="button"></button></div></div></dialog>`);
   let editing: PartDetail | null = null;
-  let busy = false;
-  let uncertain: Pending | null = null;
+  let shown = '';
+  // One per drawer session: leaving the edit drops its reads and forgets an Uncertain outcome.
+  // The edit form always shows why it is locked, so there is no contextual entry to explain.
+  const session = () => recovery<Pending>({ draw: lock, reread: () => { void reread(); }, explain: () => {} });
+  let flow = session();
   const drawer = () => $('#drawer-data');
   const form = () => document.querySelector<HTMLFormElement>('#part-edit');
   const values = () => ({
@@ -48,20 +51,30 @@ export function partEditor(getAPI: () => API, hooks: Hooks) {
     });
   }
 
-  function lock(locked: boolean) {
-    form()?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input, select, button').forEach(control => { if (!control.closest('#part-recovery')) control.disabled = locked; });
-    if (!locked) syncSave();
+  function lock() {
+    const locked = isLocked(flow.state);
+    drawer().querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input, select, button').forEach(control => { if (!control.closest('#part-recovery')) control.disabled = locked; });
+    syncSave();
   }
-  function syncSave() { const save = document.querySelector<HTMLButtonElement>('#part-save'); if (save) save.disabled = busy || !!uncertain || !isDirty(); }
+  function syncSave() { const save = document.querySelector<HTMLButtonElement>('#part-save'); if (save) save.disabled = isLocked(flow.state) || !isDirty(); }
+  // After a rejection: compare the kept draft with the current part, or show it again.
+  async function reread() {
+    const mine = flow, number = shown;
+    const outcome = await mine.read(() => read(getAPI().part_detail(number)));
+    if (outcome.kind !== 'fresh' || mine !== flow) return;
+    if (editing) { editing = outcome.value; syncSave(); } else hooks.show(outcome.value);
+  }
 
   async function edit(part: PartDetail) {
-    if (busy || editing) return;
-    // busy keeps the drawer from closing or re-entering while locations load.
-    busy = true;
-    let locations: string[];
-    try { locations = await read(getAPI().locations()); }
-    catch (error) { hooks.notice(message(error), true); return; }
-    finally { busy = false; }
+    if (isLocked(flow.state) || editing) return;
+    // A held read keeps the drawer from closing or re-entering while locations load.
+    const mine = flow;
+    const outcome = await mine.read(() => read(getAPI().locations()), true);
+    if (mine !== flow) return;
+    if (outcome.kind === 'failed') hooks.notice(message(outcome.error), true);
+    if (outcome.kind !== 'fresh') return;
+    let locations = outcome.value;
+    shown = part.part_number;
     editing = part;
     if (!locations.includes(part.location)) locations = [part.location, ...locations];
     drawer().innerHTML = `<form id="part-edit" class="dialog-body" novalidate><div class="review-part">${esc(part.part_number)}</div><p class="help">The part number cannot be changed.</p><div class="form-grid" style="margin-top:16px">
@@ -75,110 +88,109 @@ export function partEditor(getAPI: () => API, hooks: Hooks) {
     $('#edit-description').focus();
   }
 
+  // Resolves true when there is nothing to lose or the operator agrees to lose it.
+  async function mayDiscard() {
+    if (isBusy(flow.state)) return false;
+    const uncertain = isUncertain(flow.state);
+    return (!isDirty() && !uncertain) || confirm('Discard unsaved edits?', uncertain ? 'The outcome of your last change is unconfirmed. Discarding forgets your entries; reopen the part to read its current values.' : 'Your changes to this part have not been saved.', 'Discard edits', 'Keep editing');
+  }
   async function discard() {
-    if (busy) return;
-    if ((isDirty() || uncertain) && !await confirm('Discard unsaved edits?', uncertain ? 'The outcome of your last save is unconfirmed. Discarding forgets your entries; reopen the part to read its current values.' : 'Your changes to this part have not been saved.', 'Discard edits', 'Keep editing')) return;
-    // busy keeps the drawer open while the authoritative part is re-read.
-    busy = true;
-    const fresh = await current(editing!);
-    leave(); hooks.show(fresh);
+    if (!await mayDiscard()) return;
+    const last = editing!; leave();
+    // A held read keeps the drawer open while the authoritative part is re-read.
+    const mine = flow, outcome = await mine.read(() => read(getAPI().part_detail(last.part_number)), true);
+    if (mine !== flow) return;
+    if (outcome.kind === 'failed') hooks.notice(`${message(outcome.error)} Showing the last loaded values.`, true);
+    leave(); hooks.show(outcome.kind === 'fresh' ? outcome.value : last);
   }
-  async function current(fallback: PartDetail) {
-    try { return await read(getAPI().part_detail(fallback.part_number)); }
-    catch (error) { hooks.notice(`${message(error)} Showing the last loaded values.`, true); return fallback; }
-  }
-  function leave() { editing = null; uncertain = null; busy = false; }
+  function leave() { editing = null; flow = session(); }
 
   async function save() {
     const f = form();
-    if (busy || uncertain || !f || !editing) return;
+    if (isLocked(flow.state) || !f || !editing) return;
     if (!f.reportValidity()) return;
     const request: UpdatePart = { part_number: editing.part_number, ...values() };
-    busy = true; lock(true); $('#part-edit-feedback').innerHTML = '';
-    try {
-      const part = await read(getAPI().update_part(request));
+    $('#part-edit-feedback').innerHTML = '';
+    const pending: Pending = {
+      title: 'Verify uncertain save',
+      submitted: pair('Description', request.description) + pair('Minimum quantity', request.minimum_quantity) + pair('Default location', request.location),
+      applied: part => part.description === request.description.trim() && part.minimum_quantity === request.minimum_quantity && part.location === request.location,
+      resumeLabel: 'Edit again',
+      resume: () => { $('#part-recovery').hidden = true; $('#part-edit-feedback').innerHTML = status('Review your preserved entries, then save again.'); $('#edit-description').focus(); },
+      accept,
+    };
+    const outcome = await flow.submit(pending, () => read(getAPI().update_part(request)));
+    if (outcome.kind === 'done') {
+      const part = outcome.value;
       leave(); hooks.show(part); hooks.notice(`Saved ${part.part_number}.`);
       await hooks.refresh();
-    } catch (error) {
-      busy = false;
-      if (ambiguous(error)) {
-        $('#part-edit-feedback').innerHTML = status(`${message(error)} The save may or may not have completed. Your entries are preserved and locked. Read the current part before deciding.`, true);
-        hold({
-          title: 'Verify uncertain save',
-          submitted: pair('Description', request.description) + pair('Minimum quantity', request.minimum_quantity) + pair('Default location', request.location),
-          applied: part => part.description === request.description.trim() && part.minimum_quantity === request.minimum_quantity && part.location === request.location,
-          resumeLabel: 'Edit again',
-          resume: () => { uncertain = null; $('#part-recovery').hidden = true; lock(false); $('#part-edit-feedback').innerHTML = status('Review your preserved entries, then save again.'); $('#edit-description').focus(); },
-          accept: part => { leave(); hooks.show(part); void hooks.refresh(); },
-        });
-      } else { lock(false); $('#part-edit-feedback').innerHTML = status(message(error), true); }
+    }
+    if (outcome.kind === 'rejected') $('#part-edit-feedback').innerHTML = status(message(outcome.error), true);
+    if (outcome.kind === 'uncertain') {
+      $('#part-edit-feedback').innerHTML = status(`${message(outcome.error)} The save may or may not have completed. Your entries are preserved and locked. Read the current part before deciding.`, true);
+      showRecovery(pending);
     }
   }
+  const accept = (part: PartDetail) => { leave(); hooks.show(part); void hooks.refresh(); };
 
-  // Locks the draft until the operator reads authoritative state and explicitly decides.
-  function hold(pending: Pending) {
-    uncertain = pending; lock(true);
+  // The draft stays locked until the operator reads authoritative state and explicitly decides.
+  function showRecovery(pending: Pending) {
     const panel = $('#part-recovery'); panel.hidden = false;
     panel.innerHTML = `<h3>${esc(pending.title)}</h3>${pending.submitted}<button class="btn" type="button" data-recovery="read">Read current part</button><div class="recovery-records" role="status" aria-live="polite"></div>`;
     panel.querySelector<HTMLButtonElement>('[data-recovery=read]')!.onclick = () => void reconcile();
     panel.querySelector<HTMLButtonElement>('[data-recovery=read]')!.focus();
   }
   async function reconcile() {
-    const pending = uncertain; if (!pending || busy) return;
-    const records = $('#part-recovery .recovery-records'); busy = true;
-    try {
-      const part = await read(getAPI().part_detail(editing!.part_number));
-      const done = pending.applied(part);
-      records.innerHTML = `${status(done ? 'The change was saved.' : 'The change was not applied.')}${pair('Current description', part.description)}${pair('Current minimum', part.minimum_quantity)}${pair('Current default location', part.location)}${pair('State', part.active ? 'Active' : 'Inactive')}<div class="dialog-actions">${done ? '<button class="btn primary" type="button" data-decision="accept">Use saved part</button>' : `<button class="btn primary" type="button" data-decision="resume">${esc(pending.resumeLabel)}</button><button class="btn" type="button" data-decision="accept">Discard my entries</button>`}</div>`;
-      records.querySelector<HTMLButtonElement>('[data-decision=accept]')!.onclick = () => pending.accept(part);
-      records.querySelector<HTMLButtonElement>('[data-decision=resume]')?.addEventListener('click', () => pending.resume(part));
-      records.querySelector<HTMLButtonElement>('.btn')!.focus();
-    } catch (error) { records.textContent = `${message(error)} The outcome is still uncertain and your entries stay locked. Read again.`; }
-    finally { busy = false; }
+    const mine = flow, number = shown;
+    const outcome = await mine.reconcile(() => read(getAPI().part_detail(number)));
+    if (outcome.kind === 'locked' || mine !== flow) return;
+    const records = $('#part-recovery .recovery-records');
+    if (outcome.kind === 'failed') records.textContent = `${message(outcome.error)} The outcome is still uncertain and your entries stay locked. Read again.`;
+    if (outcome.kind !== 'fresh') return;
+    const part = outcome.value, pending = mine.state.sent!;
+    const done = pending.applied(part);
+    records.innerHTML = `${status(done ? 'The change was saved.' : 'The change was not applied.')}${pair('Current description', part.description)}${pair('Current minimum', part.minimum_quantity)}${pair('Current default location', part.location)}${pair('State', part.active ? 'Active' : 'Inactive')}<div class="dialog-actions">${done ? '<button class="btn primary" type="button" data-decision="accept">Use saved part</button>' : `<button class="btn primary" type="button" data-decision="resume">${esc(pending.resumeLabel)}</button><button class="btn" type="button" data-decision="accept">Discard my entries</button>`}</div>`;
+    records.querySelectorAll<HTMLButtonElement>('[data-decision]').forEach(button => { button.onclick = () => { const verdict = button.dataset.decision as 'accept' | 'resume'; if (mine.decide(verdict)) pending[verdict](part); }; });
+    records.querySelector<HTMLButtonElement>('.btn')!.focus();
   }
 
   async function setActive(part: PartDetail, active: boolean) {
-    if (busy || editing) return;
-    const buttons = () => drawer().querySelectorAll<HTMLButtonElement>('button');
-    const change = async (confirmed: boolean) => {
-      busy = true; buttons().forEach(button => { button.disabled = true; });
-      try {
-        const updated = await read(getAPI().set_part_active({ part_number: part.part_number, active, confirm_stock: confirmed }));
-        busy = false; hooks.show(updated);
-        hooks.notice(`${updated.part_number} ${active ? 'reactivated' : 'deactivated'}.`);
-        await hooks.refresh();
-      } catch (error) {
-        busy = false;
-        if (error instanceof RequestError && error.code === 'CONFIRMATION_REQUIRED') {
-          buttons().forEach(button => { button.disabled = false; });
-          if (await confirm('Deactivate part with stock?', error.message, 'Deactivate part', 'Keep active')) await change(true);
-        } else if (ambiguous(error)) {
-          editing = part;
-          drawer().innerHTML = `<form id="part-edit" class="dialog-body"><div class="review-part">${esc(part.part_number)}</div><div id="part-edit-feedback" role="alert">${status(`${message(error)} The change may or may not have completed. Read the current part before deciding.`, true)}</div><div id="part-recovery" hidden></div></form>`;
-          hold({
-            title: `Verify uncertain ${active ? 'reactivation' : 'deactivation'}`,
-            submitted: pair('Requested state', active ? 'Active' : 'Inactive'),
-            resumeLabel: 'Back to part',
-            applied: latest => latest.active === active,
-            resume: latest => { leave(); hooks.show(latest); },
-            accept: updated => { leave(); hooks.show(updated); void hooks.refresh(); },
-          });
-        } else { buttons().forEach(button => { button.disabled = false; }); hooks.notice(message(error), true); }
-      }
+    if (isLocked(flow.state) || editing) return;
+    shown = part.part_number;
+    const pending: Pending = {
+      title: `Verify uncertain ${active ? 'reactivation' : 'deactivation'}`,
+      submitted: pair('Requested state', active ? 'Active' : 'Inactive'),
+      resumeLabel: 'Back to part',
+      applied: latest => latest.active === active,
+      resume: latest => { leave(); hooks.show(latest); },
+      accept,
     };
-    await change(false);
+    // Asking for confirmation is an answer, not a rejection: nothing needs reading again.
+    const change = (confirm_stock: boolean) => flow.submit(pending, () => read(getAPI().set_part_active({ part_number: part.part_number, active, confirm_stock })).catch(expected('CONFIRMATION_REQUIRED')));
+    let outcome = await change(false);
+    if (outcome.kind === 'done' && outcome.value instanceof RequestError) {
+      if (!await confirm('Deactivate part with stock?', outcome.value.message, 'Deactivate part', 'Keep active')) { hooks.show(part); return; }
+      outcome = await change(true);
+    }
+    if (outcome.kind === 'done' && !(outcome.value instanceof RequestError)) {
+      const updated = outcome.value;
+      hooks.show(updated); hooks.notice(`${updated.part_number} ${active ? 'reactivated' : 'deactivated'}.`);
+      await hooks.refresh();
+    }
+    if (outcome.kind === 'rejected') hooks.notice(message(outcome.error), true);
+    if (outcome.kind === 'uncertain') {
+      editing = part;
+      drawer().innerHTML = `<form id="part-edit" class="dialog-body"><div class="review-part">${esc(part.part_number)}</div><div id="part-edit-feedback" role="alert">${status(`${message(outcome.error)} The change may or may not have completed. Read the current part before deciding.`, true)}</div><div id="part-recovery" hidden></div></form>`;
+      showRecovery(pending);
+    }
   }
 
   return {
     edit, setActive,
     /** True while the drawer holds a form, unsaved edits, an unconfirmed outcome or an in-flight request. */
-    active: () => !!editing || busy,
+    active: () => !!editing || isBusy(flow.state),
     /** Asks before the drawer closes over unsaved work; resolves true when it may close. */
-    async mayClose() {
-      if (busy) return false;
-      if (!editing || (!isDirty() && !uncertain)) return true;
-      return confirm('Discard unsaved edits?', uncertain ? 'The outcome of your last change is unconfirmed. Closing forgets your entries; reopen the part to read its current values.' : 'Your changes to this part have not been saved.', 'Discard edits', 'Keep editing');
-    },
+    mayClose: mayDiscard,
     reset: leave,
   };
 }

@@ -257,6 +257,10 @@ def check_part_editing(window: Any, smoke_wait: Any) -> None:
     wait("!document.querySelector('#confirm-dialog').open")
     if not read_part()["active"]:
         raise RuntimeError("Declined deactivation changed the part.")
+    require(
+        "!!document.activeElement.closest('#drawer-data') && !document.querySelector('#drawer-data [data-active=off]').disabled",
+        "declined deactivation keeps keyboard focus in a usable drawer",
+    )
     run("document.querySelector('#drawer-data [data-active=off]').click()")
     wait("document.querySelector('#confirm-dialog').open")
     run("document.querySelector('#confirm-accept').click()")
@@ -391,6 +395,11 @@ def check_part_creation_recovery(window: Any, wait: Any) -> str:
         require(
             f"document.querySelector('#create-submit').disabled && {fields}.every(f => f.disabled) && document.querySelector('[data-create-decision={'created' if committed else 'absent'}]')",
             "authoritative read offers only the matching decision while locked",
+        )
+        run("document.querySelector('#create-error .status').click()")
+        require(
+            "document.querySelector('#create-submit').disabled && !!document.querySelector('[data-create-decision]')",
+            "clicking the outcome text is not a decision",
         )
 
     run("""
