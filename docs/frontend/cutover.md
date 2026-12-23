@@ -166,7 +166,7 @@ default `data/` folder. If you ran the original application from a checkout of t
 repository, record that commit before updating the checkout and keep a separate copy
 of it (`git worktree add <folder> <commit>`); updating removes
 `inventory_visualizer.py`. The last commit on `main` that contains it is
-`542fc84349edf85294bc75be99a3578f85de5404`. Only the pinned commit is rehearsed. Each release writes its startup and manual backups to its own
+`63908489708ab0da58e0c5caed0cbad3c13b66e0`. Only the pinned commit is rehearsed. Each release writes its startup and manual backups to its own
 `backups/` folder, which for the pinned release is `backups/` beside `data/`, not the
 `data/backups` folder the new application uses for the same inventory. Verify the
 backups of the release you are about to use before relying on them.

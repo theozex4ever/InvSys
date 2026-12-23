@@ -7,7 +7,7 @@ Source: [migration spec #39](https://github.com/theozex4ever/InvSys/issues/39),
 `bridge.py`, and the existing native smoke. This is a starting classification,
 not retirement approval. Update each row with evidence as its replacement lands.
 Since #58 the original screen sources named above are removed from the tree (last
-present on `main` at `542fc84`); statements here about the original application
+present on `main` at `6390848`); statements here about the original application
 are the historical baseline. [retirement.md](retirement.md) records the removal.
 Python remains inventory authority; one TypeScript frontend with Qt WebEngine is
 the accepted destination. No inter-frontend layer or schema migration is needed.
