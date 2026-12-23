@@ -1,5 +1,6 @@
 import { $, esc, message, optionalPair as pair, status } from './presentation';
-import { read, RequestError, type ready, type BackupInfo, type ExportKind, type Folder, type UtilityContext } from './bridge';
+import { read, type ready, type BackupInfo, type ExportKind, type Folder, type UtilityContext } from './bridge';
+import { isRejection } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
 const success = (text: string) => `<div class="status success" role="status">${esc(text)}</div>`;
@@ -48,7 +49,7 @@ export function settingsWorkflow(getAPI: () => API) {
     $('#settings-result').innerHTML = status(`${label}…`);
     try { $('#settings-result').innerHTML = success(done(await action())); }
     catch (error) {
-      const uncertain = error instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(error.code);
+      const uncertain = !isRejection(error);
       $('#settings-result').innerHTML = status(message(error) + (uncertain ? ` Completion is uncertain. ${recovery}` : ''), true);
       if (uncertain && trigger === '[data-backup-create]') backupUncertain = true;
     }

@@ -49,7 +49,7 @@ export interface Page<S> {
 }
 
 // A rejection wrote nothing. Only a coded answer proves that; anything else is an Uncertain outcome.
-function isRejection(error: unknown) {
+export function isRejection(error: unknown) {
   const code = (error as { code?: unknown } | null | undefined)?.code;
   return typeof code === 'string' && code !== '' && code !== 'TRANSPORT' && code !== 'INTERNAL';
 }
