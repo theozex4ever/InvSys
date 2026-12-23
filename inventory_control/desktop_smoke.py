@@ -650,6 +650,31 @@ class DesktopSmoke:
             "operator change during the receipt read sends nothing and keeps the draft",
         )
 
+        # Leaving during the pre-submit read sends nothing, and the page recovers on return.
+        run("""
+            window.smokeAPI.receive = async fields => { window.smokeOpCalls++; return await window.smokeOpReceive(fields); };
+            window.smokeOpRelease = null;
+            window.smokeAPI.stock_context = async part => {
+                const result = await window.smokeOpContext(part);
+                return await new Promise(resolve => { window.smokeOpRelease = () => resolve(result); });
+            };
+            document.querySelector('#receive-form').requestSubmit();
+        """)
+        wait("!!window.smokeOpRelease")
+        run("""
+            window.smokeAPI.stock_context = window.smokeOpContext;
+            document.querySelector('[data-page=dashboard]').click(); document.querySelector('[data-page=receive]').click();
+            window.smokeOpRelease();
+        """)
+        wait(
+            "document.querySelector('#receive-error').textContent.includes('No receipt was sent.') && !document.querySelector('#receive-submit').disabled"
+        )
+        run("window.smokeAPI.receive = window.smokeOpReceive")
+        require(
+            "window.smokeOpCalls === 0 && document.querySelector('#receive-lot_number').value === 'SMOKE-OPERATOR'",
+            "leaving during the receipt read sends nothing and keeps the draft",
+        )
+
         # Lose a transport response after a real receipt has committed.
         run("""
             window.smokeReceive = window.smokeAPI.receive;
@@ -671,6 +696,13 @@ class DesktopSmoke:
         require(
             "window.smokeCalls === 1 && document.querySelector('#receive-quantity').value === '2' && document.querySelector('#receive-notes').value === 'Inspected after transport loss' && document.querySelector('#receive-submit').disabled",
             "lost receipt response preserves and blocks draft",
+        )
+        run(
+            "document.querySelector('[data-page=dashboard]').click(); const entry = document.createElement('button'); entry.dataset.stock = 'receive'; entry.dataset.number = 'DESKTOP-SMOKE'; document.body.append(entry); entry.click(); entry.remove()"
+        )
+        require(
+            "document.querySelector('#receive-error').textContent.includes('Verify the uncertain receipt before starting another.') && document.querySelector('#receive-submit').disabled && document.querySelector('#receive-refresh').disabled && document.querySelector('#receive-quantity').value === '2'",
+            "contextual entry while uncertain explains the receipt lock",
         )
         run("""
             window.smokeAPI.receive = window.smokeReceive;
@@ -717,6 +749,13 @@ class DesktopSmoke:
         require(
             "window.smokeShipCalls === 1 && document.querySelector('#ship-recipient').value === 'Lost response customer'",
             "lost shipment response preserves draft",
+        )
+        run(
+            "document.querySelector('[data-page=dashboard]').click(); const entry = document.createElement('button'); entry.dataset.stock = 'ship'; entry.dataset.number = 'DESKTOP-SMOKE'; document.body.append(entry); entry.click(); entry.remove()"
+        )
+        require(
+            "document.querySelector('#ship-error').textContent.includes('Verify the uncertain shipment before starting another.') && document.querySelector('#ship-submit').disabled && document.querySelector('#ship-refresh').disabled && document.querySelector('#ship-quantity').value === '1'",
+            "contextual entry while uncertain explains the shipment lock",
         )
         run(
             "window.smokeAPI.ship = window.smokeShip; document.querySelector('#ship-recovery [data-recovery=read]').click()"
