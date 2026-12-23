@@ -1,16 +1,17 @@
 import { esc, message, pair, partOptions } from './presentation';
-import { allParts, read, RequestError, type ready, type BOMDefinition, type BOMLink } from './bridge';
+import { allParts, read, type ready, type BOMDefinition, type BOMLink } from './bridge';
+import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
 type Change = { kind: 'save'; parent: string; component: string; quantity_per: number } | { kind: 'remove'; parent: string; component: string };
 
-// BOM authoring: direct components of nested definitions. Python owns every rule; this module collects input and shows results.
+// BOM authoring: direct components of nested definitions. Python owns every rule; this module collects input and shows
+// results. `mutationRecovery.ts` keeps one change at a time and locks the page after an Uncertain outcome.
 export function bomWorkflow(getAPI: () => API) {
   let parent = '';
   let definition: BOMDefinition | null = null;
-  let pending = false, uncertain = false, reconciled = false;
-  let submitted: Change | null = null;
-  let version = 0;
+  const flow = recovery<Change>({ draw: lock, reread: () => { void loadDefinition(true); }, explain: () => feedback('Verify the uncertain change before starting another.', true) });
+  const locked = () => isLocked(flow.state);
   let removeTrigger: HTMLElement | null = null;
   const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const control = <T extends HTMLElement>(name: string) => $<T>(`#bom-${name}`);
@@ -23,11 +24,12 @@ export function bomWorkflow(getAPI: () => API) {
   const result = (text: string) => { control('result').innerHTML = text ? `<div class="status success">${esc(text)}</div>` : ''; };
 
   function lock() {
-    const blocked = pending || uncertain;
+    const blocked = locked();
     for (const name of ['parent', 'component', 'quantity']) control<HTMLInputElement | HTMLSelectElement>(name).disabled = blocked;
     control<HTMLButtonElement>('refresh').disabled = blocked;
     control<HTMLButtonElement>('submit').disabled = blocked || !parent;
     document.querySelectorAll<HTMLButtonElement>('#bom-definition button').forEach(button => { button.disabled = blocked; });
+    control<HTMLButtonElement>('remove-confirm').disabled = control<HTMLButtonElement>('remove-cancel').disabled = isBusy(flow.state);
   }
   function link(item: BOMLink, editable: boolean) {
     const state = item.active ? '' : ' <span class="badge neutral">Inactive</span>';
@@ -51,84 +53,70 @@ export function bomWorkflow(getAPI: () => API) {
     control('hint').textContent = existing ? `${number} is already on this BOM at ${existing.quantity_per} per parent. Saving updates that quantity instead of adding a second link.` : 'Saving an existing component updates its quantity. Stock is never changed here.';
   }
   async function loadDefinition(keep = false) {
-    const current = ++version; if (!keep) definition = null; render();
-    if (!parent) return;
-    try {
-      const loaded = await read(getAPI().bom_definition(parent));
-      if (current === version) { definition = loaded; render(); }
-    } catch (error) {
-      if (current === version) { if (!keep) control('definition').innerHTML = `<div class="status error" role="alert">${esc(message(error))} Use Refresh to try again.</div>`; else feedback(`${message(error)} The displayed definition may be out of date. Use Refresh.`, true); }
-    }
+    if (!keep) definition = null; render();
+    const number = parent;
+    if (!number) return;
+    const outcome = await flow.read(() => read(getAPI().bom_definition(number)));
+    if (outcome.kind === 'fresh') { definition = outcome.value; render(); }
+    if (outcome.kind !== 'failed') return;
+    if (keep) feedback(`${message(outcome.error)} The displayed definition may be out of date. Use Refresh.`, true);
+    else control('definition').innerHTML = `<div class="status error" role="alert">${esc(message(outcome.error))} Use Refresh to try again.</div>`;
   }
   async function refresh() {
-    if (pending || uncertain) return;
-    try {
-      const options = partOptions(await allParts(getAPI()));
-      for (const name of ['parent', 'component']) { const element = select(name); const saved = element.value; element.innerHTML = options; element.value = saved; }
-      parent = select('parent').value;
-    } catch (error) { feedback(`${message(error)} Use Refresh to try again.`, true); return; }
-    // A change submitted while parts were loading owns the definition view.
-    if (pending || uncertain) return;
+    const parts = await flow.read(() => allParts(getAPI()));
+    if (parts.kind === 'failed') feedback(`${message(parts.error)} Use Refresh to try again.`, true);
+    if (parts.kind !== 'fresh') return;
+    const options = partOptions(parts.value);
+    for (const name of ['parent', 'component']) { const element = select(name); const saved = element.value; element.innerHTML = options; element.value = saved; }
+    parent = select('parent').value;
     feedback(''); await loadDefinition();
   }
-  function ambiguous(error: unknown) {
-    uncertain = error instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(error.code);
-    feedback(message(error) + (uncertain ? ' Completion is uncertain. Do not repeat this change. Read the current definition below and verify whether it was applied.' : ''), true);
-    if (!uncertain) return;
-    const change = submitted!;
+  function showRecovery(change: Change) {
     const recovery = control('recovery'); recovery.hidden = false;
     recovery.innerHTML = `<h3>Verify uncertain change</h3>${pair('Submitted change', change.kind === 'save' ? `Set ${change.component} to ${change.quantity_per} per ${change.parent}` : `Remove ${change.component} from ${change.parent}`)}<p class="help">Your entries are preserved. Read the authoritative definition before deciding.</p><button class="btn" data-bom-recovery="read">Read current definition</button><div class="recovery-records" role="status" aria-live="polite"></div>`;
     recovery.querySelector<HTMLElement>('[data-bom-recovery=read]')!.focus();
   }
+  const clearEntry = () => { select('component').value = ''; control<HTMLInputElement>('quantity').value = ''; };
   async function mutate(change: Change) {
-    if (pending || uncertain) return;
-    pending = true; submitted = { ...change }; ++version; lock(); result(''); feedback(change.kind === 'save' ? 'Saving…' : 'Removing…');
-    if (dialog().open) { control<HTMLButtonElement>('remove-confirm').disabled = true; control<HTMLButtonElement>('remove-cancel').disabled = true; }
-    let refocus = false;
-    try {
-      const api = getAPI();
-      if (change.kind === 'save') {
-        const saved = await read(api.save_bom_component({ parent: change.parent, component: change.component, quantity_per: change.quantity_per }));
-        definition = saved.definition;
-        result(`${saved.action === 'added' ? 'Added' : 'Updated'} ${change.component} at ${change.quantity_per} per ${change.parent}.`);
-        select('component').value = ''; control<HTMLInputElement>('quantity').value = '';
-      } else {
-        definition = (await read(api.remove_bom_component({ parent: change.parent, component: change.component, confirmed: true }))).definition;
-        result(`Removed ${change.component} from ${change.parent}.`);
-      }
-      feedback('');
-      refocus = change.kind === 'save';
-    } catch (error) {
-      ambiguous(error);
-      // A rejected change leaves the draft intact; re-read so the displayed definition is current.
-      if (!uncertain) void loadDefinition(true);
-    } finally {
-      pending = false; dialog().close(); control<HTMLButtonElement>('remove-confirm').disabled = false; control<HTMLButtonElement>('remove-cancel').disabled = false;
-      lock(); render();
-      if (refocus) select('component').focus();
+    if (locked()) return;
+    const { parent, component } = change; let text = `Removed ${component} from ${parent}.`;
+    result(''); feedback(change.kind === 'save' ? 'Saving…' : 'Removing…');
+    const outcome = await flow.submit(change, async () => {
+      if (change.kind === 'remove') return read(getAPI().remove_bom_component({ parent, component, confirmed: true }));
+      return read(getAPI().save_bom_component({ parent, component, quantity_per: change.quantity_per }));
+    });
+    dialog().close();
+    if (outcome.kind === 'done') {
+      definition = outcome.value.definition;
+      if (change.kind === 'save') { text = `${'action' in outcome.value && outcome.value.action === 'added' ? 'Added' : 'Updated'} ${component} at ${change.quantity_per} per ${parent}.`; clearEntry(); }
+      feedback(''); result(text); render();
+      if (change.kind === 'save') select('component').focus();
+    } else if (outcome.kind === 'rejected' || outcome.kind === 'uncertain') {
+      const uncertain = outcome.kind === 'uncertain';
+      feedback(message(outcome.error) + (uncertain ? ' Completion is uncertain. Do not repeat this change. Read the current definition below and verify whether it was applied.' : ''), true);
+      if (uncertain) showRecovery(change);
     }
   }
   async function reconcile() {
-    if (!uncertain || pending || !submitted) return;
-    const change = submitted;
-    pending = true; reconciled = false; lock();
+    if (isBusy(flow.state)) return;
     const records = control('recovery').querySelector<HTMLElement>('.recovery-records')!;
     records.textContent = 'Reading authoritative definition…';
-    try {
-      definition = await read(getAPI().bom_definition(change.parent)); parent = change.parent; select('parent').value = parent;
-      const current = definition.components.find(c => c.part_number === change.component);
-      const matches = change.kind === 'save' ? current?.quantity_per === change.quantity_per : current === undefined;
-      records.innerHTML = `${pair('Current definition', matches ? 'Matches the submitted change' : 'Does not match the submitted change')}${pair(`${change.component} per ${change.parent}`, current ? current.quantity_per : 'Not on this BOM')}<p class="help">Confirm what the authoritative read shows. Nothing is retried automatically.</p>${matches ? '<button class="btn" data-bom-recovery="applied">Confirm the change is applied</button>' : '<button class="btn" data-bom-recovery="absent">Confirm the change was not applied</button>'}`;
-      reconciled = true; render();
-    } catch (error) { records.textContent = `${message(error)} Completion remains uncertain. Read again before taking action.`; }
-    finally { pending = false; lock(); }
+    const outcome = await flow.reconcile(change => read(getAPI().bom_definition(change.parent)));
+    if (outcome.kind === 'failed') records.textContent = `${message(outcome.error)} Completion remains uncertain. Read again before taking action.`;
+    if (outcome.kind !== 'fresh') return;
+    const change = flow.state.sent!;
+    definition = outcome.value; parent = change.parent; select('parent').value = parent;
+    const current = definition.components.find(c => c.part_number === change.component);
+    const matches = change.kind === 'save' ? current?.quantity_per === change.quantity_per : current === undefined;
+    records.innerHTML = `${pair('Current definition', matches ? 'Matches the submitted change' : 'Does not match the submitted change')}${pair(`${change.component} per ${change.parent}`, current ? current.quantity_per : 'Not on this BOM')}<p class="help">Confirm what the authoritative read shows. Nothing is retried automatically.</p>${matches ? '<button class="btn" data-bom-recovery="applied">Confirm the change is applied</button>' : '<button class="btn" data-bom-recovery="absent">Confirm the change was not applied</button>'}`;
+    render();
   }
   control('form').addEventListener('input', hint); control('form').addEventListener('change', hint);
-  control('parent').addEventListener('change', () => { parent = select('parent').value; select('component').value = ''; control<HTMLInputElement>('quantity').value = ''; result(''); feedback(''); void loadDefinition(); });
+  control('parent').addEventListener('change', () => { parent = select('parent').value; clearEntry(); result(''); feedback(''); void loadDefinition(); });
   control('refresh').onclick = () => { void refresh(); };
   control('form').addEventListener('submit', event => {
     event.preventDefault();
-    if (pending || uncertain || !parent) return;
+    if (locked() || !parent) return;
     const quantity = control<HTMLInputElement>('quantity');
     if (!quantity.validity.valid || !Number.isSafeInteger(quantity.valueAsNumber)) { feedback('Quantity per parent must be a whole number between 1 and 2147483647.', true); return; }
     if (!select('component').value) { feedback('Select a component part.', true); return; }
@@ -136,7 +124,7 @@ export function bomWorkflow(getAPI: () => API) {
   });
   control('definition').addEventListener('click', event => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!button || pending || uncertain) return;
+    if (!button || locked()) return;
     if (button.dataset.bomOpen) { select('parent').value = button.dataset.bomOpen; select('parent').dispatchEvent(new Event('change')); }
     if (button.dataset.bomEdit) { select('component').value = button.dataset.bomEdit; control<HTMLInputElement>('quantity').value = button.dataset.quantity ?? ''; hint(); control('quantity').focus(); }
     if (button.dataset.bomRemove) {
@@ -149,22 +137,23 @@ export function bomWorkflow(getAPI: () => API) {
   control('recovery').onclick = event => {
     const action = (event.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.bomRecovery;
     if (action === 'read') void reconcile();
-    if (!reconciled || !submitted || (action !== 'applied' && action !== 'absent')) return;
-    const change = submitted;
-    uncertain = false; reconciled = false; control('recovery').hidden = true;
+    if (action !== 'applied' && action !== 'absent') return;
+    const decided = flow.decide(action);
+    if (!decided) return;
+    const change = decided.sent;
+    control('recovery').hidden = true;
     if (action === 'applied') {
-      select('component').value = ''; control<HTMLInputElement>('quantity').value = '';
-      feedback(''); result(`Verified ${change.kind === 'save' ? 'update of' : 'removal of'} ${change.component} on ${change.parent}.`);
+      clearEntry(); feedback(''); result(`Verified ${change.kind === 'save' ? 'update of' : 'removal of'} ${change.component} on ${change.parent}.`);
     } else feedback('You verified the change was not applied. Review the preserved draft before submitting again.');
-    lock(); render();
+    render();
   };
-  control('remove-cancel').onclick = () => { if (!pending) dialog().close(); };
-  dialog().addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-  dialog().addEventListener('close', () => { const target = removeTrigger?.isConnected ? removeTrigger : control('component'); target.focus({ preventScroll: true }); });
+  control('remove-cancel').onclick = () => dialog().close();
+  dialog().addEventListener('cancel', event => { if (isBusy(flow.state)) event.preventDefault(); });
+  dialog().addEventListener('close', () => { const target = isUncertain(flow.state) ? $('[data-bom-recovery=read]') : removeTrigger?.isConnected ? removeTrigger : control('component'); target.focus({ preventScroll: true }); });
   control('remove-confirm').onclick = () => { const number = removeTrigger?.dataset.bomRemove; if (number && parent) void mutate({ kind: 'remove', parent, component: number }); };
 
   return {
-    async open() { await refresh(); lock(); },
-    leave() { if (!pending) { ++version; if (dialog().open) dialog().close(); } },
+    async open() { flow.enter(); await refresh(); lock(); },
+    leave() { flow.leave(); if (dialog().open && !isBusy(flow.state)) dialog().close(); },
   };
 }
