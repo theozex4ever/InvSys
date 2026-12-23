@@ -1,5 +1,6 @@
 import { $, esc, pair, status, message } from './presentation';
-import { read, RequestError, type ready, type ImportKind, type ImportReview, type ImportResult } from './bridge';
+import { read, type ready, type ImportKind, type ImportReview, type ImportResult } from './bridge';
+import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
 
@@ -27,76 +28,83 @@ export function importWorkflow(getAPI: () => API, operator: () => string, change
   const id = (part: string) => `#${kind}-import-${part}`;
   $('#settings').insertAdjacentHTML('beforeend', `<div class="panel settings-panel"><div class="panel-head"><div><h2>${text.title}</h2><p>${text.summary}</p></div></div><div class="panel-body"><p>${esc(text.fields)}</p><div id="${kind}-import-review"></div><div id="${kind}-import-result" aria-live="polite"></div><div id="${kind}-import-actions" class="settings-actions"></div></div></div>`);
   let review: ImportReview | null = null;
-  let pending = false;
-  let uncertain = false;
+  // Committing records the operator of the click that sends it; no read comes in between. The page always shows why it is locked.
+  const flow = recovery<ImportReview>({ draw: render, reread: () => { changed().catch(() => {}); }, explain: () => {} });
   let recovered: ImportReview | null = null;
   let confirmed = false;
   let resultText = '';
   let error = false;
+  const say = (words: string, failed = false) => { resultText = words; error = failed; };
   const ready = () => confirmed && review?.state === 'reviewed' && review.preview.can_import && !!operator().trim();
 
   function render() {
-    const preview = review?.preview;
+    const preview = review?.preview, pending = isBusy(flow.state), uncertain = isUncertain(flow.state);
     $(id('review')).innerHTML = preview ? `${pair('Selected CSV', preview.path)}${pair('Data rows', preview.row_count)}${pair('Valid rows', preview.valid_count)}${pair('Commit eligibility', preview.can_import ? 'Eligible after confirmation' : 'Blocked — correct the errors and select again')}${preview.errors.length || preview.warnings.length ? `<div class="table-scroll"><table><thead><tr><th>Level</th><th>Row</th><th>Field</th><th>Issue</th></tr></thead><tbody>${[...preview.errors, ...preview.warnings].map(issue => `<tr><td>${esc(issue.level)}</td><td>${issue.row_number}</td><td>${esc(issue.field || 'File')}</td><td>${esc(issue.message)}</td></tr>`).join('')}</tbody></table></div>` : status('No row errors or warnings.')}` : '';
     $(id('result')).innerHTML = resultText ? status(resultText, error) : '';
     const reviewed = review?.state === 'reviewed' && !uncertain;
     $(id('actions')).innerHTML = `<button class="btn" data-import="select" ${pending || uncertain ? 'disabled' : ''}>${text.select}</button>${reviewed ? `<label><input id="${kind}-import-confirm" type="checkbox" ${confirmed ? 'checked' : ''} ${pending || !preview?.can_import ? 'disabled' : ''}> ${text.confirm}</label><button class="btn primary" data-import="commit" ${pending || !ready() ? 'disabled' : ''}>${text.commit}</button>${preview?.can_import && !operator().trim() ? '<span class="help">Enter your operator name before committing.</span>' : ''}` : ''}${uncertain ? `<button class="btn" data-import="recover" ${pending ? 'disabled' : ''}>Check import outcome</button>${recovered ? `<button class="btn primary" data-import="resolve">${recovered.state === 'completed' ? 'Accept completed import' : 'Keep input and allow a new review'}</button>` : ''}` : ''}`;
   }
   async function refresh() {
+    const said = resultText;
     try { await changed(); }
-    catch { resultText += ` The ${text.inspect} refresh failed. Use Refresh to read current data.`; }
+    // A newer action owns the message by now.
+    catch { if (resultText === said) { resultText += ` The ${text.inspect} refresh failed. Use Refresh to read current data.`; render(); } }
   }
   function completed(result: ImportResult) {
     if (review) { review.state = 'completed'; review.result = result; }
     confirmed = false;
-    resultText = `${text.done}: ${result.rows_imported} rows imported. Backup: ${result.backup_path}`;
-    error = false;
+    say(`${text.done}: ${result.rows_imported} rows imported. Backup: ${result.backup_path}`);
   }
-  async function perform(action: string) {
-    if (pending) return;
-    pending = true;
-    if (action === 'recover') recovered = null;
-    error = false;
-    resultText = action === 'select' ? 'Selecting CSV…' : action === 'recover' ? 'Reading outcome…' : 'Validating and backing up…';
+  async function select() {
+    say('Selecting CSV…');
+    const outcome = await flow.read(() => read(getAPI().select_import(kind)), true);
+    if (outcome.kind === 'failed') say(message(outcome.error), true);
+    if (outcome.kind === 'fresh') {
+      if (outcome.value.cancelled) say('Selection cancelled. Previous review retained.');
+      else { review = outcome.value; confirmed = false; say('Review counts and issues before confirming.'); }
+    }
     render();
-    try {
-      if (action === 'select') {
-        const selected = await read(getAPI().select_import(kind));
-        if (selected.cancelled) resultText = 'Selection cancelled. Previous review retained.';
-        else { review = selected; confirmed = false; resultText = 'Review counts and issues before confirming.'; }
-      } else if (action === 'commit' && review) {
-        const result = await read(getAPI().commit_import({ review_id: review.review_id, confirmed: true, operator: operator() }));
-        completed(result);
-        await refresh();
-      } else if (action === 'recover' && review) {
-        const outcome = await read(getAPI().import_status(review.review_id));
-        // Offer a decision only after the authoritative reads succeed; any failure keeps the lock.
-        await changed();
-        recovered = outcome;
-        resultText = outcome.state === 'completed' && outcome.result ? `Python reports ${outcome.result.rows_imported} rows imported. Backup: ${outcome.result.backup_path}. Accept this outcome to unlock selection.` : `No completed import reported. Inspect ${text.inspect} and backups, then allow a new review.`;
-      }
-    } catch (failure) {
-      error = true;
-      resultText = message(failure);
-      if (action === 'recover') resultText += ' Submission stays locked until the outcome and current data are read.';
-      if (action === 'commit') {
-        confirmed = false;
-        uncertain = failure instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(failure.code);
-        if (uncertain) { recovered = null; resultText += ' Completion is uncertain. Input retained; submission locked. Check the outcome before deciding.'; }
-        else if (review && failure instanceof RequestError && ['STALE', 'FILE_ERROR', 'VALIDATION'].includes(failure.code)) { review.state = 'failed'; resultText += ' Input is preserved. Correct the problem and select the CSV for a new review.'; }
-      }
-    } finally { pending = false; render(); }
+  }
+  async function commit(reviewed: ImportReview) {
+    say('Validating and backing up…');
+    const outcome = await flow.submit(reviewed, () => read(getAPI().commit_import({ review_id: reviewed.review_id, confirmed: true, operator: operator() })));
+    if (outcome.kind === 'done') { completed(outcome.value); render(); await refresh(); return; }
+    if (outcome.kind === 'rejected' || outcome.kind === 'uncertain') {
+      confirmed = false;
+      // Python uses a review up on the first attempt, so a rejected one cannot be sent again.
+      if (outcome.kind === 'rejected') reviewed.state = 'failed';
+      say(message(outcome.error) + (outcome.kind === 'rejected' ? ' Input is preserved. Correct the problem and select the CSV for a new review.' : ' Completion is uncertain. Input retained; submission locked. Check the outcome before deciding.'), true);
+    }
+    render();
+  }
+  async function recover() {
+    recovered = null; say('Reading outcome…');
+    const outcome = await flow.reconcile(async sent => {
+      const found = await read(getAPI().import_status(sent.review_id));
+      // Offer a decision only after the authoritative reads succeed; any failure keeps the lock.
+      await changed();
+      return found;
+    });
+    if (outcome.kind === 'failed') say(`${message(outcome.error)} Submission stays locked until the outcome and current data are read.`, true);
+    if (outcome.kind === 'fresh') {
+      recovered = outcome.value;
+      say(recovered.state === 'completed' && recovered.result ? `Python reports ${recovered.result.rows_imported} rows imported. Backup: ${recovered.result.backup_path}. Accept this outcome to unlock selection.` : `No completed import reported. Inspect ${text.inspect} and backups, then allow a new review.`);
+    }
+    render();
   }
   $(id('actions')).addEventListener('change', () => { confirmed = $<HTMLInputElement>(id('confirm')).checked; render(); $<HTMLInputElement>(id('confirm')).focus(); });
   $(id('actions')).addEventListener('click', event => {
     const action = (event.target as HTMLElement).closest<HTMLElement>('[data-import]')?.dataset.import;
-    if (!action || pending) return;
-    if (action === 'resolve' && recovered) {
+    if (action === 'recover' && !isBusy(flow.state)) void recover();
+    if (action === 'resolve' && recovered && flow.decide(action)) {
       if (recovered.result) completed(recovered.result);
-      else { if (review) review.state = 'failed'; resultText = 'Input retained. Select the CSV to validate and review it again.'; error = false; }
-      uncertain = false; recovered = null; render();
-    } else if (action === 'recover' || (!uncertain && (action === 'select' || (action === 'commit' && ready())))) void perform(action);
+      else { if (review) review.state = 'failed'; say('Input retained. Select the CSV to validate and review it again.'); }
+      recovered = null; render();
+    }
+    if (isLocked(flow.state)) return;
+    if (action === 'select') void select();
+    if (action === 'commit' && ready()) void commit(review!);
   });
   render();
-  return { operatorChanged: () => { if (!pending) render(); } };
+  return { operatorChanged: () => { if (!isBusy(flow.state)) render(); } };
 }
