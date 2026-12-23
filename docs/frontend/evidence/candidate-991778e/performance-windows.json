@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T17:32:53+00:00",
+  "recorded_at": "2026-12-23T19:33:18+00:00",
   "result": "passed",
   "verdict": {
     "passed": true,
@@ -25,20 +25,20 @@
     "kernel": "2025Server",
     "logical_cpus": 4,
     "display": "windows-desktop-session",
-    "ci_image": "win25-vs2026 20261129.326.1",
+    "ci_image": "win25-vs2026 20261213.340.1",
     "os": "Windows 10.0.26100 (ServerDatacenter)",
-    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
     "memory": "16771836 kB"
   },
   "bundle": {
     "directory": "invsys-desktop",
-    "file_count": 3026,
-    "size_bytes": 593982136,
-    "executable_sha256": "638a64dca9045f51a086344da2470dfba5528d868245f046026cbf5dece5434b",
+    "file_count": 3025,
+    "size_bytes": 595785945,
+    "executable_sha256": "12c766fa3119ff7914b05c5ceda025dbe34e6d016ff2a9a57334edf68baf72d5",
     "manifest": {
       "app": "invsys-desktop",
       "source": {
-        "commit": "118dbbfbef926485f18f110129e00e0a68f9a6a4",
+        "commit": "991778ef406922574db1be7c463188853a55e4ec",
         "uncommitted_changes": false
       },
       "python": "3.12.10",
@@ -51,14 +51,14 @@
         "QtPy": "2.4.3"
       },
       "assets": {
-        "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+        "app.js": "4ef4cbab3e0528f785b6319cd3921487b0526da365a6baecac9e39a70e8aa3df",
         "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
         "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
       }
     }
   },
   "fixture": {
-    "database_sha256": "4f2480fb3698cbd9ec64fb711e66c45e1cd874b3b489dea251af8a29aad3ae95",
+    "database_sha256": "abc2abb89e6b00cbfbbcf04ec0797abf1baea19462e3a6d6a464866f5fd895f1",
     "size_bytes": 18923520,
     "manifest": {
       "version": 1,
@@ -69,8 +69,8 @@
       "expanded_bom_nodes": 1000,
       "bom_root": "PERF-ROOT",
       "shipments": [
-        "SHP-20261203-0001",
-        "SHP-20261203-0002"
+        "SHP-20261223-0001",
+        "SHP-20261223-0002"
       ]
     },
     "truth": {
@@ -102,78 +102,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        512.7
+        445.8
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        445.0,
-        493.8,
-        507.3,
-        494.9,
-        657.1
+        444.2,
+        556.5,
+        339.7,
+        452.2,
+        360.5
       ],
-      "min_ms": 445.0,
-      "median_ms": 494.9,
-      "max_ms": 657.1,
+      "min_ms": 339.7,
+      "median_ms": 444.2,
+      "max_ms": 556.5,
       "samples": [
         {
           "run": 0,
-          "ms": 512.7,
-          "ready_ms": 400.3,
+          "ms": 445.8,
+          "ready_ms": 331,
           "frames": 2,
-          "external_ms": 531.0,
+          "external_ms": 438.0,
           "marks": {
-            "api_ms": 396.4
+            "api_ms": 327.4
           }
         },
         {
           "run": 1,
-          "ms": 445,
-          "ready_ms": 384.6,
+          "ms": 444.2,
+          "ready_ms": 343.3,
           "frames": 2,
-          "external_ms": 453.0,
+          "external_ms": 454.0,
           "marks": {
-            "api_ms": 381.9
+            "api_ms": 339.2
           }
         },
         {
           "run": 2,
-          "ms": 493.8,
-          "ready_ms": 386.6,
+          "ms": 556.5,
+          "ready_ms": 456.2,
           "frames": 2,
-          "external_ms": 516.0,
+          "external_ms": 562.0,
           "marks": {
-            "api_ms": 382.6
+            "api_ms": 451.9
           }
         },
         {
           "run": 3,
-          "ms": 507.3,
-          "ready_ms": 443.7,
+          "ms": 339.7,
+          "ready_ms": 329.2,
           "frames": 2,
-          "external_ms": 516.0,
+          "external_ms": 359.0,
           "marks": {
-            "api_ms": 438.3
+            "api_ms": 327.3
           }
         },
         {
           "run": 4,
-          "ms": 494.9,
-          "ready_ms": 405,
+          "ms": 452.2,
+          "ready_ms": 350.2,
           "frames": 2,
-          "external_ms": 500.0,
+          "external_ms": 453.0,
           "marks": {
-            "api_ms": 399.7
+            "api_ms": 348.1
           }
         },
         {
           "run": 5,
-          "ms": 657.1,
-          "ready_ms": 407.1,
+          "ms": 360.5,
+          "ready_ms": 351.9,
           "frames": 2,
-          "external_ms": 657.0,
+          "external_ms": 360.0,
           "marks": {
-            "api_ms": 403.8
+            "api_ms": 349.3
           }
         }
       ]
@@ -186,78 +186,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        157.3
+        309.0
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        161.5,
-        176.7,
-        179.0,
-        161.4,
-        472.3
+        292.4,
+        311.9,
+        88.1,
+        293.6,
+        97.4
       ],
-      "min_ms": 161.4,
-      "median_ms": 176.7,
-      "max_ms": 472.3,
+      "min_ms": 88.1,
+      "median_ms": 292.4,
+      "max_ms": 311.9,
       "samples": [
         {
           "run": 0,
-          "ms": 157.3,
-          "ready_ms": 19.3,
+          "ms": 309,
+          "ready_ms": 15.2,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 16.3
+            "api_ms": 13.1
           }
         },
         {
           "run": 1,
-          "ms": 161.5,
-          "ready_ms": 11.1,
+          "ms": 292.4,
+          "ready_ms": 12.5,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 296.0,
           "marks": {
-            "api_ms": 9.5
+            "api_ms": 8.8
           }
         },
         {
           "run": 2,
-          "ms": 176.7,
-          "ready_ms": 10.9,
+          "ms": 311.9,
+          "ready_ms": 13.6,
           "frames": 2,
-          "external_ms": 187.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 10.2
+            "api_ms": 8.4
           }
         },
         {
           "run": 3,
-          "ms": 179,
-          "ready_ms": 12.5,
+          "ms": 88.1,
+          "ready_ms": 8.9,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 94.0,
           "marks": {
-            "api_ms": 11.9
+            "api_ms": 7.4
           }
         },
         {
           "run": 4,
-          "ms": 161.4,
-          "ready_ms": 10.8,
+          "ms": 293.6,
+          "ready_ms": 13.4,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 10.3
+            "api_ms": 9
           }
         },
         {
           "run": 5,
-          "ms": 472.3,
-          "ready_ms": 15.4,
+          "ms": 97.4,
+          "ready_ms": 8.6,
           "frames": 2,
-          "external_ms": 484.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 12.1
+            "api_ms": 7
           }
         }
       ]
@@ -270,78 +270,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        644.6
+        384.4
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        624.8,
-        508.2,
-        522.2,
-        514.9,
-        626.1
+        429.8,
+        237.3,
+        313.1,
+        311.9,
+        322.0
       ],
-      "min_ms": 508.2,
-      "median_ms": 522.2,
-      "max_ms": 626.1,
+      "min_ms": 237.3,
+      "median_ms": 313.1,
+      "max_ms": 429.8,
       "samples": [
         {
           "run": 0,
-          "ms": 644.6,
-          "ready_ms": 308.8,
+          "ms": 384.4,
+          "ready_ms": 222.7,
           "frames": 2,
-          "external_ms": 656.0,
+          "external_ms": 391.0,
           "marks": {
-            "api_ms": 305.9
+            "api_ms": 220.9
           }
         },
         {
           "run": 1,
-          "ms": 624.8,
-          "ready_ms": 314.3,
+          "ms": 429.8,
+          "ready_ms": 324.1,
           "frames": 2,
-          "external_ms": 641.0,
+          "external_ms": 438.0,
           "marks": {
-            "api_ms": 311.5
+            "api_ms": 288.4
           }
         },
         {
           "run": 2,
-          "ms": 508.2,
-          "ready_ms": 325.9,
+          "ms": 237.3,
+          "ready_ms": 210.3,
           "frames": 2,
-          "external_ms": 531.0,
+          "external_ms": 250.0,
           "marks": {
-            "api_ms": 323
+            "api_ms": 208.5
           }
         },
         {
           "run": 3,
-          "ms": 522.2,
-          "ready_ms": 308.5,
+          "ms": 313.1,
+          "ready_ms": 227.6,
           "frames": 2,
-          "external_ms": 532.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 304.8
+            "api_ms": 225.6
           }
         },
         {
           "run": 4,
-          "ms": 514.9,
-          "ready_ms": 295.6,
+          "ms": 311.9,
+          "ready_ms": 243,
           "frames": 2,
-          "external_ms": 531.0,
+          "external_ms": 313.0,
           "marks": {
-            "api_ms": 292.9
+            "api_ms": 240.7
           }
         },
         {
           "run": 5,
-          "ms": 626.1,
-          "ready_ms": 287.8,
+          "ms": 322,
+          "ready_ms": 236,
           "frames": 2,
-          "external_ms": 641.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 283.4
+            "api_ms": 233.5
           }
         }
       ]
@@ -354,78 +354,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        477.2
+        300.5
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        373.3,
-        382.2,
-        396.9,
-        402.3,
-        366.2
+        325.3,
+        235.3,
+        257.9,
+        261.5,
+        220.9
       ],
-      "min_ms": 366.2,
-      "median_ms": 382.2,
-      "max_ms": 402.3,
+      "min_ms": 220.9,
+      "median_ms": 257.9,
+      "max_ms": 325.3,
       "samples": [
         {
           "run": 0,
-          "ms": 477.2,
-          "ready_ms": 254.4,
+          "ms": 300.5,
+          "ready_ms": 228,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 312.0,
           "marks": {
-            "api_ms": 251.7
+            "api_ms": 225.3
           }
         },
         {
           "run": 1,
-          "ms": 373.3,
-          "ready_ms": 255,
+          "ms": 325.3,
+          "ready_ms": 224.1,
           "frames": 2,
-          "external_ms": 375.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 252.7
+            "api_ms": 193.8
           }
         },
         {
           "run": 2,
-          "ms": 382.2,
-          "ready_ms": 254.1,
+          "ms": 235.3,
+          "ready_ms": 197.6,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 250.0,
           "marks": {
-            "api_ms": 251.7
+            "api_ms": 195.2
           }
         },
         {
           "run": 3,
-          "ms": 396.9,
-          "ready_ms": 251.5,
+          "ms": 257.9,
+          "ready_ms": 218.7,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 266.0,
           "marks": {
-            "api_ms": 249.3
+            "api_ms": 216.5
           }
         },
         {
           "run": 4,
-          "ms": 402.3,
-          "ready_ms": 264.2,
+          "ms": 261.5,
+          "ready_ms": 206.4,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 281.0,
           "marks": {
-            "api_ms": 261.7
+            "api_ms": 204.9
           }
         },
         {
           "run": 5,
-          "ms": 366.2,
-          "ready_ms": 256,
+          "ms": 220.9,
+          "ready_ms": 179.8,
           "frames": 2,
-          "external_ms": 390.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 253.9
+            "api_ms": 178.5
           }
         }
       ]
@@ -438,78 +438,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        365.3
+        253.5
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        382.6,
-        387.2,
-        379.8,
-        374.1,
-        381.5
+        266.3,
+        375.4,
+        249.1,
+        277.7,
+        297.2
       ],
-      "min_ms": 374.1,
-      "median_ms": 381.5,
-      "max_ms": 387.2,
+      "min_ms": 249.1,
+      "median_ms": 277.7,
+      "max_ms": 375.4,
       "samples": [
         {
           "run": 0,
-          "ms": 365.3,
-          "ready_ms": 287.4,
+          "ms": 253.5,
+          "ready_ms": 242,
           "frames": 2,
-          "external_ms": 375.0,
+          "external_ms": 250.0,
           "marks": {
-            "api_ms": 284.1
+            "api_ms": 211.7
           }
         },
         {
           "run": 1,
-          "ms": 382.6,
-          "ready_ms": 313.7,
+          "ms": 266.3,
+          "ready_ms": 256.6,
           "frames": 2,
-          "external_ms": 390.0,
+          "external_ms": 265.0,
           "marks": {
-            "api_ms": 310.2
+            "api_ms": 224.9
           }
         },
         {
           "run": 2,
-          "ms": 387.2,
-          "ready_ms": 313.1,
+          "ms": 375.4,
+          "ready_ms": 271,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 375.0,
           "marks": {
-            "api_ms": 310
+            "api_ms": 239.9
           }
         },
         {
           "run": 3,
-          "ms": 379.8,
-          "ready_ms": 313.7,
+          "ms": 249.1,
+          "ready_ms": 218.5,
           "frames": 2,
-          "external_ms": 390.0,
+          "external_ms": 265.0,
           "marks": {
-            "api_ms": 310.9
+            "api_ms": 216.4
           }
         },
         {
           "run": 4,
-          "ms": 374.1,
-          "ready_ms": 305.9,
+          "ms": 277.7,
+          "ready_ms": 272.8,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 281.0,
           "marks": {
-            "api_ms": 303.4
+            "api_ms": 242.8
           }
         },
         {
           "run": 5,
-          "ms": 381.5,
-          "ready_ms": 323.1,
+          "ms": 297.2,
+          "ready_ms": 270,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 313.0,
           "marks": {
-            "api_ms": 320.3
+            "api_ms": 268.1
           }
         }
       ]
@@ -522,78 +522,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        385.9
+        233.9
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        409.5,
-        393.9,
-        404.5,
-        411.2,
-        405.4
+        274.7,
+        221.0,
+        352.9,
+        325.3,
+        359.5
       ],
-      "min_ms": 393.9,
-      "median_ms": 405.4,
-      "max_ms": 411.2,
+      "min_ms": 221.0,
+      "median_ms": 325.3,
+      "max_ms": 359.5,
       "samples": [
         {
           "run": 0,
-          "ms": 385.9,
-          "ready_ms": 306.9,
+          "ms": 233.9,
+          "ready_ms": 198.1,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 304
+            "api_ms": 196.3
           }
         },
         {
           "run": 1,
-          "ms": 409.5,
-          "ready_ms": 305.7,
+          "ms": 274.7,
+          "ready_ms": 236.4,
           "frames": 2,
-          "external_ms": 422.0,
+          "external_ms": 282.0,
           "marks": {
-            "api_ms": 303.1
+            "api_ms": 234.2
           }
         },
         {
           "run": 2,
-          "ms": 393.9,
-          "ready_ms": 309.6,
+          "ms": 221,
+          "ready_ms": 195,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 235.0,
           "marks": {
-            "api_ms": 306.8
+            "api_ms": 193.3
           }
         },
         {
           "run": 3,
-          "ms": 404.5,
-          "ready_ms": 342.6,
+          "ms": 352.9,
+          "ready_ms": 343.6,
           "frames": 2,
-          "external_ms": 422.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 339.1
+            "api_ms": 311.6
           }
         },
         {
           "run": 4,
-          "ms": 411.2,
-          "ready_ms": 397.5,
+          "ms": 325.3,
+          "ready_ms": 319.9,
           "frames": 2,
-          "external_ms": 422.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 342.5
+            "api_ms": 287.3
           }
         },
         {
           "run": 5,
-          "ms": 405.4,
-          "ready_ms": 345.8,
+          "ms": 359.5,
+          "ready_ms": 258.9,
           "frames": 2,
-          "external_ms": 422.0,
+          "external_ms": 359.0,
           "marks": {
-            "api_ms": 341.8
+            "api_ms": 228.6
           }
         }
       ]
@@ -606,78 +606,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        383.4
+        253.9
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        406.9,
-        393.9,
-        385.7,
-        390.7,
-        390.4
+        342.0,
+        309.2,
+        295.1,
+        378.3,
+        242.8
       ],
-      "min_ms": 385.7,
-      "median_ms": 390.7,
-      "max_ms": 406.9,
+      "min_ms": 242.8,
+      "median_ms": 309.2,
+      "max_ms": 378.3,
       "samples": [
         {
           "run": 0,
-          "ms": 383.4,
-          "ready_ms": 304.7,
+          "ms": 253.9,
+          "ready_ms": 222,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 266.0,
           "marks": {
-            "api_ms": 301.6
+            "api_ms": 220.1
           }
         },
         {
           "run": 1,
-          "ms": 406.9,
-          "ready_ms": 395.9,
+          "ms": 342,
+          "ready_ms": 332.3,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 359.0,
           "marks": {
-            "api_ms": 337.7
+            "api_ms": 300.7
           }
         },
         {
           "run": 2,
-          "ms": 393.9,
-          "ready_ms": 330.2,
+          "ms": 309.2,
+          "ready_ms": 303.7,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 327.1
+            "api_ms": 275.1
           }
         },
         {
           "run": 3,
-          "ms": 385.7,
-          "ready_ms": 322.3,
+          "ms": 295.1,
+          "ready_ms": 290.8,
           "frames": 2,
-          "external_ms": 407.0,
+          "external_ms": 313.0,
           "marks": {
-            "api_ms": 318.6
+            "api_ms": 261.1
           }
         },
         {
           "run": 4,
-          "ms": 390.7,
-          "ready_ms": 323.9,
+          "ms": 378.3,
+          "ready_ms": 276.7,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 375.0,
           "marks": {
-            "api_ms": 319.4
+            "api_ms": 246.3
           }
         },
         {
           "run": 5,
-          "ms": 390.4,
-          "ready_ms": 306.7,
+          "ms": 242.8,
+          "ready_ms": 215.5,
           "frames": 2,
-          "external_ms": 390.0,
+          "external_ms": 266.0,
           "marks": {
-            "api_ms": 303.9
+            "api_ms": 213.7
           }
         }
       ]
@@ -690,78 +690,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        406.3
+        287.0
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        385.3,
-        375.2,
-        371.5,
-        371.8,
-        386.7
+        378.2,
+        259.8,
+        396.0,
+        384.5,
+        407.9
       ],
-      "min_ms": 371.5,
-      "median_ms": 375.2,
-      "max_ms": 386.7,
+      "min_ms": 259.8,
+      "median_ms": 384.5,
+      "max_ms": 407.9,
       "samples": [
         {
           "run": 0,
-          "ms": 406.3,
-          "ready_ms": 346.9,
+          "ms": 287,
+          "ready_ms": 259.4,
           "frames": 2,
-          "external_ms": 406.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 343.9
+            "api_ms": 257.5
           }
         },
         {
           "run": 1,
-          "ms": 385.3,
-          "ready_ms": 311.8,
+          "ms": 378.2,
+          "ready_ms": 275.6,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 375.0,
           "marks": {
-            "api_ms": 309
+            "api_ms": 246.8
           }
         },
         {
           "run": 2,
-          "ms": 375.2,
-          "ready_ms": 314.4,
+          "ms": 259.8,
+          "ready_ms": 235.3,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 265.0,
           "marks": {
-            "api_ms": 311.9
+            "api_ms": 233.7
           }
         },
         {
           "run": 3,
-          "ms": 371.5,
-          "ready_ms": 312.9,
+          "ms": 396,
+          "ready_ms": 292.1,
           "frames": 2,
-          "external_ms": 375.0,
+          "external_ms": 406.0,
           "marks": {
-            "api_ms": 305.9
+            "api_ms": 253.1
           }
         },
         {
           "run": 4,
-          "ms": 371.8,
-          "ready_ms": 298.5,
+          "ms": 384.5,
+          "ready_ms": 280.1,
           "frames": 2,
-          "external_ms": 375.0,
+          "external_ms": 391.0,
           "marks": {
-            "api_ms": 296
+            "api_ms": 252.8
           }
         },
         {
           "run": 5,
-          "ms": 386.7,
-          "ready_ms": 319.7,
+          "ms": 407.9,
+          "ready_ms": 303,
           "frames": 2,
-          "external_ms": 391.0,
+          "external_ms": 406.0,
           "marks": {
-            "api_ms": 316.2
+            "api_ms": 275.7
           }
         }
       ]
@@ -774,61 +774,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        159.0
+        101.6
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        176.7,
-        178.2,
-        177.1,
-        171.7,
-        170.8
+        32.8,
+        104.7,
+        30.5,
+        28.6,
+        27.9
       ],
-      "min_ms": 170.8,
-      "median_ms": 176.7,
-      "max_ms": 178.2,
+      "min_ms": 27.9,
+      "median_ms": 30.5,
+      "max_ms": 104.7,
       "samples": [
         {
           "run": 0,
-          "ms": 159,
-          "ready_ms": 37.1,
+          "ms": 101.6,
+          "ready_ms": 23,
           "frames": 2,
-          "external_ms": 156.0
+          "external_ms": 110.0
         },
         {
           "run": 1,
-          "ms": 176.7,
-          "ready_ms": 34.5,
+          "ms": 32.8,
+          "ready_ms": 20.9,
           "frames": 2,
-          "external_ms": 188.0
+          "external_ms": 47.0
         },
         {
           "run": 2,
-          "ms": 178.2,
-          "ready_ms": 37.2,
+          "ms": 104.7,
+          "ready_ms": 19.1,
           "frames": 2,
-          "external_ms": 187.0
+          "external_ms": 110.0
         },
         {
           "run": 3,
-          "ms": 177.1,
-          "ready_ms": 37,
+          "ms": 30.5,
+          "ready_ms": 19.5,
           "frames": 2,
-          "external_ms": 187.0
+          "external_ms": 47.0
         },
         {
           "run": 4,
-          "ms": 171.7,
-          "ready_ms": 33.9,
+          "ms": 28.6,
+          "ready_ms": 19,
           "frames": 2,
-          "external_ms": 172.0
+          "external_ms": 46.0
         },
         {
           "run": 5,
-          "ms": 170.8,
-          "ready_ms": 41.6,
+          "ms": 27.9,
+          "ready_ms": 18.4,
           "frames": 2,
-          "external_ms": 172.0
+          "external_ms": 31.0
         }
       ]
     },
@@ -840,78 +840,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        471.3
+        423.9
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        494.0,
-        488.6,
-        463.4,
-        492.6,
-        469.7
+        439.1,
+        346.7,
+        342.9,
+        445.2,
+        328.8
       ],
-      "min_ms": 463.4,
-      "median_ms": 488.6,
-      "max_ms": 494.0,
+      "min_ms": 328.8,
+      "median_ms": 346.7,
+      "max_ms": 445.2,
       "samples": [
         {
           "run": 0,
-          "ms": 471.3,
-          "ready_ms": 414.7,
+          "ms": 423.9,
+          "ready_ms": 284,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 438.0,
           "marks": {
-            "api_ms": 389.1
+            "api_ms": 269.7
           }
         },
         {
           "run": 1,
-          "ms": 494,
-          "ready_ms": 401.5,
+          "ms": 439.1,
+          "ready_ms": 286,
           "frames": 2,
-          "external_ms": 516.0,
+          "external_ms": 437.0,
           "marks": {
-            "api_ms": 378.2
+            "api_ms": 266.8
           }
         },
         {
           "run": 2,
-          "ms": 488.6,
-          "ready_ms": 394.8,
+          "ms": 346.7,
+          "ready_ms": 278.7,
           "frames": 2,
-          "external_ms": 500.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 367
+            "api_ms": 266
           }
         },
         {
           "run": 3,
-          "ms": 463.4,
-          "ready_ms": 411.9,
+          "ms": 342.9,
+          "ready_ms": 283,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 360.0,
           "marks": {
-            "api_ms": 387.2
+            "api_ms": 266.5
           }
         },
         {
           "run": 4,
-          "ms": 492.6,
-          "ready_ms": 402,
+          "ms": 445.2,
+          "ready_ms": 295.2,
           "frames": 2,
-          "external_ms": 500.0,
+          "external_ms": 453.0,
           "marks": {
-            "api_ms": 378.8
+            "api_ms": 271.9
           }
         },
         {
           "run": 5,
-          "ms": 469.7,
-          "ready_ms": 378.8,
+          "ms": 328.8,
+          "ready_ms": 259,
           "frames": 2,
-          "external_ms": 484.0,
+          "external_ms": 343.0,
           "marks": {
-            "api_ms": 353.3
+            "api_ms": 244.6
           }
         }
       ]
@@ -924,78 +924,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        801.2
+        502.1
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        773.4,
-        792.8,
-        789.1,
-        782.0,
-        768.1
+        451.7,
+        469.6,
+        470.0,
+        451.9,
+        446.0
       ],
-      "min_ms": 768.1,
-      "median_ms": 782.0,
-      "max_ms": 792.8,
+      "min_ms": 446.0,
+      "median_ms": 451.9,
+      "max_ms": 470.0,
       "samples": [
         {
           "run": 0,
-          "ms": 801.2,
-          "ready_ms": 636.4,
+          "ms": 502.1,
+          "ready_ms": 406.9,
           "frames": 2,
-          "external_ms": 812.0,
+          "external_ms": 500.0,
           "marks": {
-            "api_ms": 631.5
+            "api_ms": 402.7
           }
         },
         {
           "run": 1,
-          "ms": 773.4,
-          "ready_ms": 609.8,
+          "ms": 451.7,
+          "ready_ms": 353.5,
           "frames": 2,
-          "external_ms": 781.0,
+          "external_ms": 469.0,
           "marks": {
-            "api_ms": 604.9
+            "api_ms": 349.7
           }
         },
         {
           "run": 2,
-          "ms": 792.8,
-          "ready_ms": 629.8,
+          "ms": 469.6,
+          "ready_ms": 363.7,
           "frames": 2,
-          "external_ms": 797.0,
+          "external_ms": 469.0,
           "marks": {
-            "api_ms": 625.1
+            "api_ms": 359.9
           }
         },
         {
           "run": 3,
-          "ms": 789.1,
-          "ready_ms": 626.3,
+          "ms": 470,
+          "ready_ms": 356,
           "frames": 2,
-          "external_ms": 797.0,
+          "external_ms": 469.0,
           "marks": {
-            "api_ms": 622.1
+            "api_ms": 352.2
           }
         },
         {
           "run": 4,
-          "ms": 782,
-          "ready_ms": 613.8,
+          "ms": 451.9,
+          "ready_ms": 339.8,
           "frames": 2,
-          "external_ms": 797.0,
+          "external_ms": 469.0,
           "marks": {
-            "api_ms": 609.4
+            "api_ms": 335.9
           }
         },
         {
           "run": 5,
-          "ms": 768.1,
-          "ready_ms": 603.2,
+          "ms": 446,
+          "ready_ms": 346.9,
           "frames": 2,
-          "external_ms": 781.0,
+          "external_ms": 454.0,
           "marks": {
-            "api_ms": 598.1
+            "api_ms": 343.3
           }
         }
       ]
@@ -1008,78 +1008,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        475.5
+        291.3
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        479.2,
-        927.0,
-        928.2,
-        929.6,
-        482.4
+        291.8,
+        571.8,
+        291.9,
+        295.2,
+        290.4
       ],
-      "min_ms": 479.2,
-      "median_ms": 927.0,
-      "max_ms": 929.6,
+      "min_ms": 290.4,
+      "median_ms": 291.9,
+      "max_ms": 571.8,
       "samples": [
         {
           "run": 0,
-          "ms": 475.5,
-          "ready_ms": 17,
+          "ms": 291.3,
+          "ready_ms": 13.3,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 296.0,
           "marks": {
-            "api_ms": 11.9
+            "api_ms": 11
           }
         },
         {
           "run": 1,
-          "ms": 479.2,
-          "ready_ms": 14.5,
+          "ms": 291.8,
+          "ready_ms": 13.2,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 11.2
+            "api_ms": 8.6
           }
         },
         {
           "run": 2,
-          "ms": 927,
-          "ready_ms": 17.5,
+          "ms": 571.8,
+          "ready_ms": 8.7,
           "frames": 2,
-          "external_ms": 937.0,
+          "external_ms": 563.0,
           "marks": {
-            "api_ms": 11.8
+            "api_ms": 7.8
           }
         },
         {
           "run": 3,
-          "ms": 928.2,
-          "ready_ms": 15.3,
+          "ms": 291.9,
+          "ready_ms": 12.1,
           "frames": 2,
-          "external_ms": 937.0,
+          "external_ms": 296.0,
           "marks": {
-            "api_ms": 10.7
+            "api_ms": 8.9
           }
         },
         {
           "run": 4,
-          "ms": 929.6,
-          "ready_ms": 15.3,
+          "ms": 295.2,
+          "ready_ms": 9.2,
           "frames": 2,
-          "external_ms": 938.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 11.6
+            "api_ms": 8.3
           }
         },
         {
           "run": 5,
-          "ms": 482.4,
-          "ready_ms": 14.3,
+          "ms": 290.4,
+          "ready_ms": 10.9,
           "frames": 2,
-          "external_ms": 485.0,
+          "external_ms": 281.0,
           "marks": {
-            "api_ms": 10.2
+            "api_ms": 7.8
           }
         }
       ]
@@ -1092,78 +1092,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        481.9
+        290.6
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        456.4,
-        185.1,
-        173.2,
-        175.0,
-        462.8
+        294.8,
+        111.9,
+        279.2,
+        268.6,
+        271.3
       ],
-      "min_ms": 173.2,
-      "median_ms": 185.1,
-      "max_ms": 462.8,
+      "min_ms": 111.9,
+      "median_ms": 271.3,
+      "max_ms": 294.8,
       "samples": [
         {
           "run": 0,
-          "ms": 481.9,
-          "ready_ms": 147,
+          "ms": 290.6,
+          "ready_ms": 85,
           "frames": 2,
-          "external_ms": 484.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 120.1
+            "api_ms": 71.8
           }
         },
         {
           "run": 1,
-          "ms": 456.4,
-          "ready_ms": 136.1,
+          "ms": 294.8,
+          "ready_ms": 86.1,
           "frames": 2,
-          "external_ms": 484.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 113.7
+            "api_ms": 72.8
           }
         },
         {
           "run": 2,
-          "ms": 185.1,
-          "ready_ms": 141.1,
+          "ms": 111.9,
+          "ready_ms": 81.4,
           "frames": 2,
-          "external_ms": 203.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 118.6
+            "api_ms": 65.7
           }
         },
         {
           "run": 3,
-          "ms": 173.2,
-          "ready_ms": 128.9,
+          "ms": 279.2,
+          "ready_ms": 90.1,
           "frames": 2,
-          "external_ms": 187.0,
+          "external_ms": 297.0,
           "marks": {
-            "api_ms": 103.8
+            "api_ms": 68.7
           }
         },
         {
           "run": 4,
-          "ms": 175,
-          "ready_ms": 126,
+          "ms": 268.6,
+          "ready_ms": 71,
           "frames": 2,
-          "external_ms": 188.0,
+          "external_ms": 281.0,
           "marks": {
-            "api_ms": 103.4
+            "api_ms": 58.5
           }
         },
         {
           "run": 5,
-          "ms": 462.8,
-          "ready_ms": 152.1,
+          "ms": 271.3,
+          "ready_ms": 73,
           "frames": 2,
-          "external_ms": 484.0,
+          "external_ms": 282.0,
           "marks": {
-            "api_ms": 120.3
+            "api_ms": 58.7
           }
         }
       ]
@@ -1176,78 +1176,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        321.7
+        105.7
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        175.1,
-        184.8,
-        192.3,
-        187.4,
-        316.2
+        121.3,
+        225.1,
+        104.6,
+        107.5,
+        103.1
       ],
-      "min_ms": 175.1,
-      "median_ms": 187.4,
-      "max_ms": 316.2,
+      "min_ms": 103.1,
+      "median_ms": 107.5,
+      "max_ms": 225.1,
       "samples": [
         {
           "run": 0,
-          "ms": 321.7,
-          "ready_ms": 145.3,
+          "ms": 105.7,
+          "ready_ms": 74.6,
           "frames": 2,
-          "external_ms": 344.0,
+          "external_ms": 110.0,
           "marks": {
-            "api_ms": 121.4
+            "api_ms": 63.4
           }
         },
         {
           "run": 1,
-          "ms": 175.1,
-          "ready_ms": 141.2,
+          "ms": 121.3,
+          "ready_ms": 102.1,
           "frames": 2,
-          "external_ms": 187.0,
+          "external_ms": 125.0,
           "marks": {
-            "api_ms": 118.3
+            "api_ms": 90.6
           }
         },
         {
           "run": 2,
-          "ms": 184.8,
-          "ready_ms": 133.1,
+          "ms": 225.1,
+          "ready_ms": 149.5,
           "frames": 2,
-          "external_ms": 188.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 110.3
+            "api_ms": 130.2
           }
         },
         {
           "run": 3,
-          "ms": 192.3,
-          "ready_ms": 144.3,
+          "ms": 104.6,
+          "ready_ms": 82.5,
           "frames": 2,
-          "external_ms": 203.0,
+          "external_ms": 110.0,
           "marks": {
-            "api_ms": 121.3
+            "api_ms": 71.7
           }
         },
         {
           "run": 4,
-          "ms": 187.4,
-          "ready_ms": 144.6,
+          "ms": 107.5,
+          "ready_ms": 76.9,
           "frames": 2,
-          "external_ms": 203.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 121.4
+            "api_ms": 66.3
           }
         },
         {
           "run": 5,
-          "ms": 316.2,
-          "ready_ms": 139.1,
+          "ms": 103.1,
+          "ready_ms": 90.6,
           "frames": 2,
-          "external_ms": 328.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 116.4
+            "api_ms": 71.2
           }
         }
       ]
@@ -1260,78 +1260,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        309.0
+        199.3
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        457.2,
-        167.6,
-        447.7,
-        453.7,
-        170.8
+        111.8,
+        113.0,
+        113.7,
+        98.1,
+        194.8
       ],
-      "min_ms": 167.6,
-      "median_ms": 447.7,
-      "max_ms": 457.2,
+      "min_ms": 98.1,
+      "median_ms": 113.0,
+      "max_ms": 194.8,
       "samples": [
         {
           "run": 0,
-          "ms": 309,
-          "ready_ms": 157,
+          "ms": 199.3,
+          "ready_ms": 90.5,
           "frames": 2,
-          "external_ms": 312.0,
+          "external_ms": 218.0,
           "marks": {
-            "api_ms": 124.9
+            "api_ms": 79.2
           }
         },
         {
           "run": 1,
-          "ms": 457.2,
-          "ready_ms": 154.9,
+          "ms": 111.8,
+          "ready_ms": 85.5,
           "frames": 2,
-          "external_ms": 454.0,
+          "external_ms": 125.0,
           "marks": {
-            "api_ms": 114.9
+            "api_ms": 74.2
           }
         },
         {
           "run": 2,
-          "ms": 167.6,
-          "ready_ms": 138.3,
+          "ms": 113,
+          "ready_ms": 87.4,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 110.0,
           "marks": {
-            "api_ms": 119.3
+            "api_ms": 76.3
           }
         },
         {
           "run": 3,
-          "ms": 447.7,
-          "ready_ms": 148.6,
+          "ms": 113.7,
+          "ready_ms": 87.6,
           "frames": 2,
-          "external_ms": 454.0,
+          "external_ms": 125.0,
           "marks": {
-            "api_ms": 112.4
+            "api_ms": 76.9
           }
         },
         {
           "run": 4,
-          "ms": 453.7,
-          "ready_ms": 152.8,
+          "ms": 98.1,
+          "ready_ms": 74.5,
           "frames": 2,
-          "external_ms": 469.0,
+          "external_ms": 110.0,
           "marks": {
-            "api_ms": 115.1
+            "api_ms": 63.5
           }
         },
         {
           "run": 5,
-          "ms": 170.8,
-          "ready_ms": 136.1,
+          "ms": 194.8,
+          "ready_ms": 84.9,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 203.0,
           "marks": {
-            "api_ms": 117
+            "api_ms": 70.3
           }
         }
       ]
@@ -1344,78 +1344,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        897.9
+        615.8
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        1144.1,
-        949.7,
-        916.0,
-        982.8,
-        966.3
+        839.8,
+        618.2,
+        741.8,
+        778.8,
+        777.0
       ],
-      "min_ms": 916.0,
-      "median_ms": 966.3,
-      "max_ms": 1144.1,
+      "min_ms": 618.2,
+      "median_ms": 777.0,
+      "max_ms": 839.8,
       "samples": [
         {
           "run": 0,
-          "ms": 897.9,
-          "ready_ms": 869.6,
+          "ms": 615.8,
+          "ready_ms": 610,
           "frames": 2,
-          "external_ms": 906.0,
+          "external_ms": 625.0,
           "marks": {
-            "api_ms": 613.8
+            "api_ms": 470.8
           }
         },
         {
           "run": 1,
-          "ms": 1144.1,
-          "ready_ms": 997,
+          "ms": 839.8,
+          "ready_ms": 746,
           "frames": 2,
-          "external_ms": 1140.0,
+          "external_ms": 860.0,
           "marks": {
-            "api_ms": 985.1
+            "api_ms": 742.3
           }
         },
         {
           "run": 2,
-          "ms": 949.7,
-          "ready_ms": 930.5,
+          "ms": 618.2,
+          "ready_ms": 582,
           "frames": 2,
-          "external_ms": 953.0,
+          "external_ms": 625.0,
           "marks": {
-            "api_ms": 917.8
+            "api_ms": 580.7
           }
         },
         {
           "run": 3,
-          "ms": 916,
-          "ready_ms": 895.1,
+          "ms": 741.8,
+          "ready_ms": 717.5,
           "frames": 2,
-          "external_ms": 921.0,
+          "external_ms": 750.0,
           "marks": {
-            "api_ms": 887
+            "api_ms": 711.6
           }
         },
         {
           "run": 4,
-          "ms": 982.8,
-          "ready_ms": 959.9,
+          "ms": 778.8,
+          "ready_ms": 692.7,
           "frames": 2,
-          "external_ms": 1000.0,
+          "external_ms": 781.0,
           "marks": {
-            "api_ms": 955
+            "api_ms": 683.3
           }
         },
         {
           "run": 5,
-          "ms": 966.3,
-          "ready_ms": 943.2,
+          "ms": 777,
+          "ready_ms": 753.4,
           "frames": 2,
-          "external_ms": 969.0,
+          "external_ms": 766.0,
           "marks": {
-            "api_ms": 935.1
+            "api_ms": 746.9
           }
         }
       ]
@@ -1428,78 +1428,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        195.7
+        128.5
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        164.5,
-        127.9,
-        140.8,
-        143.1,
-        148.5
+        98.2,
+        74.4,
+        86.8,
+        102.0,
+        79.5
       ],
-      "min_ms": 127.9,
-      "median_ms": 143.1,
-      "max_ms": 164.5,
+      "min_ms": 74.4,
+      "median_ms": 86.8,
+      "max_ms": 102.0,
       "samples": [
         {
           "run": 0,
-          "ms": 195.7,
-          "ready_ms": 27.7,
+          "ms": 128.5,
+          "ready_ms": 20.6,
           "frames": 2,
-          "external_ms": 203.0,
+          "external_ms": 125.0,
           "marks": {
-            "api_ms": 22.9
+            "api_ms": 16.5
           }
         },
         {
           "run": 1,
-          "ms": 164.5,
-          "ready_ms": 17.9,
+          "ms": 98.2,
+          "ready_ms": 14.2,
           "frames": 2,
-          "external_ms": 172.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 12.5
+            "api_ms": 8
           }
         },
         {
           "run": 2,
-          "ms": 127.9,
-          "ready_ms": 16.6,
+          "ms": 74.4,
+          "ready_ms": 13.2,
           "frames": 2,
-          "external_ms": 141.0,
+          "external_ms": 94.0,
           "marks": {
-            "api_ms": 9.9
+            "api_ms": 7.7
           }
         },
         {
           "run": 3,
-          "ms": 140.8,
-          "ready_ms": 15,
+          "ms": 86.8,
+          "ready_ms": 10.3,
           "frames": 2,
-          "external_ms": 141.0,
+          "external_ms": 94.0,
           "marks": {
-            "api_ms": 10.3
+            "api_ms": 7.9
           }
         },
         {
           "run": 4,
-          "ms": 143.1,
-          "ready_ms": 16.6,
+          "ms": 102,
+          "ready_ms": 12.8,
           "frames": 2,
-          "external_ms": 156.0,
+          "external_ms": 109.0,
           "marks": {
-            "api_ms": 9.5
+            "api_ms": 10.1
           }
         },
         {
           "run": 5,
-          "ms": 148.5,
-          "ready_ms": 14.8,
+          "ms": 79.5,
+          "ready_ms": 10.2,
           "frames": 2,
-          "external_ms": 156.0,
+          "external_ms": 94.0,
           "marks": {
-            "api_ms": 10.7
+            "api_ms": 7.7
           }
         }
       ]
@@ -1512,78 +1512,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        558.0
+        626.6
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        561.3,
-        688.0,
-        554.4,
-        566.1,
-        586.2
+        321.2,
+        308.3,
+        321.7,
+        313.8,
+        312.9
       ],
-      "min_ms": 554.4,
-      "median_ms": 566.1,
-      "max_ms": 688.0,
+      "min_ms": 308.3,
+      "median_ms": 313.8,
+      "max_ms": 321.7,
       "samples": [
         {
           "run": 0,
-          "ms": 558,
-          "ready_ms": 548.1,
+          "ms": 626.6,
+          "ready_ms": 351.1,
           "frames": 2,
-          "external_ms": 562.0,
+          "external_ms": 625.0,
           "marks": {
-            "api_ms": 101.6
+            "api_ms": 147.5
           }
         },
         {
           "run": 1,
-          "ms": 561.3,
-          "ready_ms": 556.2,
+          "ms": 321.2,
+          "ready_ms": 310.7,
           "frames": 2,
-          "external_ms": 562.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 91.6
+            "api_ms": 59.6
           }
         },
         {
           "run": 2,
-          "ms": 688,
-          "ready_ms": 670.3,
+          "ms": 308.3,
+          "ready_ms": 302.3,
           "frames": 2,
-          "external_ms": 703.0,
+          "external_ms": 312.0,
           "marks": {
-            "api_ms": 290
+            "api_ms": 61.2
           }
         },
         {
           "run": 3,
-          "ms": 554.4,
-          "ready_ms": 549.6,
+          "ms": 321.7,
+          "ready_ms": 307,
           "frames": 2,
-          "external_ms": 562.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 112.4
+            "api_ms": 61.4
           }
         },
         {
           "run": 4,
-          "ms": 566.1,
-          "ready_ms": 545.4,
+          "ms": 313.8,
+          "ready_ms": 304.1,
           "frames": 2,
-          "external_ms": 563.0,
+          "external_ms": 313.0,
           "marks": {
-            "api_ms": 93.1
+            "api_ms": 66.1
           }
         },
         {
           "run": 5,
-          "ms": 586.2,
-          "ready_ms": 565.4,
+          "ms": 312.9,
+          "ready_ms": 298,
           "frames": 2,
-          "external_ms": 594.0,
+          "external_ms": 312.0,
           "marks": {
-            "api_ms": 106.2
+            "api_ms": 60.1
           }
         }
       ]
@@ -1596,78 +1596,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        611.3
+        171.6
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        562.1,
-        548.4,
-        439.3,
-        551.0,
-        427.7
+        260.2,
+        338.1,
+        254.2,
+        331.4,
+        242.2
       ],
-      "min_ms": 427.7,
-      "median_ms": 548.4,
-      "max_ms": 562.1,
+      "min_ms": 242.2,
+      "median_ms": 260.2,
+      "max_ms": 338.1,
       "samples": [
         {
           "run": 0,
-          "ms": 611.3,
-          "ready_ms": 122.9,
+          "ms": 171.6,
+          "ready_ms": 14.3,
           "frames": 2,
-          "external_ms": 625.0,
+          "external_ms": 172.0,
           "marks": {
-            "api_ms": 117.6
+            "api_ms": 9.5
           }
         },
         {
           "run": 1,
-          "ms": 562.1,
-          "ready_ms": 134.9,
+          "ms": 260.2,
+          "ready_ms": 70.8,
           "frames": 2,
-          "external_ms": 563.0,
+          "external_ms": 266.0,
           "marks": {
-            "api_ms": 130.3
+            "api_ms": 7.2
           }
         },
         {
           "run": 2,
-          "ms": 548.4,
-          "ready_ms": 129.1,
+          "ms": 338.1,
+          "ready_ms": 69.4,
           "frames": 2,
-          "external_ms": 547.0,
+          "external_ms": 344.0,
           "marks": {
-            "api_ms": 124.7
+            "api_ms": 66.9
           }
         },
         {
           "run": 3,
-          "ms": 439.3,
-          "ready_ms": 129.8,
+          "ms": 254.2,
+          "ready_ms": 70.1,
           "frames": 2,
-          "external_ms": 453.0,
+          "external_ms": 266.0,
           "marks": {
-            "api_ms": 124.9
+            "api_ms": 6.9
           }
         },
         {
           "run": 4,
-          "ms": 551,
-          "ready_ms": 123.6,
+          "ms": 331.4,
+          "ready_ms": 71.9,
           "frames": 2,
-          "external_ms": 547.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 118.7
+            "api_ms": 7.2
           }
         },
         {
           "run": 5,
-          "ms": 427.7,
-          "ready_ms": 131.8,
+          "ms": 242.2,
+          "ready_ms": 69.3,
           "frames": 2,
-          "external_ms": 437.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 127.4
+            "api_ms": 6.8
           }
         }
       ]
@@ -1680,78 +1680,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        575.4
+        317.3
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        583.5,
-        615.3,
-        604.7,
-        580.7,
-        599.3
+        407.4,
+        329.4,
+        391.2,
+        385.8,
+        393.0
       ],
-      "min_ms": 580.7,
-      "median_ms": 599.3,
-      "max_ms": 615.3,
+      "min_ms": 329.4,
+      "median_ms": 391.2,
+      "max_ms": 407.4,
       "samples": [
         {
           "run": 0,
-          "ms": 575.4,
-          "ready_ms": 556.9,
+          "ms": 317.3,
+          "ready_ms": 299.5,
           "frames": 2,
-          "external_ms": 578.0,
+          "external_ms": 328.0,
           "marks": {
-            "api_ms": 97.1
+            "api_ms": 62
           }
         },
         {
           "run": 1,
-          "ms": 583.5,
-          "ready_ms": 551.9,
+          "ms": 407.4,
+          "ready_ms": 386.3,
           "frames": 2,
-          "external_ms": 594.0,
+          "external_ms": 422.0,
           "marks": {
-            "api_ms": 101.8
+            "api_ms": 169.9
           }
         },
         {
           "run": 2,
-          "ms": 615.3,
-          "ready_ms": 584.8,
+          "ms": 329.4,
+          "ready_ms": 309.7,
           "frames": 2,
-          "external_ms": 625.0,
+          "external_ms": 329.0,
           "marks": {
-            "api_ms": 115.6
+            "api_ms": 66.5
           }
         },
         {
           "run": 3,
-          "ms": 604.7,
-          "ready_ms": 573,
+          "ms": 391.2,
+          "ready_ms": 370.8,
           "frames": 2,
-          "external_ms": 609.0,
+          "external_ms": 406.0,
           "marks": {
-            "api_ms": 96.4
+            "api_ms": 160.8
           }
         },
         {
           "run": 4,
-          "ms": 580.7,
-          "ready_ms": 551.6,
+          "ms": 385.8,
+          "ready_ms": 363.7,
           "frames": 2,
-          "external_ms": 594.0,
+          "external_ms": 406.0,
           "marks": {
-            "api_ms": 97.8
+            "api_ms": 153.6
           }
         },
         {
           "run": 5,
-          "ms": 599.3,
-          "ready_ms": 569.3,
+          "ms": 393,
+          "ready_ms": 374.3,
           "frames": 2,
-          "external_ms": 609.0,
+          "external_ms": 406.0,
           "marks": {
-            "api_ms": 111.5
+            "api_ms": 154.2
           }
         }
       ]
@@ -1764,78 +1764,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        825.7
+        444.7
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        795.8,
-        810.4,
-        805.0,
-        792.6,
-        401.7
+        232.2,
+        480.4,
+        229.5,
+        470.6,
+        468.7
       ],
-      "min_ms": 401.7,
-      "median_ms": 795.8,
-      "max_ms": 810.4,
+      "min_ms": 229.5,
+      "median_ms": 468.7,
+      "max_ms": 480.4,
       "samples": [
         {
           "run": 0,
-          "ms": 825.7,
-          "ready_ms": 127,
+          "ms": 444.7,
+          "ready_ms": 72.4,
           "frames": 2,
-          "external_ms": 843.0,
+          "external_ms": 453.0,
           "marks": {
-            "api_ms": 11.1
+            "api_ms": 8.7
           }
         },
         {
           "run": 1,
-          "ms": 795.8,
-          "ready_ms": 126.6,
+          "ms": 232.2,
+          "ready_ms": 69.5,
           "frames": 2,
-          "external_ms": 797.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 9.1
+            "api_ms": 6.8
           }
         },
         {
           "run": 2,
-          "ms": 810.4,
-          "ready_ms": 142.9,
+          "ms": 480.4,
+          "ready_ms": 73,
           "frames": 2,
-          "external_ms": 813.0,
+          "external_ms": 500.0,
           "marks": {
-            "api_ms": 9.4
+            "api_ms": 7.2
           }
         },
         {
           "run": 3,
-          "ms": 805,
-          "ready_ms": 131.2,
+          "ms": 229.5,
+          "ready_ms": 73.3,
           "frames": 2,
-          "external_ms": 812.0,
+          "external_ms": 234.0,
           "marks": {
-            "api_ms": 9.5
+            "api_ms": 7.6
           }
         },
         {
           "run": 4,
-          "ms": 792.6,
-          "ready_ms": 126.9,
+          "ms": 470.6,
+          "ready_ms": 69.7,
           "frames": 2,
-          "external_ms": 797.0,
+          "external_ms": 484.0,
           "marks": {
-            "api_ms": 8.9
+            "api_ms": 6.6
           }
         },
         {
           "run": 5,
-          "ms": 401.7,
-          "ready_ms": 130.3,
+          "ms": 468.7,
+          "ready_ms": 72.9,
           "frames": 2,
-          "external_ms": 422.0,
+          "external_ms": 484.0,
           "marks": {
-            "api_ms": 10.3
+            "api_ms": 7.2
           }
         }
       ]
@@ -1848,78 +1848,78 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        1314.4
+        664.3
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        1309.8,
-        1281.6,
-        1351.3,
-        1401.1,
-        1440.8
+        740.2,
+        781.4,
+        798.5,
+        739.6,
+        736.8
       ],
-      "min_ms": 1281.6,
-      "median_ms": 1351.3,
-      "max_ms": 1440.8,
+      "min_ms": 736.8,
+      "median_ms": 740.2,
+      "max_ms": 798.5,
       "samples": [
         {
           "run": 0,
-          "ms": 1314.4,
-          "ready_ms": 1304.8,
+          "ms": 664.3,
+          "ready_ms": 650.1,
           "frames": 2,
-          "external_ms": 1328.0,
+          "external_ms": 688.0,
           "marks": {
-            "api_ms": 659.5
+            "api_ms": 312.8
           }
         },
         {
           "run": 1,
-          "ms": 1309.8,
-          "ready_ms": 1299.9,
+          "ms": 740.2,
+          "ready_ms": 730.3,
           "frames": 2,
-          "external_ms": 1313.0,
+          "external_ms": 750.0,
           "marks": {
-            "api_ms": 650.3
+            "api_ms": 336.5
           }
         },
         {
           "run": 2,
-          "ms": 1281.6,
-          "ready_ms": 1276,
+          "ms": 781.4,
+          "ready_ms": 768.5,
           "frames": 2,
-          "external_ms": 1281.0,
+          "external_ms": 796.0,
           "marks": {
-            "api_ms": 619.4
+            "api_ms": 372.6
           }
         },
         {
           "run": 3,
-          "ms": 1351.3,
-          "ready_ms": 1339.1,
+          "ms": 798.5,
+          "ready_ms": 786.9,
           "frames": 2,
-          "external_ms": 1359.0,
+          "external_ms": 813.0,
           "marks": {
-            "api_ms": 706.8
+            "api_ms": 438.6
           }
         },
         {
           "run": 4,
-          "ms": 1401.1,
-          "ready_ms": 1388.4,
+          "ms": 739.6,
+          "ready_ms": 727.5,
           "frames": 2,
-          "external_ms": 1422.0,
+          "external_ms": 750.0,
           "marks": {
-            "api_ms": 680.9
+            "api_ms": 383.4
           }
         },
         {
           "run": 5,
-          "ms": 1440.8,
-          "ready_ms": 1430.1,
+          "ms": 736.8,
+          "ready_ms": 719.8,
           "frames": 2,
-          "external_ms": 1453.0,
+          "external_ms": 734.0,
           "marks": {
-            "api_ms": 775.3
+            "api_ms": 330.3
           }
         }
       ]
@@ -1932,84 +1932,84 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        1509.2
+        855.1
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        1277.2,
-        1314.2,
-        1289.5,
-        1391.1,
-        1276.2
+        852.1,
+        762.5,
+        759.9,
+        830.1,
+        809.0
       ],
-      "min_ms": 1276.2,
-      "median_ms": 1289.5,
-      "max_ms": 1391.1,
+      "min_ms": 759.9,
+      "median_ms": 809.0,
+      "max_ms": 852.1,
       "samples": [
         {
           "run": 0,
-          "ms": 1509.2,
-          "ready_ms": 1189.8,
+          "ms": 855.1,
+          "ready_ms": 668.2,
           "frames": 2,
-          "external_ms": 1515.0,
+          "external_ms": 859.0,
           "marks": {
-            "api_ms": 400.8,
-            "rendered": 1142
+            "api_ms": 205.2,
+            "rendered": 630.9
           }
         },
         {
           "run": 1,
-          "ms": 1277.2,
-          "ready_ms": 1109.4,
+          "ms": 852.1,
+          "ready_ms": 667.1,
           "frames": 2,
-          "external_ms": 1281.0,
+          "external_ms": 859.0,
           "marks": {
-            "api_ms": 368.2,
-            "rendered": 1069.3
+            "api_ms": 229.5,
+            "rendered": 634.9
           }
         },
         {
           "run": 2,
-          "ms": 1314.2,
-          "ready_ms": 1153.9,
+          "ms": 762.5,
+          "ready_ms": 571.5,
           "frames": 2,
-          "external_ms": 1312.0,
+          "external_ms": 781.0,
           "marks": {
-            "api_ms": 420.3,
-            "rendered": 1104.5
+            "api_ms": 174.4,
+            "rendered": 542
           }
         },
         {
           "run": 3,
-          "ms": 1289.5,
-          "ready_ms": 1121.4,
+          "ms": 759.9,
+          "ready_ms": 570.5,
           "frames": 2,
-          "external_ms": 1297.0,
+          "external_ms": 765.0,
           "marks": {
-            "api_ms": 369.8,
-            "rendered": 1086.6
+            "api_ms": 172.2,
+            "rendered": 539.6
           }
         },
         {
           "run": 4,
-          "ms": 1391.1,
-          "ready_ms": 1079.6,
+          "ms": 830.1,
+          "ready_ms": 644.2,
           "frames": 2,
-          "external_ms": 1391.0,
+          "external_ms": 828.0,
           "marks": {
-            "api_ms": 368.2,
-            "rendered": 1030.6
+            "api_ms": 237.2,
+            "rendered": 611.6
           }
         },
         {
           "run": 5,
-          "ms": 1276.2,
-          "ready_ms": 1122.3,
+          "ms": 809,
+          "ready_ms": 624.2,
           "frames": 2,
-          "external_ms": 1297.0,
+          "external_ms": 812.0,
           "marks": {
-            "api_ms": 370.4,
-            "rendered": 1073.3
+            "api_ms": 177.5,
+            "rendered": 590
           }
         }
       ]
@@ -2022,61 +2022,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        34.2
+        25.8
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        177.2,
-        180.2,
-        176.5,
-        39.9,
-        169.6
+        25.0,
+        24.5,
+        37.6,
+        26.1,
+        26.8
       ],
-      "min_ms": 39.9,
-      "median_ms": 176.5,
-      "max_ms": 180.2,
+      "min_ms": 24.5,
+      "median_ms": 26.1,
+      "max_ms": 37.6,
       "samples": [
         {
           "run": 0,
-          "ms": 34.2,
-          "ready_ms": 0.6,
+          "ms": 25.8,
+          "ready_ms": 0.5,
+          "frames": 2,
+          "external_ms": 31.0
+        },
+        {
+          "run": 1,
+          "ms": 25,
+          "ready_ms": 0.3,
           "frames": 2,
           "external_ms": 47.0
         },
         {
-          "run": 1,
-          "ms": 177.2,
-          "ready_ms": 0.4,
-          "frames": 2,
-          "external_ms": 188.0
-        },
-        {
           "run": 2,
-          "ms": 180.2,
-          "ready_ms": 0.4,
+          "ms": 24.5,
+          "ready_ms": 0.5,
           "frames": 2,
-          "external_ms": 187.0
+          "external_ms": 47.0
         },
         {
           "run": 3,
-          "ms": 176.5,
-          "ready_ms": 0.3,
+          "ms": 37.6,
+          "ready_ms": 0.5,
           "frames": 2,
-          "external_ms": 187.0
+          "external_ms": 47.0
         },
         {
           "run": 4,
-          "ms": 39.9,
-          "ready_ms": 0.4,
+          "ms": 26.1,
+          "ready_ms": 0.5,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 47.0
         },
         {
           "run": 5,
-          "ms": 169.6,
-          "ready_ms": 0.3,
+          "ms": 26.8,
+          "ready_ms": 0.5,
           "frames": 2,
-          "external_ms": 188.0
+          "external_ms": 47.0
         }
       ]
     },
@@ -2088,61 +2088,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        68.7
+        42.1
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        64.1,
-        63.8,
-        62.3,
-        65.3,
-        66.7
+        41.4,
+        41.4,
+        42.8,
+        41.7,
+        42.3
       ],
-      "min_ms": 62.3,
-      "median_ms": 64.1,
-      "max_ms": 66.7,
+      "min_ms": 41.4,
+      "median_ms": 41.7,
+      "max_ms": 42.8,
       "samples": [
         {
           "run": 0,
-          "ms": 68.7,
+          "ms": 42.1,
           "ready_ms": 2.4,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 31.0
         },
         {
           "run": 1,
-          "ms": 64.1,
-          "ready_ms": 1.4,
+          "ms": 41.4,
+          "ready_ms": 1.5,
           "frames": 2,
-          "external_ms": 78.0
+          "external_ms": 31.0
         },
         {
           "run": 2,
-          "ms": 63.8,
-          "ready_ms": 1.6,
+          "ms": 41.4,
+          "ready_ms": 1.4,
           "frames": 2,
-          "external_ms": 63.0
+          "external_ms": 47.0
         },
         {
           "run": 3,
-          "ms": 62.3,
+          "ms": 42.8,
           "ready_ms": 1.6,
           "frames": 2,
-          "external_ms": 63.0
+          "external_ms": 47.0
         },
         {
           "run": 4,
-          "ms": 65.3,
-          "ready_ms": 1.4,
+          "ms": 41.7,
+          "ready_ms": 1.3,
           "frames": 2,
-          "external_ms": 63.0
+          "external_ms": 31.0
         },
         {
           "run": 5,
-          "ms": 66.7,
-          "ready_ms": 1.6,
+          "ms": 42.3,
+          "ready_ms": 1.5,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 47.0
         }
       ]
     },
@@ -2154,61 +2154,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        54.9
+        115.8
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        55.8,
-        55.9,
-        59.4,
-        56.0,
-        57.3
+        108.9,
+        118.0,
+        117.9,
+        120.6,
+        122.0
       ],
-      "min_ms": 55.8,
-      "median_ms": 56.0,
-      "max_ms": 59.4,
+      "min_ms": 108.9,
+      "median_ms": 118.0,
+      "max_ms": 122.0,
       "samples": [
         {
           "run": 0,
-          "ms": 54.9,
-          "ready_ms": 0.4,
+          "ms": 115.8,
+          "ready_ms": 0.5,
           "frames": 2,
-          "external_ms": 63.0
+          "external_ms": 125.0
         },
         {
           "run": 1,
-          "ms": 55.8,
+          "ms": 108.9,
           "ready_ms": 0.4,
           "frames": 2,
-          "external_ms": 47.0
+          "external_ms": 125.0
         },
         {
           "run": 2,
-          "ms": 55.9,
-          "ready_ms": 0.4,
+          "ms": 118,
+          "ready_ms": 0.3,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 109.0
         },
         {
           "run": 3,
-          "ms": 59.4,
-          "ready_ms": 0.4,
+          "ms": 117.9,
+          "ready_ms": 0.3,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 125.0
         },
         {
           "run": 4,
-          "ms": 56,
-          "ready_ms": 0.3,
+          "ms": 120.6,
+          "ready_ms": 0.4,
           "frames": 2,
-          "external_ms": 62.0
+          "external_ms": 141.0
         },
         {
           "run": 5,
-          "ms": 57.3,
-          "ready_ms": 0.4,
+          "ms": 122,
+          "ready_ms": 0.3,
           "frames": 2,
-          "external_ms": 63.0
+          "external_ms": 125.0
         }
       ]
     },
@@ -2220,61 +2220,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        283.3
+        151.3
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        281.4,
-        287.4,
-        285.6,
-        284.0,
-        281.1
+        149.7,
+        157.0,
+        147.1,
+        149.4,
+        149.1
       ],
-      "min_ms": 281.1,
-      "median_ms": 284.0,
-      "max_ms": 287.4,
+      "min_ms": 147.1,
+      "median_ms": 149.4,
+      "max_ms": 157.0,
       "samples": [
         {
           "run": 0,
-          "ms": 283.3,
-          "ready_ms": 14.5,
+          "ms": 151.3,
+          "ready_ms": 8.1,
           "frames": 2,
-          "external_ms": 281.0
+          "external_ms": 156.0
         },
         {
           "run": 1,
-          "ms": 281.4,
-          "ready_ms": 12,
+          "ms": 149.7,
+          "ready_ms": 8.9,
           "frames": 2,
-          "external_ms": 281.0
+          "external_ms": 156.0
         },
         {
           "run": 2,
-          "ms": 287.4,
-          "ready_ms": 13,
+          "ms": 157,
+          "ready_ms": 8.5,
           "frames": 2,
-          "external_ms": 297.0
+          "external_ms": 156.0
         },
         {
           "run": 3,
-          "ms": 285.6,
-          "ready_ms": 11.7,
+          "ms": 147.1,
+          "ready_ms": 6.5,
           "frames": 2,
-          "external_ms": 297.0
+          "external_ms": 156.0
         },
         {
           "run": 4,
-          "ms": 284,
-          "ready_ms": 11.7,
+          "ms": 149.4,
+          "ready_ms": 9,
           "frames": 2,
-          "external_ms": 297.0
+          "external_ms": 156.0
         },
         {
           "run": 5,
-          "ms": 281.1,
-          "ready_ms": 11.9,
+          "ms": 149.1,
+          "ready_ms": 9.1,
           "frames": 2,
-          "external_ms": 297.0
+          "external_ms": 156.0
         }
       ]
     },
@@ -2286,61 +2286,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        480.3
+        246.2
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        503.0,
-        497.9,
-        497.2,
-        508.4,
-        517.4
+        240.5,
+        240.1,
+        242.9,
+        258.8,
+        237.9
       ],
-      "min_ms": 497.2,
-      "median_ms": 503.0,
-      "max_ms": 517.4,
+      "min_ms": 237.9,
+      "median_ms": 240.5,
+      "max_ms": 258.8,
       "samples": [
         {
           "run": 0,
-          "ms": 480.3,
-          "ready_ms": 87.8,
+          "ms": 246.2,
+          "ready_ms": 57,
           "frames": 2,
-          "external_ms": 468.0
+          "external_ms": 250.0
         },
         {
           "run": 1,
-          "ms": 503,
-          "ready_ms": 87.3,
+          "ms": 240.5,
+          "ready_ms": 57.1,
           "frames": 2,
-          "external_ms": 516.0
+          "external_ms": 235.0
         },
         {
           "run": 2,
-          "ms": 497.9,
-          "ready_ms": 89,
+          "ms": 240.1,
+          "ready_ms": 54.6,
           "frames": 2,
-          "external_ms": 500.0
+          "external_ms": 250.0
         },
         {
           "run": 3,
-          "ms": 497.2,
-          "ready_ms": 84.2,
+          "ms": 242.9,
+          "ready_ms": 57.4,
           "frames": 2,
-          "external_ms": 500.0
+          "external_ms": 234.0
         },
         {
           "run": 4,
-          "ms": 508.4,
-          "ready_ms": 92.2,
+          "ms": 258.8,
+          "ready_ms": 52.9,
           "frames": 2,
-          "external_ms": 516.0
+          "external_ms": 266.0
         },
         {
           "run": 5,
-          "ms": 517.4,
-          "ready_ms": 91.8,
+          "ms": 237.9,
+          "ready_ms": 52.6,
           "frames": 2,
-          "external_ms": 515.0
+          "external_ms": 234.0
         }
       ]
     },
@@ -2352,61 +2352,61 @@
       "status": "pass",
       "reason": "",
       "warmup_ms": [
-        5218.0
+        4093.0
       ],
       "warmup_over_target": false,
       "measured_ms": [
-        2453.0,
-        2063.0,
-        2000.0,
-        2000.0,
-        2000.0
+        1875.0,
+        1484.0,
+        1484.0,
+        1469.0,
+        1532.0
       ],
-      "min_ms": 2000.0,
-      "median_ms": 2000.0,
-      "max_ms": 2453.0,
+      "min_ms": 1469.0,
+      "median_ms": 1484.0,
+      "max_ms": 1875.0,
       "samples": [
         {
           "run": 0,
-          "ms": 5218.0,
-          "page_ms": 1161.2,
+          "ms": 4093.0,
+          "page_ms": 838.0,
           "exit_code": 0,
-          "seconds": 5.4
+          "seconds": 4.2
         },
         {
           "run": 1,
-          "ms": 2453.0,
-          "page_ms": 1023.2,
+          "ms": 1875.0,
+          "page_ms": 742.5,
           "exit_code": 0,
-          "seconds": 2.6
+          "seconds": 2.0
         },
         {
           "run": 2,
-          "ms": 2063.0,
-          "page_ms": 1090.7,
+          "ms": 1484.0,
+          "page_ms": 722.4,
           "exit_code": 0,
-          "seconds": 2.2
+          "seconds": 1.6
         },
         {
           "run": 3,
-          "ms": 2000.0,
-          "page_ms": 1015.5,
+          "ms": 1484.0,
+          "page_ms": 724.4,
           "exit_code": 0,
-          "seconds": 2.1
+          "seconds": 1.6
         },
         {
           "run": 4,
-          "ms": 2000.0,
-          "page_ms": 1005.4,
+          "ms": 1469.0,
+          "page_ms": 705.4,
           "exit_code": 0,
-          "seconds": 2.1
+          "seconds": 1.5
         },
         {
           "run": 5,
-          "ms": 2000.0,
-          "page_ms": 1016.0,
+          "ms": 1532.0,
+          "page_ms": 764.3,
           "exit_code": 0,
-          "seconds": 2.1
+          "seconds": 1.6
         }
       ]
     }

@@ -1,25 +1,25 @@
 {
-  "recorded_at": "2026-12-03T17:28:54+00:00",
+  "recorded_at": "2026-12-23T19:29:38+00:00",
   "machine": {
     "platform": "Windows-2025Server-10.0.26100-SP0",
     "machine": "AMD64",
     "kernel": "2025Server",
     "logical_cpus": 4,
     "display": "windows-desktop-session",
-    "ci_image": "win25-vs2026 20261123.321.1",
+    "ci_image": "win25-vs2026 20261213.340.1",
     "os": "Windows 10.0.26100 (ServerDatacenter)",
-    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
     "memory": "16771836 kB"
   },
   "bundle": {
     "directory": "invsys-desktop",
-    "file_count": 3026,
-    "size_bytes": 593982136,
-    "executable_sha256": "638a64dca9045f51a086344da2470dfba5528d868245f046026cbf5dece5434b",
+    "file_count": 3025,
+    "size_bytes": 595785945,
+    "executable_sha256": "12c766fa3119ff7914b05c5ceda025dbe34e6d016ff2a9a57334edf68baf72d5",
     "manifest": {
       "app": "invsys-desktop",
       "source": {
-        "commit": "118dbbfbef926485f18f110129e00e0a68f9a6a4",
+        "commit": "991778ef406922574db1be7c463188853a55e4ec",
         "uncommitted_changes": false
       },
       "python": "3.12.10",
@@ -32,14 +32,14 @@
         "QtPy": "2.4.3"
       },
       "assets": {
-        "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+        "app.js": "4ef4cbab3e0528f785b6319cd3921487b0526da365a6baecac9e39a70e8aa3df",
         "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
         "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
       }
     }
   },
   "assets_verified": {
-    "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+    "app.js": "4ef4cbab3e0528f785b6319cd3921487b0526da365a6baecac9e39a70e8aa3df",
     "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
     "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
   },
@@ -48,7 +48,7 @@
     {
       "run": 1,
       "exit_code": 0,
-      "seconds": 127.4,
+      "seconds": 130.7,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -77,7 +77,7 @@
         "passed": true,
         "observations": [
           {
-            "hwnd": 66068,
+            "hwnd": 262680,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\backups",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/backups",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\backups",
@@ -85,7 +85,7 @@
             "closed_after_probe": true
           },
           {
-            "hwnd": 328262,
+            "hwnd": 328250,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/exports",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
@@ -93,7 +93,7 @@
             "closed_after_probe": true
           },
           {
-            "hwnd": 590352,
+            "hwnd": 524898,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/exports",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
@@ -106,7 +106,7 @@
     {
       "run": 2,
       "exit_code": 0,
-      "seconds": 117.6,
+      "seconds": 118.9,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -115,7 +115,7 @@
         "Desktop smoke: native import selection/cancellation, row issues, stale file, confirmation, duplicate clicks and lost-response recovery passed.",
         "Desktop smoke: native receipt import selection/cancellation, Lot errors, operator attribution, stale file, duplicate clicks, lost-response recovery and refreshed Stock/History passed.",
         "Desktop smoke: native BOM import selection/cancellation, row and cycle errors, warnings, stale file, duplicate clicks, lost-response recovery, refreshed definitions and review invalidation passed.",
-        "Desktop smoke: Ctrl+1\ufffd9/Ctrl+K destinations with primary focus, dialog guard, contextual Move/catalog/History state, Python History search/sort and rendered contrast/name audit of 3435 elements on ten pages in both themes passed (unmeasured gradient/image backgrounds: none).",
+        "Desktop smoke: Ctrl+1\ufffd9/Ctrl+K destinations with primary focus, dialog guard, contextual Move/catalog/History state, Python History search/sort and rendered contrast/name audit of 3416 elements on ten pages in both themes passed (unmeasured gradient/image backgrounds: none).",
         "Desktop smoke: catalog paging with real keys keeps pager focus and announces each page.",
         "Desktop smoke: positive-stock Move Lots and inactive-Part gating passed.",
         "Desktop smoke: built file assets, real bridge, operator save, catalog and drawer passed.",
@@ -123,7 +123,7 @@
       ],
       "stderr": [],
       "startup_backups": [
-        "inventory-20261203-173106-startup.db"
+        "inventory-20261223-193154-startup.db"
       ],
       "startup_backup_transactions": 45,
       "database": {
@@ -137,7 +137,7 @@
         "passed": true,
         "observations": [
           {
-            "hwnd": 131674,
+            "hwnd": 131816,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\backups",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/backups",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\backups",
@@ -145,7 +145,7 @@
             "closed_after_probe": true
           },
           {
-            "hwnd": 524398,
+            "hwnd": 1573512,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/exports",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
@@ -153,7 +153,7 @@
             "closed_after_probe": true
           },
           {
-            "hwnd": 1770062,
+            "hwnd": 655824,
             "path": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",
             "location_url": "file:///D:/a/_temp/invsys-package-smoke/inventory/exports",
             "requested": "D:\\a\\_temp\\invsys-package-smoke\\inventory\\exports",

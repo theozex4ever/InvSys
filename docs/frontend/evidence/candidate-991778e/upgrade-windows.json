@@ -1,26 +1,26 @@
 {
-  "recorded_at": "2026-12-03T17:28:42+00:00",
+  "recorded_at": "2026-12-23T19:30:30+00:00",
   "machine": {
     "platform": "Windows-2025Server-10.0.26100-SP0",
     "machine": "AMD64",
     "kernel": "2025Server",
     "logical_cpus": 4,
     "display": "windows-desktop-session",
-    "ci_image": "win25-vs2026 20261129.326.1",
+    "ci_image": "win25-vs2026 20261213.340.1",
     "os": "Windows 10.0.26100 (ServerDatacenter)",
-    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
     "memory": "16771836 kB"
   },
   "application": {
     "kind": "packaged-bundle",
     "directory": "invsys-desktop",
-    "file_count": 3026,
-    "size_bytes": 593982136,
-    "executable_sha256": "638a64dca9045f51a086344da2470dfba5528d868245f046026cbf5dece5434b",
+    "file_count": 3025,
+    "size_bytes": 595785945,
+    "executable_sha256": "12c766fa3119ff7914b05c5ceda025dbe34e6d016ff2a9a57334edf68baf72d5",
     "manifest": {
       "app": "invsys-desktop",
       "source": {
-        "commit": "118dbbfbef926485f18f110129e00e0a68f9a6a4",
+        "commit": "991778ef406922574db1be7c463188853a55e4ec",
         "uncommitted_changes": false
       },
       "python": "3.12.10",
@@ -33,7 +33,7 @@
         "QtPy": "2.4.3"
       },
       "assets": {
-        "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+        "app.js": "4ef4cbab3e0528f785b6319cd3921487b0526da365a6baecac9e39a70e8aa3df",
         "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
         "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
       }
@@ -126,7 +126,7 @@
       "passed": true,
       "problems": [],
       "exit_code": 0,
-      "seconds": 143.5,
+      "seconds": 136.1,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -142,17 +142,17 @@
         "Desktop smoke: restart persistence and backup content passed; no HTTP server."
       ],
       "stderr": [
-        "[7140:8324:1203/173107.106:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[7140:8324:1203/173107.106:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[7140:8324:1203/173107.106:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[7140:8324:1203/173107.106:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
+        "[1592:7860:1223/193252.292:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
+        "[1592:7860:1223/193252.292:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
+        "[1592:7860:1223/193252.292:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
+        "[1592:7860:1223/193252.294:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
       ],
       "startup_backups": [
-        "inventory-20261203-172844-startup.db"
+        "inventory-20261223-193037-startup.db"
       ],
       "manual_backups": [
-        "inventory-20261203-172914-manual.db",
-        "inventory-20261203-172923-manual.db"
+        "inventory-20261223-193108-manual.db",
+        "inventory-20261223-193116-manual.db"
       ],
       "startup_backup_identical_to_previous_state": true,
       "inventory_counts": {
@@ -166,14 +166,14 @@
         "bom_components": 14,
         "settings": 3
       },
-      "inventory_digest": "37ec6306185bee32fa322b2d153971dcaaed11ba6ab1470f263164f8b4824537"
+      "inventory_digest": "31e3ab8b4cf1787cc9e539f94617aff3246f3ca750bc46ceecbd9db40f1b5bb2"
     },
     {
       "name": "restart-and-workflows",
       "passed": true,
       "problems": [],
       "exit_code": 0,
-      "seconds": 134.1,
+      "seconds": 130.7,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -188,16 +188,13 @@
         "Desktop smoke: built file assets, real bridge, operator save, catalog and drawer passed.",
         "Desktop smoke: restart persistence and backup content passed; no HTTP server."
       ],
-      "stderr": [
-        "[8812:8096:1203/173321.241:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[8812:8096:1203/173321.241:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
-      ],
+      "stderr": [],
       "startup_backups": [
-        "inventory-20261203-173107-startup.db"
+        "inventory-20261223-193253-startup.db"
       ],
       "manual_backups": [
-        "inventory-20261203-173137-manual.db",
-        "inventory-20261203-173140-manual.db"
+        "inventory-20261223-193321-manual.db",
+        "inventory-20261223-193324-manual.db"
       ],
       "startup_backup_identical_to_previous_state": true,
       "inventory_counts": {
@@ -211,15 +208,15 @@
         "bom_components": 22,
         "settings": 3
       },
-      "inventory_digest": "d018d079c6006c669c9ce0a7b669e362ea452b4387cfaa239c99a75032183194"
+      "inventory_digest": "adb2b4bfd819b95ef553f8272706fbf650eede3445a2c2697e7666ad627c673e"
     },
     {
       "name": "closed-app-restore-of-the-pre-upgrade-backup",
       "passed": true,
       "problems": [],
-      "restored_from": "inventory-20261203-172844-startup.db",
+      "restored_from": "inventory-20261223-193037-startup.db",
       "backup_sha256": "bd6290361b2eb9379fb16a8ad72a23fee66631b1c9a42a97d461debcbc612aa2",
-      "aside_directory": "D:\\a\\_temp\\invsys-upgrade-rehearsal\\last-known-good\\data\\restore-aside\\restore-aside-20261203-173321",
+      "aside_directory": "D:\\a\\_temp\\invsys-upgrade-rehearsal\\last-known-good\\data\\restore-aside\\restore-aside-20261223-193503",
       "kept_aside": [
         "inventory.db"
       ],
@@ -322,25 +319,25 @@
           "SHIP_BOM": 8
         },
         "shipments": [
-          "SHP-20261203-0001",
-          "SHP-20261203-0002",
-          "SHP-20261203-0003",
-          "SHP-20261203-0004",
-          "SHP-20261203-0005",
-          "SHP-20261203-0006",
-          "SHP-20261203-0007",
-          "SHP-20261203-0008",
-          "SHP-20261203-0009",
-          "SHP-20261203-0010",
-          "SHP-20261203-0011",
-          "SHP-20261203-0012"
+          "SHP-20261223-0001",
+          "SHP-20261223-0002",
+          "SHP-20261223-0003",
+          "SHP-20261223-0004",
+          "SHP-20261223-0005",
+          "SHP-20261223-0006",
+          "SHP-20261223-0007",
+          "SHP-20261223-0008",
+          "SHP-20261223-0009",
+          "SHP-20261223-0010",
+          "SHP-20261223-0011",
+          "SHP-20261223-0012"
         ],
         "entries": [
           {
             "id": 29,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-BOM-1796318924522546200",
+            "part_number": "DESKTOP-BOM-1798054237109517600",
             "lot_number": "PARENT",
             "quantity_change": 10,
             "location_from": "",
@@ -352,9 +349,9 @@
           },
           {
             "id": 30,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-SUB-1796318924522546200",
+            "part_number": "DESKTOP-SUB-1798054237109517600",
             "lot_number": "INTERMEDIATE",
             "quantity_change": 10,
             "location_from": "",
@@ -366,9 +363,9 @@
           },
           {
             "id": 31,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "A",
             "quantity_change": 5,
             "location_from": "",
@@ -380,9 +377,9 @@
           },
           {
             "id": 32,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "B",
             "quantity_change": 15,
             "location_from": "",
@@ -394,7 +391,7 @@
           },
           {
             "id": 33,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "000-UI-PREVIEW",
             "lot_number": "PREVIEW",
@@ -408,7 +405,7 @@
           },
           {
             "id": 34,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-A",
@@ -422,7 +419,7 @@
           },
           {
             "id": 35,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-B",
@@ -436,7 +433,7 @@
           },
           {
             "id": 36,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "SHIP",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-A",
@@ -444,13 +441,13 @@
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0001",
+            "reference": "SHP-20261223-0001",
             "notes": "",
-            "shipment_number": "SHP-20261203-0001"
+            "shipment_number": "SHP-20261223-0001"
           },
           {
             "id": 37,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-LOST",
@@ -464,7 +461,7 @@
           },
           {
             "id": 38,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "SHIP",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-B",
@@ -472,13 +469,13 @@
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0002",
+            "reference": "SHP-20261223-0002",
             "notes": "",
-            "shipment_number": "SHP-20261203-0002"
+            "shipment_number": "SHP-20261223-0002"
           },
           {
             "id": 39,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -492,7 +489,7 @@
           },
           {
             "id": 40,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -506,7 +503,7 @@
           },
           {
             "id": 41,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -520,7 +517,7 @@
           },
           {
             "id": 42,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -534,7 +531,7 @@
           },
           {
             "id": 43,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -548,7 +545,7 @@
           },
           {
             "id": 44,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -562,7 +559,7 @@
           },
           {
             "id": 45,
-            "timestamp": "2026-12-03 17:28",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -576,9 +573,9 @@
           },
           {
             "id": 46,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "0",
             "quantity_change": 2,
             "location_from": "",
@@ -590,63 +587,63 @@
           },
           {
             "id": 47,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "0",
             "quantity_change": -2,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0003",
-            "notes": "Used by DESKTOP-BOM-1796318924522546200 x2",
-            "shipment_number": "SHP-20261203-0003"
+            "reference": "SHP-20261223-0003",
+            "notes": "Used by DESKTOP-BOM-1798054237109517600 x2",
+            "shipment_number": "SHP-20261223-0003"
           },
           {
             "id": 48,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "A",
             "quantity_change": -5,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0003",
-            "notes": "Used by DESKTOP-BOM-1796318924522546200 x2",
-            "shipment_number": "SHP-20261203-0003"
+            "reference": "SHP-20261223-0003",
+            "notes": "Used by DESKTOP-BOM-1798054237109517600 x2",
+            "shipment_number": "SHP-20261223-0003"
           },
           {
             "id": 49,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "B",
             "quantity_change": -7,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0003",
-            "notes": "Used by DESKTOP-BOM-1796318924522546200 x2",
-            "shipment_number": "SHP-20261203-0003"
+            "reference": "SHP-20261223-0003",
+            "notes": "Used by DESKTOP-BOM-1798054237109517600 x2",
+            "shipment_number": "SHP-20261223-0003"
           },
           {
             "id": 50,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOM-1796318924522546200",
+            "part_number": "DESKTOP-BOM-1798054237109517600",
             "lot_number": "",
             "quantity_change": -2,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0003",
+            "reference": "SHP-20261223-0003",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0003"
+            "shipment_number": "SHP-20261223-0003"
           },
           {
             "id": 51,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:30",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-EDIT",
             "lot_number": "EDIT",
@@ -660,7 +657,7 @@
           },
           {
             "id": 52,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "REFRESH",
@@ -674,9 +671,9 @@
           },
           {
             "id": 53,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "RECOVERY",
             "quantity_change": 7,
             "location_from": "",
@@ -688,37 +685,37 @@
           },
           {
             "id": 54,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "B",
             "quantity_change": -7,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0004",
-            "notes": "Used by DESKTOP-BOM-1796318924522546200 x1",
-            "shipment_number": "SHP-20261203-0004"
+            "reference": "SHP-20261223-0004",
+            "notes": "Used by DESKTOP-BOM-1798054237109517600 x1",
+            "shipment_number": "SHP-20261223-0004"
           },
           {
             "id": 55,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOM-1796318924522546200",
+            "part_number": "DESKTOP-BOM-1798054237109517600",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0004",
+            "reference": "SHP-20261223-0004",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0004"
+            "shipment_number": "SHP-20261223-0004"
           },
           {
             "id": 56,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796318924522546200",
+            "part_number": "DESKTOP-LEAF-1798054237109517600",
             "lot_number": "EXPLORE",
             "quantity_change": 70,
             "location_from": "",
@@ -730,9 +727,9 @@
           },
           {
             "id": 57,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-AUTH-LEAF-1796318950943066500",
+            "part_number": "DESKTOP-AUTH-LEAF-1798054264621585100",
             "lot_number": "AUTH",
             "quantity_change": 20,
             "location_from": "",
@@ -744,37 +741,37 @@
           },
           {
             "id": 58,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-AUTH-LEAF-1796318950943066500",
+            "part_number": "DESKTOP-AUTH-LEAF-1798054264621585100",
             "lot_number": "AUTH",
             "quantity_change": -9,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0005",
-            "notes": "Used by DESKTOP-AUTH-PARENT-1796318950943066500 x1",
-            "shipment_number": "SHP-20261203-0005"
+            "reference": "SHP-20261223-0005",
+            "notes": "Used by DESKTOP-AUTH-PARENT-1798054264621585100 x1",
+            "shipment_number": "SHP-20261223-0005"
           },
           {
             "id": 59,
-            "timestamp": "2026-12-03 17:29",
+            "timestamp": "2026-12-23 19:31",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-AUTH-PARENT-1796318950943066500",
+            "part_number": "DESKTOP-AUTH-PARENT-1798054264621585100",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0005",
+            "reference": "SHP-20261223-0005",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0005"
+            "shipment_number": "SHP-20261223-0005"
           },
           {
             "id": 60,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-A",
             "quantity_change": 25,
             "location_from": "",
@@ -786,9 +783,9 @@
           },
           {
             "id": 61,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-ZERO",
             "quantity_change": 1,
             "location_from": "",
@@ -800,9 +797,9 @@
           },
           {
             "id": 62,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-ZERO",
             "quantity_change": -1,
             "location_from": "Stock",
@@ -814,9 +811,9 @@
           },
           {
             "id": 63,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-ZERO",
             "quantity_change": 4,
             "location_from": "Stock",
@@ -828,9 +825,9 @@
           },
           {
             "id": 64,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-A",
             "quantity_change": -20,
             "location_from": "Stock",
@@ -842,9 +839,9 @@
           },
           {
             "id": 65,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319044084436600",
+            "part_number": "DESKTOP-ADJUST-1798054351410351000",
             "lot_number": "ADJ-A",
             "quantity_change": 1,
             "location_from": "Stock",
@@ -856,10 +853,10 @@
           },
           {
             "id": 66,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-IMPORT-1796319047357249600",
-            "lot_number": "SMOKE-RCV-1796319050837571500-A",
+            "part_number": "DESKTOP-IMPORT-1798054354217426600",
+            "lot_number": "SMOKE-RCV-1798054357119528800-A",
             "quantity_change": 4,
             "location_from": "",
             "location_to": "Stock",
@@ -870,10 +867,10 @@
           },
           {
             "id": 67,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-IMPORT-1796319047357249600",
-            "lot_number": "SMOKE-RCV-1796319050837571500-B",
+            "part_number": "DESKTOP-IMPORT-1798054354217426600",
+            "lot_number": "SMOKE-RCV-1798054357119528800-B",
             "quantity_change": 3,
             "location_from": "",
             "location_to": "Receiving",
@@ -884,9 +881,9 @@
           },
           {
             "id": 68,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-BOMIMP-LEAF-1796319053334709400",
+            "part_number": "DESKTOP-BOMIMP-LEAF-1798054359311736600",
             "lot_number": "IMPORT",
             "quantity_change": 40,
             "location_from": "",
@@ -898,35 +895,35 @@
           },
           {
             "id": 69,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-BOMIMP-LEAF-1796319053334709400",
+            "part_number": "DESKTOP-BOMIMP-LEAF-1798054359311736600",
             "lot_number": "IMPORT",
             "quantity_change": -11,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0006",
-            "notes": "Used by DESKTOP-BOMIMP-PARENT-1796319053334709400 x1",
-            "shipment_number": "SHP-20261203-0006"
+            "reference": "SHP-20261223-0006",
+            "notes": "Used by DESKTOP-BOMIMP-PARENT-1798054359311736600 x1",
+            "shipment_number": "SHP-20261223-0006"
           },
           {
             "id": 70,
-            "timestamp": "2026-12-03 17:30",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOMIMP-PARENT-1796319053334709400",
+            "part_number": "DESKTOP-BOMIMP-PARENT-1798054359311736600",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0006",
+            "reference": "SHP-20261223-0006",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0006"
+            "shipment_number": "SHP-20261223-0006"
           },
           {
             "id": 71,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-GATE",
             "lot_number": "GATE-A",
@@ -940,7 +937,7 @@
           },
           {
             "id": 72,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-GATE",
             "lot_number": "GATE-ZERO",
@@ -954,7 +951,7 @@
           },
           {
             "id": 73,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "COUNT_CORRECTION",
             "part_number": "DESKTOP-GATE",
             "lot_number": "GATE-ZERO",
@@ -968,9 +965,9 @@
           },
           {
             "id": 74,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-BOM-1796319067949648100",
+            "part_number": "DESKTOP-BOM-1798054373130717700",
             "lot_number": "PARENT",
             "quantity_change": 10,
             "location_from": "",
@@ -982,9 +979,9 @@
           },
           {
             "id": 75,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-SUB-1796319067949648100",
+            "part_number": "DESKTOP-SUB-1798054373130717700",
             "lot_number": "INTERMEDIATE",
             "quantity_change": 10,
             "location_from": "",
@@ -996,9 +993,9 @@
           },
           {
             "id": 76,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "A",
             "quantity_change": 5,
             "location_from": "",
@@ -1010,9 +1007,9 @@
           },
           {
             "id": 77,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "B",
             "quantity_change": 15,
             "location_from": "",
@@ -1024,7 +1021,7 @@
           },
           {
             "id": 78,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:32",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-A",
@@ -1038,7 +1035,7 @@
           },
           {
             "id": 79,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-B",
@@ -1052,7 +1049,7 @@
           },
           {
             "id": 80,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "SHIP",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-A",
@@ -1060,13 +1057,13 @@
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0007",
+            "reference": "SHP-20261223-0007",
             "notes": "",
-            "shipment_number": "SHP-20261203-0007"
+            "shipment_number": "SHP-20261223-0007"
           },
           {
             "id": 81,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-LOST",
@@ -1080,7 +1077,7 @@
           },
           {
             "id": 82,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "SHIP",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "SMOKE-B",
@@ -1088,13 +1085,13 @@
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0008",
+            "reference": "SHP-20261223-0008",
             "notes": "",
-            "shipment_number": "SHP-20261203-0008"
+            "shipment_number": "SHP-20261223-0008"
           },
           {
             "id": 83,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1108,7 +1105,7 @@
           },
           {
             "id": 84,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1122,7 +1119,7 @@
           },
           {
             "id": 85,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1136,7 +1133,7 @@
           },
           {
             "id": 86,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1150,7 +1147,7 @@
           },
           {
             "id": 87,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1164,7 +1161,7 @@
           },
           {
             "id": 88,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_OUT",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1178,7 +1175,7 @@
           },
           {
             "id": 89,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "MOVE_IN",
             "part_number": "DESKTOP-MOVE",
             "lot_number": "MOVE-A",
@@ -1192,9 +1189,9 @@
           },
           {
             "id": 90,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "0",
             "quantity_change": 2,
             "location_from": "",
@@ -1206,63 +1203,63 @@
           },
           {
             "id": 91,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "0",
             "quantity_change": -2,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0009",
-            "notes": "Used by DESKTOP-BOM-1796319067949648100 x2",
-            "shipment_number": "SHP-20261203-0009"
+            "reference": "SHP-20261223-0009",
+            "notes": "Used by DESKTOP-BOM-1798054373130717700 x2",
+            "shipment_number": "SHP-20261223-0009"
           },
           {
             "id": 92,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "A",
             "quantity_change": -5,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0009",
-            "notes": "Used by DESKTOP-BOM-1796319067949648100 x2",
-            "shipment_number": "SHP-20261203-0009"
+            "reference": "SHP-20261223-0009",
+            "notes": "Used by DESKTOP-BOM-1798054373130717700 x2",
+            "shipment_number": "SHP-20261223-0009"
           },
           {
             "id": 93,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "B",
             "quantity_change": -7,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0009",
-            "notes": "Used by DESKTOP-BOM-1796319067949648100 x2",
-            "shipment_number": "SHP-20261203-0009"
+            "reference": "SHP-20261223-0009",
+            "notes": "Used by DESKTOP-BOM-1798054373130717700 x2",
+            "shipment_number": "SHP-20261223-0009"
           },
           {
             "id": 94,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOM-1796319067949648100",
+            "part_number": "DESKTOP-BOM-1798054373130717700",
             "lot_number": "",
             "quantity_change": -2,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0009",
+            "reference": "SHP-20261223-0009",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0009"
+            "shipment_number": "SHP-20261223-0009"
           },
           {
             "id": 95,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
             "part_number": "DESKTOP-SMOKE",
             "lot_number": "REFRESH",
@@ -1276,9 +1273,9 @@
           },
           {
             "id": 96,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "RECOVERY",
             "quantity_change": 7,
             "location_from": "",
@@ -1290,37 +1287,37 @@
           },
           {
             "id": 97,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "B",
             "quantity_change": -7,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0010",
-            "notes": "Used by DESKTOP-BOM-1796319067949648100 x1",
-            "shipment_number": "SHP-20261203-0010"
+            "reference": "SHP-20261223-0010",
+            "notes": "Used by DESKTOP-BOM-1798054373130717700 x1",
+            "shipment_number": "SHP-20261223-0010"
           },
           {
             "id": 98,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOM-1796319067949648100",
+            "part_number": "DESKTOP-BOM-1798054373130717700",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0010",
+            "reference": "SHP-20261223-0010",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0010"
+            "shipment_number": "SHP-20261223-0010"
           },
           {
             "id": 99,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-LEAF-1796319067949648100",
+            "part_number": "DESKTOP-LEAF-1798054373130717700",
             "lot_number": "EXPLORE",
             "quantity_change": 70,
             "location_from": "",
@@ -1332,9 +1329,9 @@
           },
           {
             "id": 100,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-AUTH-LEAF-1796319093381038400",
+            "part_number": "DESKTOP-AUTH-LEAF-1798054397754989800",
             "lot_number": "AUTH",
             "quantity_change": 20,
             "location_from": "",
@@ -1346,37 +1343,37 @@
           },
           {
             "id": 101,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-AUTH-LEAF-1796319093381038400",
+            "part_number": "DESKTOP-AUTH-LEAF-1798054397754989800",
             "lot_number": "AUTH",
             "quantity_change": -9,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0011",
-            "notes": "Used by DESKTOP-AUTH-PARENT-1796319093381038400 x1",
-            "shipment_number": "SHP-20261203-0011"
+            "reference": "SHP-20261223-0011",
+            "notes": "Used by DESKTOP-AUTH-PARENT-1798054397754989800 x1",
+            "shipment_number": "SHP-20261223-0011"
           },
           {
             "id": 102,
-            "timestamp": "2026-12-03 17:31",
+            "timestamp": "2026-12-23 19:33",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-AUTH-PARENT-1796319093381038400",
+            "part_number": "DESKTOP-AUTH-PARENT-1798054397754989800",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0011",
+            "reference": "SHP-20261223-0011",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0011"
+            "shipment_number": "SHP-20261223-0011"
           },
           {
             "id": 103,
-            "timestamp": "2026-12-03 17:32",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-A",
             "quantity_change": 25,
             "location_from": "",
@@ -1388,9 +1385,9 @@
           },
           {
             "id": 104,
-            "timestamp": "2026-12-03 17:32",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-ZERO",
             "quantity_change": 1,
             "location_from": "",
@@ -1402,9 +1399,9 @@
           },
           {
             "id": 105,
-            "timestamp": "2026-12-03 17:32",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-ZERO",
             "quantity_change": -1,
             "location_from": "Stock",
@@ -1416,9 +1413,9 @@
           },
           {
             "id": 106,
-            "timestamp": "2026-12-03 17:32",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-ZERO",
             "quantity_change": 4,
             "location_from": "Stock",
@@ -1430,9 +1427,9 @@
           },
           {
             "id": 107,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-A",
             "quantity_change": -20,
             "location_from": "Stock",
@@ -1444,9 +1441,9 @@
           },
           {
             "id": 108,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "COUNT_CORRECTION",
-            "part_number": "DESKTOP-ADJUST-1796319178396430100",
+            "part_number": "DESKTOP-ADJUST-1798054481705196500",
             "lot_number": "ADJ-A",
             "quantity_change": 1,
             "location_from": "Stock",
@@ -1458,10 +1455,10 @@
           },
           {
             "id": 109,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-IMPORT-1796319181403625200",
-            "lot_number": "SMOKE-RCV-1796319184555325200-A",
+            "part_number": "DESKTOP-IMPORT-1798054484363352000",
+            "lot_number": "SMOKE-RCV-1798054487136906700-A",
             "quantity_change": 4,
             "location_from": "",
             "location_to": "Stock",
@@ -1472,10 +1469,10 @@
           },
           {
             "id": 110,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-IMPORT-1796319181403625200",
-            "lot_number": "SMOKE-RCV-1796319184555325200-B",
+            "part_number": "DESKTOP-IMPORT-1798054484363352000",
+            "lot_number": "SMOKE-RCV-1798054487136906700-B",
             "quantity_change": 3,
             "location_from": "",
             "location_to": "Receiving",
@@ -1486,9 +1483,9 @@
           },
           {
             "id": 111,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "RECEIVE",
-            "part_number": "DESKTOP-BOMIMP-LEAF-1796319186854659800",
+            "part_number": "DESKTOP-BOMIMP-LEAF-1798054489486128100",
             "lot_number": "IMPORT",
             "quantity_change": 40,
             "location_from": "",
@@ -1500,31 +1497,31 @@
           },
           {
             "id": 112,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "BOM_CONSUME",
-            "part_number": "DESKTOP-BOMIMP-LEAF-1796319186854659800",
+            "part_number": "DESKTOP-BOMIMP-LEAF-1798054489486128100",
             "lot_number": "IMPORT",
             "quantity_change": -11,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0012",
-            "notes": "Used by DESKTOP-BOMIMP-PARENT-1796319186854659800 x1",
-            "shipment_number": "SHP-20261203-0012"
+            "reference": "SHP-20261223-0012",
+            "notes": "Used by DESKTOP-BOMIMP-PARENT-1798054489486128100 x1",
+            "shipment_number": "SHP-20261223-0012"
           },
           {
             "id": 113,
-            "timestamp": "2026-12-03 17:33",
+            "timestamp": "2026-12-23 19:34",
             "tx_type": "SHIP_BOM",
-            "part_number": "DESKTOP-BOMIMP-PARENT-1796319186854659800",
+            "part_number": "DESKTOP-BOMIMP-PARENT-1798054489486128100",
             "lot_number": "",
             "quantity_change": -1,
             "location_from": "Stock",
             "location_to": "",
             "operator": "Desktop smoke",
-            "reference": "SHP-20261203-0012",
+            "reference": "SHP-20261223-0012",
             "notes": "Shipment fulfilled by BOM component consumption.",
-            "shipment_number": "SHP-20261203-0012"
+            "shipment_number": "SHP-20261223-0012"
           }
         ]
       }
@@ -1534,7 +1531,7 @@
       "passed": true,
       "problems": [],
       "exit_code": 0,
-      "seconds": 135.0,
+      "seconds": 125.0,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -1550,15 +1547,15 @@
         "Desktop smoke: restart persistence and backup content passed; no HTTP server."
       ],
       "stderr": [
-        "[7828:7580:1203/173536.289:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[7828:7580:1203/173536.291:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
+        "[9288:1748:1223/193708.120:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
+        "[9288:1748:1223/193708.120:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
       ],
       "startup_backups": [
-        "inventory-20261203-173322-startup.db"
+        "inventory-20261223-193503-startup.db"
       ],
       "manual_backups": [
-        "inventory-20261203-173349-manual.db",
-        "inventory-20261203-173352-manual.db"
+        "inventory-20261223-193531-manual.db",
+        "inventory-20261223-193534-manual.db"
       ],
       "startup_backup_identical_to_previous_state": true,
       "inventory_counts": {
@@ -1572,7 +1569,7 @@
         "bom_components": 14,
         "settings": 3
       },
-      "inventory_digest": "3972425b9ee44273c92dac7cf85cbcf3979db18fc7b662046fb92bf4534a81df"
+      "inventory_digest": "7ab738a14c953773854d86c114a31f2b6215a93dd2696a2faf1420a620dd57a7"
     },
     {
       "name": "rollback-to-the-last-known-good-release-on-the-upgraded-inventory",
@@ -1588,45 +1585,45 @@
           "transactions": 73,
           "shipments": 10,
           "component_snapshots": {
-            "SHP-20261203-0006": [
+            "SHP-20261223-0006": [
               [
-                "DESKTOP-BOMIMP-LEAF-1796319322401729000",
+                "DESKTOP-BOMIMP-LEAF-1798054615176063400",
                 "IMPORT",
                 "Stock",
                 11
               ]
             ],
-            "SHP-20261203-0005": [
+            "SHP-20261223-0005": [
               [
-                "DESKTOP-AUTH-LEAF-1796319225937264100",
+                "DESKTOP-AUTH-LEAF-1798054527742476700",
                 "AUTH",
                 "Stock",
                 9
               ]
             ],
-            "SHP-20261203-0004": [
+            "SHP-20261223-0004": [
               [
-                "DESKTOP-LEAF-1796319202129641400",
+                "DESKTOP-LEAF-1798054503847970000",
                 "B",
                 "Stock",
                 7
               ]
             ],
-            "SHP-20261203-0003": [
+            "SHP-20261223-0003": [
               [
-                "DESKTOP-LEAF-1796319202129641400",
+                "DESKTOP-LEAF-1798054503847970000",
                 "0",
                 "Stock",
                 2
               ],
               [
-                "DESKTOP-LEAF-1796319202129641400",
+                "DESKTOP-LEAF-1798054503847970000",
                 "A",
                 "Stock",
                 5
               ],
               [
-                "DESKTOP-LEAF-1796319202129641400",
+                "DESKTOP-LEAF-1798054503847970000",
                 "B",
                 "Stock",
                 7
@@ -1680,18 +1677,18 @@
             ]
           }
         },
-        "bom_shipment": "SHP-20261203-0008",
-        "manual_backup": "inventory-20261203-173540-manual.db"
+        "bom_shipment": "SHP-20261223-0008",
+        "manual_backup": "inventory-20261223-193712-manual.db"
       },
       "stdout": [
-        "{\"exit_code\": 0, \"windows_shown\": 1, \"release\": \"D:\\\\a\\\\_temp\\\\invsys-upgrade-rehearsal\\\\last-known-good\", \"read_before_work\": {\"parts\": 132, \"transactions\": 73, \"shipments\": 10, \"component_snapshots\": {\"SHP-20261203-0006\": [[\"DESKTOP-BOMIMP-LEAF-1796319322401729000\", \"IMPORT\", \"Stock\", 11]], \"SHP-20261203-0005\": [[\"DESKTOP-AUTH-LEAF-1796319225937264100\", \"AUTH\", \"Stock\", 9]], \"SHP-20261203-0004\": [[\"DESKTOP-LEAF-1796319202129641400\", \"B\", \"Stock\", 7]], \"SHP-20261203-0003\": [[\"DESKTOP-LEAF-1796319202129641400\", \"0\", \"Stock\", 2], [\"DESKTOP-LEAF-1796319202129641400\", \"A\", \"Stock\", 5], [\"DESKTOP-LEAF-1796319202129641400\", \"B\", \"Stock\", 7]], \"SHP-20260908-0001\": [[\"UPG-BOLT\", \"B-100\", \"Stock\", 36], [\"UPG-BOLT\", \"B-200\", \"Stock\", 4], [\"UPG-GASKET\", \"G-1\", \"Stock\", 10], [\"UPG-PLATE\", \"P-1\", \"Stock\", 5]], \"SHP-20260905-0001\": [[\"UPG-BOLT\", \"B-100\", \"Stock\", 24], [\"UPG-GASKET\", \"G-1\", \"Stock\", 6], [\"UPG-PLATE\", \"P-1\", \"Stock\", 3]]}}, \"bom_shipment\": \"SHP-20261203-0008\", \"manual_backup\": \"inventory-20261203-173540-manual.db\"}"
+        "{\"exit_code\": 0, \"windows_shown\": 1, \"release\": \"D:\\\\a\\\\_temp\\\\invsys-upgrade-rehearsal\\\\last-known-good\", \"read_before_work\": {\"parts\": 132, \"transactions\": 73, \"shipments\": 10, \"component_snapshots\": {\"SHP-20261223-0006\": [[\"DESKTOP-BOMIMP-LEAF-1798054615176063400\", \"IMPORT\", \"Stock\", 11]], \"SHP-20261223-0005\": [[\"DESKTOP-AUTH-LEAF-1798054527742476700\", \"AUTH\", \"Stock\", 9]], \"SHP-20261223-0004\": [[\"DESKTOP-LEAF-1798054503847970000\", \"B\", \"Stock\", 7]], \"SHP-20261223-0003\": [[\"DESKTOP-LEAF-1798054503847970000\", \"0\", \"Stock\", 2], [\"DESKTOP-LEAF-1798054503847970000\", \"A\", \"Stock\", 5], [\"DESKTOP-LEAF-1798054503847970000\", \"B\", \"Stock\", 7]], \"SHP-20260908-0001\": [[\"UPG-BOLT\", \"B-100\", \"Stock\", 36], [\"UPG-BOLT\", \"B-200\", \"Stock\", 4], [\"UPG-GASKET\", \"G-1\", \"Stock\", 10], [\"UPG-PLATE\", \"P-1\", \"Stock\", 5]], \"SHP-20260905-0001\": [[\"UPG-BOLT\", \"B-100\", \"Stock\", 24], [\"UPG-GASKET\", \"G-1\", \"Stock\", 6], [\"UPG-PLATE\", \"P-1\", \"Stock\", 3]]}}, \"bom_shipment\": \"SHP-20261223-0008\", \"manual_backup\": \"inventory-20261223-193712-manual.db\"}"
       ],
       "stderr": [],
       "startup_backups": [
-        "inventory-20261203-173537-startup.db"
+        "inventory-20261223-193709-startup.db"
       ],
       "manual_backups": [
-        "inventory-20261203-173540-manual.db"
+        "inventory-20261223-193712-manual.db"
       ],
       "release_backup_folder": "backups",
       "inventory_counts": {
@@ -1705,14 +1702,14 @@
         "bom_components": 14,
         "settings": 3
       },
-      "inventory_digest": "352cd355583ce55a626bcd09a8eb2996f93cb7448e419d8ed009c4cad62f7cd6"
+      "inventory_digest": "9a666032e3e7d8ba76400df30f77396a21d3186e711d0b9bf421639f5d5d2399"
     },
     {
       "name": "roll-forward-after-rollback-and-workflows",
       "passed": true,
       "problems": [],
       "exit_code": 0,
-      "seconds": 131.5,
+      "seconds": 131.6,
       "stdout": [
         "Desktop smoke: five real CSV files, Lot/audit/component trace, destination, duplicate clicks, navigation and export failures passed.",
         "Desktop smoke: native reduced-motion preference passed.",
@@ -1727,16 +1724,13 @@
         "Desktop smoke: built file assets, real bridge, operator save, catalog and drawer passed.",
         "Desktop smoke: restart persistence and backup content passed; no HTTP server."
       ],
-      "stderr": [
-        "[7436:4348:1203/173752.302:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.",
-        "[7436:4348:1203/173752.302:ERROR:../../../qtwebengine/src/3rdparty/chromium/gpu/command_buffer/service/shared_image/shared_image_manager.cc:521] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox."
-      ],
+      "stderr": [],
       "startup_backups": [
-        "inventory-20261203-173541-startup.db"
+        "inventory-20261223-193712-startup.db"
       ],
       "manual_backups": [
-        "inventory-20261203-173610-manual.db",
-        "inventory-20261203-173613-manual.db"
+        "inventory-20261223-193740-manual.db",
+        "inventory-20261223-193743-manual.db"
       ],
       "startup_backup_identical_to_previous_state": true,
       "inventory_counts": {
@@ -1750,7 +1744,7 @@
         "bom_components": 22,
         "settings": 3
       },
-      "inventory_digest": "af49fd11239063cf7df81b5e0189c382d5bcafeda8dbbd206aed669ebf4e6382"
+      "inventory_digest": "d15800f953d928d352328579e4b96e0962c6e3f9901fd9f880ede959c48e7330"
     },
     {
       "name": "nothing-written-outside-the-selected-inventory",
@@ -1764,7 +1758,7 @@
     }
   ],
   "assets_verified": {
-    "app.js": "96c5c337d34d004acdc3802cbc635cdf39f1a8f3c83788db17b92b80dd8fac6d",
+    "app.js": "4ef4cbab3e0528f785b6319cd3921487b0526da365a6baecac9e39a70e8aa3df",
     "index.html": "9311ff079756f70d629845d224fdbb60d4b01d3cdfb4020a123628123f57ea2c",
     "style.css": "34176552257111586b6fa5a00ffa948de30c238a03b5305a50bc95628f1e6b2c"
   },
@@ -1785,7 +1779,7 @@
     {
       "name": "backup-does-not-exist",
       "applicable": true,
-      "message": "The backup C:\\Users\\runneradmin\\AppData\\Local\\Temp\\invsys-restore-probes-4pat5ru4\\backup-does-not-exist\\backups\\absent.db does not exist. Nothing was changed.",
+      "message": "The backup C:\\Users\\runneradmin\\AppData\\Local\\Temp\\invsys-restore-probes-9u8w7sok\\backup-does-not-exist\\backups\\absent.db does not exist. Nothing was changed.",
       "database_untouched": true,
       "no_partial_files": true,
       "passed": true
@@ -1793,7 +1787,7 @@
     {
       "name": "backup-is-a-folder",
       "applicable": true,
-      "message": "The backup C:\\Users\\runneradmin\\AppData\\Local\\Temp\\invsys-restore-probes-4pat5ru4\\backup-is-a-folder\\backups\\inventory-folder.db is not a file. Nothing was changed.",
+      "message": "The backup C:\\Users\\runneradmin\\AppData\\Local\\Temp\\invsys-restore-probes-9u8w7sok\\backup-is-a-folder\\backups\\inventory-folder.db is not a file. Nothing was changed.",
       "database_untouched": true,
       "no_partial_files": true,
       "passed": true
@@ -1833,7 +1827,7 @@
     {
       "name": "aside-folder-cannot-be-created",
       "applicable": true,
-      "message": "Cannot create the aside folder C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\invsys-restore-probes-4pat5ru4\\aside-folder-cannot-be-created\\restore-aside\\restore-aside-20261203-173753: Cannot create a file when that file already exists. Nothing was changed.",
+      "message": "Cannot create the aside folder C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\invsys-restore-probes-9u8w7sok\\aside-folder-cannot-be-created\\restore-aside\\restore-aside-20261223-193924: Cannot create a file when that file already exists. Nothing was changed.",
       "database_untouched": true,
       "no_partial_files": true,
       "passed": true
