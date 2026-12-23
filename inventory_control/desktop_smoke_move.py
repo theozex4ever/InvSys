@@ -75,6 +75,33 @@ def check_move(window: Any, wait: Any) -> None:
     )
     fill(destination="Shipping Bench")
 
+    # An operator change during the review read drops the review and says so.
+    run("""
+        window.moveName = document.querySelector('#operator').value;
+        window.movePreview = window.pywebview.api.preview_move; window.moveRelease = null;
+        window.pywebview.api.preview_move = async request => {
+            const result = await window.movePreview(request);
+            return await new Promise(resolve => { window.moveRelease = () => resolve(result); });
+        };
+        document.querySelector('#move-form').requestSubmit();
+    """)
+    wait("typeof window.moveRelease === 'function'")
+    run("""
+        const name = document.querySelector('#operator');
+        name.value = 'Desktop smoke edited'; name.dispatchEvent(new Event('input'));
+        window.pywebview.api.preview_move = window.movePreview; window.moveRelease();
+    """)
+    wait(
+        "document.querySelector('#move-error').textContent.includes('Operator changed') && !document.querySelector('#move-submit').disabled"
+    )
+    require(
+        "!document.querySelector('#move-confirmation').open && document.querySelector('#move-quantity').value === '3'",
+        "operator change during the review opens no dialog and keeps the draft",
+    )
+    run(
+        "document.querySelector('#operator').value = window.moveName; document.querySelector('#operator').dispatchEvent(new Event('input'))"
+    )
+
     # Duplicate clicks create one review and one move.
     run(
         "document.querySelector('#move-form').requestSubmit(); document.querySelector('#move-form').requestSubmit()"

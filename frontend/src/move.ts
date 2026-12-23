@@ -130,6 +130,11 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
     const reading = flow.read(() => read(getAPI().preview_move(fields)), true);
     feedback('Reading move review…');
     const outcome = await reading;
+    if (outcome.kind === 'dropped') {
+      // Navigation also drops the review; then there is nothing left to say.
+      const renamed = operator() !== fields.operator;
+      feedback(renamed ? 'Operator changed. Review the move again.' : '', renamed);
+    }
     if (outcome.kind === 'failed') feedback(`${message(outcome.error)} No stock submission was sent.`, true);
     if (outcome.kind === 'fresh') {
       const result = preview = outcome.value; context = result.context; lock();
