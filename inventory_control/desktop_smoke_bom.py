@@ -162,6 +162,13 @@ def check_bom_authoring(window: Any, wait: Callable[[str], None]) -> dict[str, A
         "uncertain edit lock and preserved draft",
     )
     run(
+        "document.querySelector('[data-page=dashboard]').click(); document.querySelector('[data-page=bom]').click()"
+    )
+    require(
+        "document.querySelector('#bom-submit').disabled && document.querySelector('#bom-refresh').disabled && document.querySelector('#bom-quantity').value==='4' && document.querySelector('#bom-error').textContent.includes('Completion is uncertain')",
+        "leaving and returning keeps the uncertain lock, its reason and the draft",
+    )
+    run(
         "window.smokeDefinition=window.smokeAPI.bom_definition; window.smokeAPI.bom_definition=async () => { throw new Error('Recovery read unavailable'); }; document.querySelector('[data-bom-recovery=read]').click();"
     )
     wait(
