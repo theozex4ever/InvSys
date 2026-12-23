@@ -1,6 +1,11 @@
 # Planned UI SDK integration
 
-Status: planned pilot; no dependencies installed or application behavior changed.
+Status: **deferred** (2026-12-23); no dependencies installed or application behavior
+changed. The pilot starts only after #58 and #91 are finished, and needs its own
+decision on the JavaScript budget first (step 2 below). It is the follow-up for the
+plain Part lists in Receive, Ship, Move and Adjust, where the original application
+let operators type part of a number or description.
+
 This plan concerns [vercel-labs/ui](https://github.com/vercel-labs/ui), called
 UI SDK, rather than shadcn/ui. The feasibility review on 2026-11-19 inspected
 upstream commit `b4dbe88209ecf4dc555225f630268095f510ad49`. Findings are from
@@ -53,7 +58,7 @@ allocation, persistence, mutation recovery or the bridge contract.
 
 ## Pilot acceptance and expansion decision
 
-1. Build and launch the packaged app offline on Linux, Windows and macOS. Verify
+1. Build and launch the packaged app offline on Windows and Linux. Verify
    Custom Elements and form-associated `ElementInternals` support in the actual
    embedded engines. Check popup positioning, dismissal and focus with native
    dialogs, including engines without the Popover API.
