@@ -63,17 +63,20 @@ def check_adjust(window: Any, wait: Any, part: str) -> dict[str, Any]:
     enter(4, "   ")
     wait("document.querySelector('#adjust-review').textContent.includes('Increase')")
     run("document.querySelector('#adjust-form').requestSubmit()")
-    wait("document.querySelector('#adjust-error').textContent.includes('Reason required.')")
+    wait(
+        "document.querySelector('#adjust-error').textContent.includes('Reason required.') && !document.querySelector('#adjust-submit').disabled"
+    )
     require(
-        "document.querySelector('#adjust-counted').value === '4' && !document.querySelector('#adjust-submit').disabled && document.querySelector('#adjust-recovery').hidden",
+        "document.querySelector('#adjust-counted').value === '4' && document.querySelector('#adjust-recovery').hidden",
         "invalid reason preserves draft and does not lock",
     )
 
     # Found stock in a zero-stock Lot; a double submission records exactly one correction.
+    # Leaving Reason for the button fires `change`, which must not discard the review.
     enter(4, "Found on shelf")
     wait("document.querySelector('#adjust-review').textContent.includes('Increase')")
     run(
-        "document.querySelector('#adjust-form').requestSubmit(); document.querySelector('#adjust-form').requestSubmit()"
+        "document.querySelector('#adjust-reason').dispatchEvent(new Event('change', {bubbles: true})); document.querySelector('#adjust-form').requestSubmit(); document.querySelector('#adjust-form').requestSubmit()"
     )
     wait(
         "document.querySelector('#adjust-result').textContent.includes('from 0 to 4') && !document.querySelector('#adjust-submit').disabled"
@@ -168,8 +171,16 @@ def check_adjust(window: Any, wait: Any, part: str) -> dict[str, Any]:
     )
     wait("document.querySelector('#adjust-error').textContent.includes('Completion is uncertain')")
     require(
-        "window.smokeAdjustCalls === 1 && document.querySelector('#adjust-counted').value === '6' && document.querySelector('#adjust-reason').value === 'Lost response recount' && document.querySelector('#adjust-submit').disabled && document.querySelector('#adjust-counted').disabled",
+        "window.smokeAdjustCalls === 1 && document.querySelector('#adjust-counted').value === '6' && document.querySelector('#adjust-reason').value === 'Lost response recount' && document.querySelector('#adjust-submit').disabled && document.querySelector('#adjust-counted').disabled && document.querySelector('#adjust-refresh').disabled",
         "lost response preserves and locks draft",
+    )
+    # Opening Adjust from a Part says why it is locked.
+    run(
+        f"document.querySelector('[data-page=dashboard]').click(); const entry = document.createElement('button'); entry.dataset.adjust = {json.dumps(part)}; document.body.append(entry); entry.click(); entry.remove()"
+    )
+    require(
+        "!document.querySelector('#adjust').hidden && document.querySelector('#adjust-error').textContent.includes('Verify the uncertain count correction before starting another.') && document.querySelector('#adjust-submit').disabled && document.querySelector('#adjust-counted').value === '6'",
+        "contextual entry while uncertain explains the lock",
     )
     # Navigation keeps the lock; a failed recovery read keeps it too.
     run("""

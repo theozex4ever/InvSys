@@ -1,6 +1,6 @@
-import { pair, esc, message } from './presentation';
-import { read, type ready, type MoveRequest, type MovePreview, type StockContext } from './bridge';
-import { isBusy, isUncertain, recovery } from './mutationRecovery';
+import { pair, esc, message, lotOptions, partOptions, setOptions } from './presentation';
+import { allParts, read, type ready, type MoveRequest, type MovePreview, type StockContext } from './bridge';
+import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
 
@@ -10,7 +10,7 @@ type API = Awaited<ReturnType<typeof ready>>;
 export function moveWorkflow(getAPI: () => API, operator: () => string, changed: () => Promise<void>, toast: (text: string, summary?: string) => void) {
   // `before` counts the Part's audit records at review, so Reconciliation can show the newer ones.
   const flow = recovery<{ request: MoveRequest; before: number }>({ draw: lock, operator, reread: () => { void refresh(); }, explain: () => feedback('Verify the uncertain move before starting another.', true) });
-  const blocked = () => isBusy(flow.state) || isUncertain(flow.state);
+  const blocked = () => isLocked(flow.state);
   let context: StockContext | null = null;
   let preview: MovePreview | null = null;
   const control = <T extends HTMLElement>(name: string) => document.querySelector<T>(`#move-${name}`)!;
@@ -65,12 +65,9 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
     control<HTMLButtonElement>('confirm-submit').disabled = control<HTMLButtonElement>('cancel').disabled = isBusy(flow.state);
   }
   function renderLots() {
-    const select = control<HTMLSelectElement>('lot_number'); const saved = select.value;
     // Only positive-stock lots at the source can be moved.
     const lots = context?.part.balances.filter(b => b.location === value('location') && b.quantity > 0) ?? [];
-    select.innerHTML = '<option value="">Select an available lot…</option>' + lots.map(b => `<option value="${esc(b.lot_number)}">${esc(b.lot_number)} · ${b.quantity} available</option>`).join('');
-    if (saved && !lots.some(b => b.lot_number === saved)) select.insertAdjacentHTML('beforeend', `<option value="${esc(saved)}">${esc(saved)} · unavailable</option>`);
-    select.value = saved;
+    setOptions(control('lot_number'), lotOptions(lots));
   }
   function impact(title: string, rows: [string, number][]) {
     return `<div class="stock-impact"><div class="review-title">${esc(title)}</div>${rows.map(([label, quantity]) => `<div class="review-row"><span>${esc(label)}</span><strong>${quantity}</strong></div>`).join('')}</div>`;
@@ -88,14 +85,12 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
       context = null; feedback(`${message(error)} Use Refresh availability to try again.`, true); lock();
       control<HTMLElement>('review').textContent = 'Current availability is unavailable.';
     };
-    const lists = await flow.read(() => Promise.all([read(getAPI().search_parts({ query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false })), read(getAPI().locations())]));
+    const lists = await flow.read(() => Promise.all([allParts(getAPI()), read(getAPI().locations())]));
     if (lists.kind === 'failed') unavailable(lists.error);
     if (lists.kind !== 'fresh') return;
     const [parts, locations] = lists.value;
-    const part = value('part_number'); const partSelect = control<HTMLSelectElement>('part_number');
-    partSelect.innerHTML = '<option value="">Select a part…</option>' + parts.map(p => `<option value="${esc(p.part_number)}">${esc(p.part_number)} · ${esc(p.description)}${p.active ? '' : ' (inactive)'}</option>`).join('');
-    if (part && !parts.some(p => p.part_number === part)) partSelect.insertAdjacentHTML('beforeend', `<option value="${esc(part)}">${esc(part)} · unavailable</option>`);
-    partSelect.value = part;
+    setOptions(control('part_number'), partOptions(parts));
+    const part = value('part_number');
     const [source, destination] = [value('location'), value('destination')];
     const options = locations.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
     control<HTMLSelectElement>('location').innerHTML = options; control<HTMLSelectElement>('destination').innerHTML = options;
@@ -135,6 +130,11 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
     const reading = flow.read(() => read(getAPI().preview_move(fields)), true);
     feedback('Reading move review…');
     const outcome = await reading;
+    if (outcome.kind === 'dropped') {
+      // Navigation also drops the review; then there is nothing left to say.
+      const renamed = operator() !== fields.operator;
+      feedback(renamed ? 'Operator changed. Review the move again.' : '', renamed);
+    }
     if (outcome.kind === 'failed') feedback(`${message(outcome.error)} No stock submission was sent.`, true);
     if (outcome.kind === 'fresh') {
       const result = preview = outcome.value; context = result.context; lock();
