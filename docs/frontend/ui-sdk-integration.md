@@ -63,7 +63,7 @@ allocation, persistence, mutation recovery or the bridge contract.
    embedded engines. Check popup positioning, dismissal and focus with native
    dialogs, including engines without the Popover API.
 2. Measure final gzipped JS/CSS and inspect for external or module loads. The
-   current JavaScript budget is 34,950 bytes in
+   current JavaScript budget is 34,200 bytes in
    `frontend/scripts/check-dist.mjs`. Upstream's combobox budget is 52,965 bytes,
    which flags a likely budget conflict, but is not a measurement of incremental
    cost in InvSys. Record actual output before proposing a reviewed budget change

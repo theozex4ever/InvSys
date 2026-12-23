@@ -10,11 +10,12 @@ import { bomExploreWorkflow } from './bom-explore';
 import { adjustWorkflow } from './adjust';
 import { partEditor } from './partEdit';
 import { moveWorkflow } from './move';
-import { createIcons, Boxes, LayoutDashboard, Package, Moon, Sun, Plus, X, RefreshCw, ArrowDownToLine, ArrowUpFromLine, ArrowRight, ArrowLeftRight, TriangleAlert, Search as SearchIcon, Check, History, ListTree, Network, Settings, ClipboardCheck } from 'lucide';
+import { Boxes, LayoutDashboard, Package, Moon, Sun, Plus, X, RefreshCw, ArrowDownToLine, ArrowUpFromLine, ArrowRight, ArrowLeftRight, TriangleAlert, Search as SearchIcon, Check, History, ListTree, Network, Settings, ClipboardCheck } from 'lucide';
 import { expected, ready, read, RequestError, type Search, type Part, type PartDetail, type Dashboard } from './bridge';
 
-const icons = () => createIcons({ icons: { Boxes, LayoutDashboard, Package, Moon, Sun, Plus, X, RefreshCw, ArrowDownToLine, ArrowUpFromLine, ArrowRight, ArrowLeftRight, TriangleAlert, Search: SearchIcon, Check, History, ListTree, Network, Settings, ClipboardCheck } });
-const icon = (name: string) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+const icons = { boxes: Boxes, 'layout-dashboard': LayoutDashboard, package: Package, moon: Moon, sun: Sun, plus: Plus, x: X, 'refresh-cw': RefreshCw, 'arrow-down-to-line': ArrowDownToLine, 'arrow-up-from-line': ArrowUpFromLine, 'arrow-right': ArrowRight, 'arrow-left-right': ArrowLeftRight, 'triangle-alert': TriangleAlert, search: SearchIcon, check: Check, history: History, 'list-tree': ListTree, network: Network, settings: Settings, 'clipboard-check': ClipboardCheck };
+// Lucide's shapes as inline SVG: its createIcons() would rescan the document after every render.
+const icon = (name: keyof typeof icons) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name].map(([tag, attributes]) => `<${tag} ${Object.entries(attributes).map(([key, value]) => `${key}="${value}"`).join(' ')}/>`).join('')}</svg>`;
 const badges = (part: Part) => `<span class="badge ${part.active ? 'good' : 'neutral'}">${part.active ? 'Active' : 'Inactive'}</span> ${part.low_stock ? `<span class="badge warn">${part.quantity === 0 ? 'Low stock · No stock' : 'Low stock'}</span>` : ''}`;
 const search: Search = { query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false };
 let api: Awaited<ReturnType<typeof ready>>;
@@ -57,7 +58,6 @@ $('#app').innerHTML = `<div class="app-shell"><aside class="sidebar" aria-label=
 <div class="field full"><label for="description">Description <span class="required">*</span></label><input id="description" name="description" required></div>
 <div class="field full"><label for="location">Default location <span class="required">*</span></label><select id="location" name="location" required></select></div></div>
 <div id="create-error" role="alert"></div><button id="create-submit" class="btn primary">Create part</button></form></dialog>`;
-icons();
 const history = historyWorkflow(() => api);
 const bomExplore = bomExploreWorkflow(() => api, part => { navigate('history', false); void history.open(part); $('#history-query').focus(); });
 const bom = bomWorkflow(() => api);
@@ -69,16 +69,16 @@ const importChanged = async () => {
   await Promise.all([loadParts(true), loadDashboard(true), history.load(undefined, true), settings.open()]);
   if (currentPart) {
     currentPart = await read(api.part_detail(currentPart.part_number));
-    $('#drawer-data').innerHTML = detailHTML(currentPart); icons();
+    $('#drawer-data').innerHTML = detailHTML(currentPart);
   }
 };
 const imports = (['parts', 'inventory', 'bom'] as const).map(kind => importWorkflow(() => api, () => $<HTMLInputElement>('#operator').value, importChanged, kind));
 const stockChanged = async () => { await Promise.all([loadParts(), loadDashboard(), history.load()]); };
-const stockToast = (text: string, summary?: string) => { notice(text); const element = document.createElement('div'); element.className = 'stock-toast'; element.setAttribute('role', 'status'); element.innerHTML = `${icon('check')}<span>${esc(summary ?? text)}</span>`; document.body.append(element); icons(); setTimeout(() => element.remove(), 5000); };
+const stockToast = (text: string, summary?: string) => { notice(text); const element = document.createElement('div'); element.className = 'stock-toast'; element.setAttribute('role', 'status'); element.innerHTML = `${icon('check')}<span>${esc(summary ?? text)}</span>`; document.body.append(element); setTimeout(() => element.remove(), 5000); };
 const stock = stockWorkflows(() => api, () => $<HTMLInputElement>('#operator').value, stockChanged, stockToast);
 const move = moveWorkflow(() => api, () => $<HTMLInputElement>('#operator').value, stockChanged, stockToast);
 
-const editor = partEditor(() => api, { show: part => { currentPart = part; $('#drawer-data').innerHTML = detailHTML(part); icons(); $('#drawer-data').querySelector<HTMLElement>('[data-edit]')?.focus(); }, refresh: async () => { await Promise.all([loadParts(), loadDashboard()]); }, notice });
+const editor = partEditor(() => api, { show: part => { currentPart = part; $('#drawer-data').innerHTML = detailHTML(part); $('#drawer-data').querySelector<HTMLElement>('[data-edit]')?.focus(); }, refresh: async () => { await Promise.all([loadParts(), loadDashboard()]); }, notice });
 
 const adjust = adjustWorkflow(() => api, () => $<HTMLInputElement>('#operator').value, stockChanged, stockToast);
 
@@ -151,7 +151,6 @@ ${data.low_stock.length ? data.low_stock.slice(0, 5).map(p => `<div class="atten
 <div class="panel"><div class="panel-head"><h2>Quick actions</h2></div><div class="panel-body"><div class="quick-actions"><button class="action-tile" data-page="receive">${icon('arrow-down-to-line')}<strong>Receive stock</strong><small>Record incoming inventory</small></button><button class="action-tile" data-page="ship">${icon('arrow-up-from-line')}<strong>Ship stock</strong><small>Review lots and send</small></button><button class="action-tile" data-page="move">${icon('arrow-left-right')}<strong>Move stock</strong><small>Transfer a lot between locations</small></button><button class="action-tile" data-new>${icon('plus')}<strong>Create a part</strong><small>Add to your catalog</small></button></div><p class="help migration-note">CSV exports and Parts, Inventory receipt and BOM CSV imports are in Settings.</p></div></div></div>
 <div class="stats dashboard-stats"><div class="panel stat"><div class="stat-title">Active parts ${icon('package')}</div><div class="stat-value">${data.active_parts}</div><div class="stat-foot">In your catalog</div></div><button class="panel stat stat-button warning" data-low-stock aria-label="View low-stock parts"><span class="stat-title">Low-stock parts ${icon('triangle-alert')}</span><span class="stat-value">${data.low_stock.length}</span><span class="stat-foot">At or below minimum · View parts</span></button><div class="panel stat"><div class="stat-title">Recorded shipments ${icon('arrow-up-from-line')}</div><div class="stat-value">${data.shipment_count}</div><div class="stat-foot">Tracked in History</div></div></div>
 <div class="panel activity-panel"><div class="panel-head"><h2>Recent activity</h2><button class="text-link" data-page="history">View History ${icon('arrow-right')}</button></div>${data.activity.length ? data.activity.map(tx => `<div class="activity-item ${tx.tx_type === 'RECEIVE' ? 'receive' : tx.tx_type.startsWith('SHIP') ? 'ship' : 'other'}"><span class="icon-tile">${icon(tx.tx_type === 'RECEIVE' ? 'arrow-down-to-line' : tx.tx_type.startsWith('SHIP') ? 'arrow-up-from-line' : 'arrow-left-right')}</span><div><button class="text-link" data-history-id="${tx.transaction_id}">${esc(tx.part_number)} · ${tx.quantity_change > 0 ? '+' : ''}${tx.quantity_change}</button><p>${esc(tx.tx_type)} · ${esc(tx.operator)} · Lot ${esc(tx.lot_number || '—')} · ${esc(tx.location_from || tx.location_to)}</p></div><time>${esc(tx.timestamp)}</time></div>`).join('') : status('No inventory activity yet.')}</div>`;
-    icons();
   } catch (error) { if (version === dashboardVersion) $('#dashboard-data').innerHTML = status(message(error), true); if (strict) throw error; }
 }
 function renderParts() {
@@ -325,7 +324,7 @@ $('#operator-form').addEventListener('submit', async event => {
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
   $('#theme').innerHTML = `${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? 'Dark' : 'Light'} mode</span>`;
-  $('#theme').setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`); icons();
+  $('#theme').setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
 }
 $('#theme').onclick = async () => {
   $<HTMLButtonElement>('#theme').disabled = true;
