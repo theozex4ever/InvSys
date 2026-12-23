@@ -17,7 +17,7 @@ not sign-off for #57.
 > the sign-off covers is listed under [what remains](#what-remains-before-retirement).
 >
 > **Later (#58):** the removal of the original application, the changes needing
-> renewed sign-off and the open gate are recorded in [retirement.md](retirement.md).
+> renewed sign-off and that sign-off (2026-12-23) are recorded in [retirement.md](retirement.md).
 > The rest of this page is the #57 record as written; it is not updated to the new
 > candidate, and its drift command compares against `ec8bc4f`.
 

@@ -2,12 +2,9 @@
 
 Ticket #58 (parent #39, which this record does not edit or close).
 
-> **Status: removal implemented, not accepted.** The code is gone from the candidate,
-> but the owner has **not** signed off the observable changes below. Authorizing the
-> implementation work is not operator acceptance. Stories 1 and 50 of the
-> [register](acceptance.md#required-capability-register) stay **Missing**, and the
-> change must not merge until the sign-off record below is filled in by a person.
-> Nothing here publishes a release or cuts over operational inventory.
+> **Status: accepted by the repository owner on 2026-12-23**
+> ([record](#sign-off-record)). It is a blanket sign-off without itemized
+> observations. It publishes no release and cuts over no operational inventory.
 
 **Platforms.** #58 asks for acceptance "on all platforms". On 2026-12-23 the owner was
 asked whether it can be accepted on Windows and Linux only, because macOS is not a
@@ -63,10 +60,11 @@ Kept:
 | numeric table sorting (`test_ui_numeric_sort.py`) | quantities sort as numbers | `test_bridge.py::test_catalog_sorts_quantities_as_numbers`; `test_bridge_history.py` signed Qty sort |
 | toast lifecycle (`test_ui_toasts.py`) | success feedback appears and clears; results stay readable | native: the stock toast appears and is removed while the persistent result stays. The old stacking cap and positioning belonged to the removed widget |
 
-## Observable changes needing renewed sign-off
+## Observable changes covered by the renewed sign-off
 
 The [#57 sign-off](signoff.md#operator-sign-off-record) carries forward only for
-behaviour unchanged since candidate `ec8bc4f`. These are not covered:
+behaviour unchanged since candidate `ec8bc4f`. The renewed sign-off
+covers these:
 
 | Change | What the operator should observe |
 | --- | --- |
@@ -88,8 +86,8 @@ Receive, Ship, Move and Adjust selectors are plain lists; searching by substring
 done on the Parts page, whose Part details open Receive, Ship, Move and Adjust with
 the Part selected. The frontend already behaved this way at the #57 sign-off, but the
 [register](acceptance.md#required-capability-register) does not name the difference
-and the sign-off did not itemize it. Nothing was added here. The owner should accept
-it or ask for a follow-up. PR #100 holds a deferred plan for a searchable Part picker.
+and the sign-off did not itemize it. Nothing was added here. The owner
+accepted it on 2026-12-23. PR #100 holds a deferred plan for a searchable Part picker.
 
 **Known defects in the candidate**, found while walking the checklist. Neither records
 anything wrong. Both are fixed in PR #109, which merges after this change:
@@ -240,18 +238,22 @@ inventory, never operational data. None of these is checked until a person repor
 
 | Field | Entry |
 | --- | --- |
-| Who | _not given_ |
-| Date | _not given_ |
-| Statement, verbatim | _not given_ |
-| Candidate commit | _not given_ |
-| Workstation and archive | _not given_ |
-| Unresolved objections | _not given_ |
+| Who | The repository owner (theozex4ever) |
+| Date | 2026-12-23 |
+| Statement, verbatim | "I'm off on # 58.", in an agent chat session, not a GitHub comment. Asked whether that meant a sign-off, the owner chose the offered answer "Yes, I sign off on #58" |
+| What the answer said it covers | "No objections. You accept one app, plain Part lists in Receive/Ship/Move/Adjust, Windows and Linux only, and the two small known bugs until #109 merges." |
+| Candidate commit | `991778ef406922574db1be7c463188853a55e4ec`, the only candidate offered |
+| Workstation and archive | Asked "Did you try the new version yourself?", the owner chose "Yes, on Windows 11". They did not name the Windows edition or build, the archive used or its SHA-256, the database, or what they did |
+| Unresolved objections | None |
 
-## What still blocks acceptance
+The checklist above stays unticked: the owner accepted the change as a whole and
+reported no result per item.
 
-1. Renewed owner or designated-operator sign-off for the changes above. The
-   [post-removal automated record](#post-removal-run) does not stand in for it.
-2. After it: reclassify stories 1 and 50 in the register, and update the roadmap.
+## After acceptance
+
+Stories 1 and 50 of the [register](acceptance.md#required-capability-register) are
+reclassified and roadmap phase 11 is complete. Later observable changes, starting with
+PR #109 (#91), are not part of this sign-off.
 
 Still not established, as in the [#57 record](signoff.md#what-remains-before-retirement):
 a human screen-reader session, operator-designated workstation timings, an

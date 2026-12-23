@@ -1,8 +1,8 @@
 # Desktop frontend roadmap
 
 The pywebview frontend is the only InvSys user interface. It replaced the PySide6
-screens one workflow at a time; #58 removes the original screens and launcher. That
-change is not accepted until the [renewed sign-off](retirement.md) is recorded.
+screens one workflow at a time; #58 removed the original screens and launcher, which the
+owner [accepted](retirement.md#sign-off-record) on 2026-12-23.
 
 For delivered behavior, launch, and the bridge contract, see [desktop.md](desktop.md).
 The approved visual reference is [layout A](phase0-design.md).
@@ -26,8 +26,8 @@ scenario, approved workload and retirement evidence gate from tickets #39/#40.
 | 8 | Read-only BOM explorer with pan/zoom/fit delivered; subtree focus, breadcrumbs deferred | In Progress |
 | 9 | Ctrl+K Part search and original Ctrl+1–9 destinations delivered; command search deferred | In Progress |
 | 10 | Operator/theme, startup/manual backup, five CSV exports, folder access and Parts, Inventory receipt and BOM CSV imports delivered | In Progress |
-| 11 | PySide6 retirement: original screens, widgets, launcher and widget tests removed (#58); post-removal automated evidence recorded, renewed operator sign-off outstanding ([retirement.md](retirement.md)) | In Progress |
-| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; release hardening (installers, signing, publication) and #58's renewed sign-off for changes after `ec8bc4f` remains | In Progress |
+| 11 | PySide6 retirement: original screens, widgets, launcher and widget tests removed (#58); post-removal automated evidence and the owner's sign-off of 2026-12-23 recorded ([retirement.md](retirement.md)) | Complete |
+| 12 | Scripted native navigation/safety/layout acceptance, rendered contrast/name audit and the packaged performance envelope on Windows, Linux and macOS ([performance.md](performance.md)) delivered; Candidate package evidence and the repository owner's blanket sign-off of #57 (2026-11-05, no itemized observations) are recorded in [signoff.md](signoff.md). The human screen-reader review and operator-designated workstation timings have no recorded observation and are owner-accepted by that sign-off for behavior unchanged since `ec8bc4f`; changes after it up to `991778e` are covered by the #58 sign-off ([retirement.md](retirement.md#sign-off-record)); release hardening (installers, signing, publication) remains | In Progress |
 
 The documented [cutover, restore and rollback](cutover.md) procedure and its copied-data
 upgrade/restore rehearsal (ticket #56) are retirement gates for phase 11; their evidence
@@ -86,13 +86,13 @@ Never silently import malformed data. Include only meaningful settings.
 
 The original views, widgets, styling, shared UI store, launcher and widget tests are
 removed (#58); [retirement.md](retirement.md) lists the replacement coverage, the
-observable changes and the gate that remains. Evidence gaps the repository owner
+observable changes and the owner's sign-off. Evidence gaps the repository owner
 accepted on 2026-11-05 through the blanket sign-off of #57 stay classed Missing
-(rows 1 and 49, and the Missing portions of rows 37, 38, 47 and 48) and did not by
+(row 49, and the Missing portions of rows 37, 38, 47 and 48) and did not by
 themselves block removal for behavior unchanged since candidate `ec8bc4f`
-([acceptance.md](acceptance.md#required-capability-register)). The phase is complete
-only when the renewed sign-off for later observable changes exists; the
-post-removal automated record is in [retirement.md](retirement.md#post-removal-run).
+([acceptance.md](acceptance.md#required-capability-register)). The renewed
+sign-off for later observable changes was given on 2026-12-23
+([record](retirement.md#sign-off-record)), which completes the phase.
 
 ### 12. Hardening
 
@@ -101,4 +101,5 @@ review; failure cases (database errors, missing files, failed imports, bridge
 errors, stale state); macOS native file-operation acceptance and installers; human operator
 acceptance. The human review and acceptance items have no recorded observation; the owner
 accepted that gap in the blanket #57 sign-off of 2026-11-05 ([signoff.md](signoff.md)), and
-renewed acceptance for changes after `ec8bc4f` is #58's.
+later changes up to `991778e` in the #58 sign-off of 2026-12-23
+([retirement.md](retirement.md#sign-off-record)).
