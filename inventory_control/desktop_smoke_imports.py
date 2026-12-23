@@ -138,6 +138,11 @@ class _ImportSmoke:
             f"window.smokeImportCalls === 1 && {self.el('select')}.disabled",
             "duplicate and uncertain submission lock",
         )
+        # Only the inventory import changes stock, so only it warns the other pages.
+        self.require(
+            f"!!document.querySelector('#uncertain [data-uncertain=settings]') === {json.dumps(self.kind == 'inventory')}",
+            "an uncertain inventory import warns the other pages",
+        )
         # A failed status read, a failed History read that renders reconciliation data
         # (after a successful status read), and a failed repeat read each keep the lock.
         for method, label in (

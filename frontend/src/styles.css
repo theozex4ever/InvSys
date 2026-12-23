@@ -159,6 +159,10 @@ tbody tr:hover { background: var(--surface-soft); }
 .status:empty { display: none; }
 #notice { padding: 12px 24px; }
 #notice:empty { display: none; }
+/* Pages with an uncertain stock change; a page does not repeat its own. */
+#uncertain .alert { margin: 12px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#uncertain .btn { text-transform: capitalize; }
+#uncertain[data-at="receive"] [data-uncertain="receive"], #uncertain[data-at="ship"] [data-uncertain="ship"], #uncertain[data-at="move"] [data-uncertain="move"], #uncertain[data-at="adjust"] [data-uncertain="adjust"], #uncertain[data-at="settings"] [data-uncertain="settings"] { display: none; }
 .description { overflow-wrap: anywhere; }
 .activity-item { overflow-wrap: anywhere; }
 .header-actions { flex-wrap: wrap; }

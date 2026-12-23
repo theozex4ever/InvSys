@@ -1,4 +1,4 @@
-import { pair, esc, message, lotOptions, partOptions, setOptions, readRecords, reconciled, unfinished } from './presentation';
+import { pair, esc, message, lotOptions, partOptions, setOptions, readRecords, reconciled, unfinished, warnElsewhere } from './presentation';
 import { allParts, read, type ready, type MoveRequest, type MovePreview, type StockContext } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -59,6 +59,8 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
   };
 
   function lock() {
+    const sent = flow.state.sent?.request;
+    warnElsewhere('move', isUncertain(flow.state) && `move of ${sent!.quantity} × ${sent!.part_number}, lot ${sent!.lot_number}`);
     form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(element => { element.disabled = blocked(); });
     control<HTMLButtonElement>('submit').disabled = blocked() || !context || !context.part.active;
     control<HTMLButtonElement>('refresh').disabled = blocked();

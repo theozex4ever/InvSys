@@ -144,6 +144,16 @@ def check_move(window: Any, wait: Any) -> None:
         "!document.querySelector('#move').hidden && document.querySelector('#move-error').textContent.includes('Verify the uncertain move before starting another.') && document.querySelector('#move-submit').disabled && document.querySelector('#move-quantity').value === '2'",
         "contextual entry while uncertain explains the lock",
     )
+    # Every other page warns about the uncertain move; its own page does not repeat it.
+    warning = "document.querySelector('#uncertain [data-uncertain=move]')"
+    require(f"{warning}.getClientRects().length === 0", "Move does not repeat its own warning")
+    run("document.querySelector('[data-page=adjust]').click()")
+    require(
+        f"{warning}.getClientRects().length > 0 && {warning}.textContent.includes('Uncertain move of 2 × DESKTOP-MOVE, lot ')",
+        "Adjust warns about the uncertain move",
+    )
+    run(f"{warning}.querySelector('button').click()")
+    require("!document.querySelector('#move').hidden", "the warning opens Move")
     run("""
         window.moveContext = window.pywebview.api.stock_context;
         window.pywebview.api.stock_context = async () => ({ok:false, error:{code:'INTERNAL', message:'Read unavailable'}});
@@ -168,6 +178,7 @@ def check_move(window: Any, wait: Any) -> None:
     )
     if balances() != f"{stock0 - 5}|{bench0 + 5}|{out0 + 2}|{in0 + 2}":
         raise RuntimeError("The lost-response move must have persisted exactly once.")
+    require("!document.querySelector('#uncertain [data-uncertain]')", "a decision ends the warning")
 
     # Another operator drains the lot after review: confirmation is rejected atomically.
     fill(quantity=str(stock0 - 5))

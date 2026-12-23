@@ -44,7 +44,7 @@ $('#app').innerHTML = `<div class="app-shell"><aside class="sidebar" aria-label=
 <div class="sidebar-bottom"><button id="theme" class="nav-button" disabled aria-label="Switch to dark mode">${icon('moon')}<span>Dark mode</span></button><div class="local-status">STORED ON THIS DEVICE</div></div></aside>
 <div class="workspace"><header class="topbar"><div class="breadcrumb">Workspace / <strong id="page-name">Dashboard</strong></div>
 <div class="header-actions"><button id="global-search" class="global-search">${icon('search')}Search parts <kbd>Ctrl K</kbd></button><form id="operator-form" class="operator"><div><label for="operator">Operator</label><input id="operator" name="operator" placeholder="Your name" disabled></div><button id="save-operator" class="btn small" disabled>Save</button></form></div></header>
-<div id="notice" role="status" aria-live="polite"></div><main>
+<div id="notice" role="status" aria-live="polite"></div><div id="uncertain" role="status" aria-live="polite"></div><main>
 <section id="dashboard"><div class="page-heading"><div><h1>Dashboard</h1><p>Attention first. Current inventory, at a glance.</p></div><button class="btn refresh" disabled>${icon('refresh-cw')}Refresh</button></div><div id="dashboard-data">${status('Connecting to the desktop…')}</div></section>
 <section id="parts" hidden><div class="page-heading"><div><h1>Parts</h1><p>Search the catalog and inspect stock by location and lot.</p></div><button id="add-part" class="btn primary" disabled>${icon('plus')}New part</button></div>
 <div class="panel"><div class="toolbar"><label class="search-input"><span class="sr-only">Search by number or description</span><input id="query" placeholder="Search number or description"></label>
@@ -130,7 +130,7 @@ function navigate(next: Page, refresh = true): Promise<unknown> {
   if ((page === 'receive' || page === 'ship') && page !== next) stock.leave();
   if (page === 'adjust' && page !== next) adjust.leave();
   if (page === 'move' && page !== next) move.leave();
-  page = next;
+  page = next; $('#uncertain').dataset.at = next;
   for (const name of ['dashboard', 'parts', 'bom', 'bom-explore', 'receive', 'ship', 'move', 'adjust', 'history', 'settings']) $(`#${name}`).hidden = name !== next;
   $('#page-name').textContent = next === 'bom' ? 'BOM' : next === 'bom-explore' ? 'BOM explorer' : next.charAt(0).toUpperCase() + next.slice(1);
   document.querySelectorAll<HTMLElement>('[data-page]').forEach(button => {

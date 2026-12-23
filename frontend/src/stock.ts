@@ -1,4 +1,4 @@
-import { pair, esc, message, lotOptions, partOptions, setOptions, readRecords, reconciled, unfinished, newest } from './presentation';
+import { pair, esc, message, lotOptions, partOptions, setOptions, readRecords, reconciled, unfinished, newest, warnElsewhere } from './presentation';
 import { allParts, read, RequestError, type ready, type Receipt, type ShipmentRequest, type ShipmentPreview, type BOMPreview, type StockContext } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -79,7 +79,8 @@ export function stockWorkflows(getAPI: () => API, operator: () => string, change
   document.querySelector<HTMLButtonElement>('#ship-confirm-submit')!.onclick = () => { void confirmShipment(); };
 
   function lock(mode: Mode) {
-    const state = states[mode];
+    const state = states[mode], sent = state.flow.state.sent?.request;
+    warnElsewhere(mode, isUncertain(state.flow.state) && `${noun(mode)} of ${sent!.quantity} × ${sent!.part_number}, ${sent!.lot_number ? `lot ${sent!.lot_number}` : 'automatic component lots'}`);
     const blocked = isLocked(state.flow.state) || state.completed;
     form(mode).querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(field => { field.disabled = blocked; });
     control<HTMLButtonElement>(mode, 'submit').disabled = blocked || !state.context || !state.context.part.active;
