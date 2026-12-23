@@ -133,6 +133,8 @@ pages now share, at 34,878 B. The checkpoint then lowered the budget to **34,950
 measured size plus a small margin. With BOM authoring, Part edit, Create Part and CSV
 imports migrated as well, `app.js` is 34,934 B. Settings kept its own backup lock: its
 other actions need no recovery, so the module would only have added code.
+Writing icons as inline SVG instead of running Lucide's `createIcons()` after each render
+then saved 1,103 B: `app.js` is 33,831 B and the budget **34,200 B**.
 
 ## Standalone bundle
 

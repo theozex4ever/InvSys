@@ -144,8 +144,8 @@ This work did not change the JavaScript size budget (then 34,000 B gzip): the fr
 was 34,000 B, **exactly at it, with no headroom**. Issue #91 has since raised the
 `app.js` budget to 35,000 B as an explicit, **temporary** decision, for the operator-name
 fixes in Adjust and Receive and for migrating to one Mutation recovery module. It is
-now lowered to 34,950 B, the measured size with Receive, Ship, Move and Adjust migrated
-(34,878 B) plus a small margin (see [desktop.md](desktop.md)).
+now lowered to 34,200 B; `app.js` measured 33,831 B with every page migrated and icons
+written as inline SVG (see [desktop.md](desktop.md)).
 
 Not changed, and why it matters: opening Ship still reads and builds a 10,000-option
 list for the Part (about 1.2 s locally, 0.9 s of it Python's answer and transfer). It

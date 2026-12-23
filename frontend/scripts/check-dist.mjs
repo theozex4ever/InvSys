@@ -17,10 +17,10 @@ const DIST = new URL('../dist/', import.meta.url);
 // helpers replaced per-module copies; review-driven Part creation and backup
 // recovery decisions leave about 0.4 KB of headroom.
 // Issue #91 raised it to 35 KB while the stock pages moved onto one shared
-// Mutation recovery module; its checkpoint lowered it to the measured size
-// (34,878 B) plus a small margin.
+// Mutation recovery module. Writing icons as inline SVG, without Lucide's
+// createIcons(), then took it to 33,831 B, so the limit is 34.2 KB.
 // Further increases require a reviewed scope or asset-size decision.
-const BUDGETS = { 'app.js': 34_950, 'style.css': 8_000, 'index.html': 1_000 };
+const BUDGETS = { 'app.js': 34_200, 'style.css': 8_000, 'index.html': 1_000 };
 
 // XML namespace identifiers are inert strings, not fetches.
 const ALLOWED_URLS = new Set(['http://www.w3.org/2000/svg']);
