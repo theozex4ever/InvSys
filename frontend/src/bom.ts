@@ -1,4 +1,4 @@
-import { esc, message, pair, partOptions } from './presentation';
+import { $, esc, message, pair, partOptions } from './presentation';
 import { allParts, read, type ready, type BOMDefinition, type BOMLink } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -13,7 +13,6 @@ export function bomWorkflow(getAPI: () => API) {
   const flow = recovery<Change>({ draw: lock, reread: () => { void loadDefinition(true); }, explain: () => feedback('Verify the uncertain change before starting another.', true) });
   const locked = () => isLocked(flow.state);
   let removeTrigger: HTMLElement | null = null;
-  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const control = <T extends HTMLElement>(name: string) => $<T>(`#bom-${name}`);
   const field = (name: string, label: string, full: boolean, select: boolean) => `<div class="field ${full ? 'full' : ''}"><label for="bom-${name}">${label} <span class="required">*</span></label>${select ? `<select id="bom-${name}" name="${name}" required><option value="">Select…</option></select>` : `<input id="bom-${name}" name="${name}" type="number" min="1" max="2147483647" step="1" required>`}</div>`;
   $('main').insertAdjacentHTML('beforeend', `<section id="bom" hidden><div class="page-heading"><div><h1>BOM</h1><p>Add, update and remove the direct components of nested bills of material.</p></div><button class="btn" id="bom-refresh" disabled>Refresh</button></div><div id="bom-result" role="status" aria-live="polite"></div><div class="stock-layout"><form id="bom-form" class="panel panel-body"><h2>Edit definition</h2><div class="form-grid">${field('parent', 'Parent part', true, true)}${field('component', 'Component part', false, true)}${field('quantity', 'Quantity per parent', false, false)}</div><p id="bom-hint" class="help">Saving an existing component updates its quantity. Stock is never changed here.</p><div id="bom-error" role="alert" aria-live="polite"></div><button id="bom-submit" class="btn primary" disabled>Add component</button></form><div class="panel"><div class="panel-head"><h2>Current definition</h2></div><div id="bom-definition" class="panel-body">Select a parent part to read its definition.</div><div id="bom-recovery" class="panel-body" hidden></div></div></div></section>`);
