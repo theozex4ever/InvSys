@@ -26,7 +26,8 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
   document.querySelector('#app')!.insertAdjacentHTML('afterend', `<dialog id="adjust-confirmation" aria-labelledby="adjust-confirm-title"><div class="dialog-heading"><h2 id="adjust-confirm-title">Confirm large count correction</h2><button id="adjust-cancel" class="btn">Cancel</button></div><div id="adjust-confirm-data" class="dialog-body"></div><div class="panel-body"><button id="adjust-confirm-submit" class="btn primary">Confirm count correction</button></div></dialog>`);
   const form = control<HTMLFormElement>('form');
   form.addEventListener('submit', event => { event.preventDefault(); void submit(); });
-  form.addEventListener('input', event => { if ((event.target as HTMLElement).id === 'adjust-reason') renderReview(); else scheduleReview(); }); form.addEventListener('change', () => scheduleReview());
+  // Not `change`: leaving a field to press the button would discard the review it submits.
+  form.addEventListener('input', event => { if ((event.target as HTMLElement).id === 'adjust-reason') renderReview(); else scheduleReview(); });
   control<HTMLSelectElement>('part_number').addEventListener('change', () => { control<HTMLSelectElement>('lot_number').value = ''; void refresh(true); });
   control<HTMLSelectElement>('location').addEventListener('change', () => { control<HTMLSelectElement>('lot_number').value = ''; renderLots(); scheduleReview(); });
   control<HTMLButtonElement>('refresh').onclick = () => { void refresh(); };

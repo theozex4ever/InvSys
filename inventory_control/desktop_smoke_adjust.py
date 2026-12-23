@@ -72,10 +72,11 @@ def check_adjust(window: Any, wait: Any, part: str) -> dict[str, Any]:
     )
 
     # Found stock in a zero-stock Lot; a double submission records exactly one correction.
+    # Leaving Reason for the button fires `change`, which must not discard the review.
     enter(4, "Found on shelf")
     wait("document.querySelector('#adjust-review').textContent.includes('Increase')")
     run(
-        "document.querySelector('#adjust-form').requestSubmit(); document.querySelector('#adjust-form').requestSubmit()"
+        "document.querySelector('#adjust-reason').dispatchEvent(new Event('change', {bubbles: true})); document.querySelector('#adjust-form').requestSubmit(); document.querySelector('#adjust-form').requestSubmit()"
     )
     wait(
         "document.querySelector('#adjust-result').textContent.includes('from 0 to 4') && !document.querySelector('#adjust-submit').disabled"
