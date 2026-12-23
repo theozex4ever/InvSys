@@ -63,7 +63,7 @@ class StockChanged(ValueError):
 
 
 class InventoryStore:
-    """SQLite-backed inventory store with the original UI-facing API shape."""
+    """SQLite-backed inventory service facade."""
 
     def __init__(self, db_path: str | Path | None = ":memory:", seed: bool = True) -> None:
         self.db_path = db_path
@@ -334,7 +334,7 @@ class InventoryStore:
                 raise ShipmentReviewNotFound("Part not found.")
             if context["has_bom"]:
                 raise ValueError(
-                    "BOM shipping is unavailable here. Use the original application to review allocations."
+                    "This part has a BOM. Review it as a BOM shipment to see component lot allocations."
                 )
             if not context["part"]["active"]:
                 raise ValueError("Part is inactive. Reactivate it before shipping.")
@@ -554,7 +554,7 @@ class InventoryStore:
                 query = query.limit(limit)
             return [self._history_record(row, number) for row, number in session.execute(query)]
 
-    # Sortable History columns, matching the original screen's nine columns.
+    # Sortable History columns: the nine shown in History.
     HISTORY_SORTS = (
         "timestamp",
         "tx_type",

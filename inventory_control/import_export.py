@@ -62,7 +62,7 @@ class CSVChanged(ValueError):
 
 
 class CSVFileError(ValueError):
-    """A readable file error compatible with the original UI's validation handling."""
+    """A readable file error that callers can handle as a validation error."""
 
 
 class ReviewInvalidated(ValueError):

@@ -97,9 +97,9 @@ for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog')) {
   });
 }
 
-// The original application's Ctrl+1–9 destinations, in its order.
+// Ctrl+1–9 destinations, in the numbering operators already use.
 const destinations: Page[] = ['dashboard', 'parts', 'bom', 'receive', 'ship', 'move', 'history', 'settings', 'adjust'];
-// Shortcut navigation focuses each page's primary input, as the original screens did.
+// Shortcut navigation focuses each page's primary input.
 const primaryInputs: Partial<Record<Page, string>> = { dashboard: '#dashboard-data .attention-row [data-part]', parts: '#query', bom: '#bom-parent', receive: '#receive-part_number', ship: '#ship-part_number', move: '#move-part_number', adjust: '#adjust-part_number', history: '#history-query' };
 destinations.forEach((name, index) => {
   const button = $(`.nav-button[data-page="${name}"]`);
@@ -279,7 +279,7 @@ $('#drawer-data').onclick = event => {
   if (target?.dataset.adjust && api) { leaveDrawer(); navigate('adjust', false); void adjust.open(target.dataset.adjust); }
 };
 $('#operator').addEventListener('input', () => { stock.operatorChanged(); move.operatorChanged(); adjust.operatorChanged(); imports.forEach(item => item.operatorChanged()); });
-// Like the original Ctrl+K, select the kept query so typing replaces it.
+// Select the kept query so typing replaces it.
 $('#global-search').onclick = () => { navigate('parts'); $('#query').focus(); $<HTMLInputElement>('#query').select(); };
 document.addEventListener('keydown', event => {
   if (!(event.ctrlKey || event.metaKey) || event.altKey || document.querySelector('dialog[open]')) return;

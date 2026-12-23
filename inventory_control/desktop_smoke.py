@@ -70,6 +70,7 @@ class DesktopSmoke:
                 raise RuntimeError("Desktop page overflows horizontally.")
             from inventory_control.desktop_smoke_ui import check_stock_presentation
 
+            self._unselected_parts(window, wait)
             check_stock_presentation(window, wait)
             self._stock_workflows(window, wait)
             from inventory_control.desktop_smoke_move import check_move
@@ -121,6 +122,9 @@ class DesktopSmoke:
             from inventory_control.desktop_smoke_paging import check_catalog_paging
 
             check_catalog_paging(window, wait)
+            from inventory_control.desktop_smoke_parts import check_stock_eligibility
+
+            check_stock_eligibility(window, wait)
             print(
                 "Desktop smoke: built file assets, real bridge, operator save, catalog and drawer passed.",
                 flush=True,
@@ -130,6 +134,17 @@ class DesktopSmoke:
             self.error = str(error)
         finally:
             window.destroy()
+
+    def _unselected_parts(self, window: Any, wait: Any) -> None:
+        """Every stock page opens with no Part chosen and nothing to submit."""
+        for page in ("receive", "ship", "move", "adjust"):
+            window.evaluate_js(f"document.querySelector('[data-page={page}]').click()")
+            wait(f"!!document.querySelector('#{page}-part_number option[value=DESKTOP-SMOKE]')")
+            if not window.evaluate_js(
+                f"document.querySelector('#{page}-part_number').value === '' && document.querySelector('#{page}-submit').disabled"
+            ):
+                raise RuntimeError(f"Desktop smoke failed: {page} opened with a Part selected.")
+        window.evaluate_js("document.querySelector('[data-page=dashboard]').click()")
 
     def _settings_utilities(self, window: Any, wait: Any) -> None:
         """Manual backup, latest-backup status and folder access for the selected database."""
@@ -469,6 +484,10 @@ class DesktopSmoke:
         require(
             "document.querySelector('#receive-part_number').value === 'DESKTOP-SMOKE' && document.querySelector('#receive-location').value === 'Stock' && document.querySelector('#receive-quantity').value === '' && document.querySelector('#receive-lot_number').value === '' && document.querySelector('#receive-reference').value === '' && document.querySelector('#receive-notes').value === ''",
             "receipt repeat-entry reset",
+        )
+        require("!!document.querySelector('.stock-toast')", "receipt toast appears")
+        wait(
+            "!document.querySelector('.stock-toast') && document.querySelector('#receive-result').textContent.includes('Received 8')"
         )
         run("""
             document.querySelector('#receive-quantity').value='12';

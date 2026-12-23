@@ -226,7 +226,7 @@ jobs:
           COVERAGE_FILE: ${{ runner.temp }}/.coverage
         run: |
           {
-            echo "### Coverage (branch, domain + UI)"
+            echo "### Coverage (branch, inventory_control)"
             python -m coverage report --format=markdown
           } >> "$GITHUB_STEP_SUMMARY"
 

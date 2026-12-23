@@ -1,4 +1,4 @@
-# Optional desktop shell; the original application remains available.
+# Runtime of the desktop application: pywebview on Qt WebEngine over SQLite.
 PySide6>=6.6,<7
 SQLAlchemy>=2.0,<3
 pywebview>=6.2,<7

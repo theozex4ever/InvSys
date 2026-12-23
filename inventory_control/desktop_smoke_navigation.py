@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication
 
 from inventory_control.desktop_smoke_ui import PAGES, _GuiActions
 
-# The original application's Ctrl+1–9 destinations and each page's primary input.
+# The Ctrl+1–9 destinations and each page's primary input.
 DESTINATIONS = (
     ("dashboard", "#dashboard-data .attention-row [data-part]"),
     ("parts", "#query"),
@@ -133,7 +133,7 @@ def check_navigation(window: Any, wait: Any) -> dict[str, Any]:
             f"document.querySelector('[data-page={page}].nav-button').getAttribute('aria-keyshortcuts').startsWith('Control+')",
             f"{page} announces its shortcut",
         )
-    # Ctrl+K selects the kept query, so typing replaces it as in the original.
+    # Ctrl+K selects the kept query, so typing replaces it.
     run(
         "const q = document.querySelector('#query'); q.value = 'KEEP'; q.dispatchEvent(new Event('input')); document.querySelector('[data-page=dashboard]').click();"
     )

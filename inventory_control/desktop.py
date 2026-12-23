@@ -1,4 +1,4 @@
-"""Optional serverless desktop launcher; the original Qt launcher stays available."""
+"""Serverless desktop launcher for the InvSys application."""
 
 import argparse
 import importlib.util

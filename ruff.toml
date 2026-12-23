@@ -56,9 +56,6 @@ ignore = [
   "ERA001", # Arrange/Act/Assert comments look like code to eradicate
 ]
 "conftest.py" = ["ARG001"]
-# Qt requires camelCase overrides (keyPressEvent, addWidget...).
-"inventory_control/ui/**" = ["N802"]
-"tests/conftest.py" = ["N802"]
 # The native smoke probes are CLI tools that report progress on stdout.
 "inventory_control/desktop_smoke*.py" = ["T201"]
 "inventory_control/desktop.py" = ["T201"]

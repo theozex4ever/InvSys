@@ -392,7 +392,7 @@ def test_bom_failed_import_leaves_links_unchanged(tmp_path):
     assert store.bom_components["KIT"] == {"SCREW": 1}
 
 
-def test_original_ui_import_path_rejects_inactive_parts_before_any_backup(tmp_path):
+def test_direct_import_rejects_inactive_parts_before_any_backup(tmp_path):
     store, service = make_service(tmp_path)
     store.add_part("KIT", "Kit")
     store.add_part("SCREW", "Screw")

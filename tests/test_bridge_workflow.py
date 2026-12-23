@@ -18,7 +18,7 @@ def test_complete_standard_and_nested_bom_workflows_survive_restart(tmp_path):
                     location="Stock",
                 )
             )["ok"]
-        # Existing BOM definitions remain maintained by the original application.
+        # Definitions that already exist before the desktop workflow starts.
         store.add_bom_component("KIT", "SUB", 2)
         store.add_bom_component("SUB", "LEAF", 3)
         store.add_bom_component("KIT", "LEAF", 1)
