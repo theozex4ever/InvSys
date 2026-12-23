@@ -169,7 +169,7 @@ export function partEditor(getAPI: () => API, hooks: Hooks) {
     const change = (confirm_stock: boolean) => flow.submit(pending, () => read(getAPI().set_part_active({ part_number: part.part_number, active, confirm_stock })).catch(expected('CONFIRMATION_REQUIRED')));
     let outcome = await change(false);
     if (outcome.kind === 'done' && outcome.value instanceof RequestError) {
-      if (!await confirm('Deactivate part with stock?', outcome.value.message, 'Deactivate part', 'Keep active')) return;
+      if (!await confirm('Deactivate part with stock?', outcome.value.message, 'Deactivate part', 'Keep active')) { hooks.show(part); return; }
       outcome = await change(true);
     }
     if (outcome.kind === 'done' && !(outcome.value instanceof RequestError)) {
