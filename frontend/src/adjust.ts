@@ -1,4 +1,4 @@
-import { esc, message, pair, partOptions, setOptions } from './presentation';
+import { esc, message, pair, partOptions, setOptions, readRecords, reconciled, unfinished } from './presentation';
 import { allParts, read, type ready, type CountDraft, type CountReview, type CountSubmission, type StockContext } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -164,7 +164,7 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
       clearEntry(); feedback('Ready for the next count.'); toast(text, `Count corrected for ${request.part_number}.`); void changed();
     } else {
       const uncertain = outcome.kind === 'uncertain';
-      feedback(message(outcome.error) + (uncertain ? ' Completion is uncertain. Do not repeat this entry. Read current audit records below and verify whether it completed.' : ' No count correction was recorded.'), true);
+      feedback(unfinished(outcome.error, uncertain) + (uncertain ? '' : ' No count correction was recorded.'), true);
       if (uncertain) showRecovery(request);
     }
     // A rejected correction wrote nothing and is being re-read.
@@ -172,7 +172,7 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
   }
   function showRecovery(s: CountSubmission) {
     const recovery = control<HTMLElement>('recovery'); recovery.hidden = false;
-    recovery.innerHTML = `<h3>Verify uncertain count correction</h3>${pair('Submitted lot / location', `${s.lot_number} / ${s.location}`)}${pair('Expected / counted', `${s.expected} / ${s.counted}`)}${pair('Reason / operator', `${s.reason} / ${s.operator}`)}<button class="btn" data-recovery="read">Read current stock and audit</button><div class="recovery-records"></div>`;
+    recovery.innerHTML = `<h3>Verify uncertain count correction</h3>${pair('Submitted lot / location', `${s.lot_number} / ${s.location}`)}${pair('Expected / counted', `${s.expected} / ${s.counted}`)}${pair('Reason / operator', `${s.reason} / ${s.operator}`)}${readRecords}`;
   }
   async function reconcile() {
     if (isBusy(flow.state)) return;
@@ -184,8 +184,7 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
     const stock = context = outcome.value;
     const { request: submitted, before } = flow.state.sent!;
     const current = stock.part.balances.find(b => b.location === submitted.location && b.lot_number === submitted.lot_number)?.quantity ?? 0;
-    const recent = stock.transactions.slice(0, Math.max(0, stock.transactions.length - before));
-    records.innerHTML = `${pair('Current lot stock', current)}<h3>Audit records added since review</h3>${recent.length ? recent.map(tx => `<div class="status">${esc(tx.timestamp)} · ${esc(tx.tx_type)} · ${signed(tx.quantity_change)} · ${esc(tx.part_number)} · ${esc(tx.lot_number)} · ${esc(tx.location_from || tx.location_to)} · ${esc(tx.operator)} · ${esc(tx.reference)}</div>`).join('') : '<p>No new audit records were found.</p>'}<p class="help">Other operators may also have recorded stock. Compare the submitted entry with the records; a stock total alone cannot prove completion. No request is retried automatically.</p><button class="btn" data-recovery="completed">I verified completion</button> <button class="btn" data-recovery="absent">I verified it did not complete — unlock draft</button>`;
+    records.innerHTML = `${pair('Current lot stock', current)}${reconciled(stock.transactions, before)}`;
   }
   return {
     async open(number?: string) {

@@ -1,4 +1,4 @@
-import { pair, esc, message, lotOptions, partOptions, setOptions } from './presentation';
+import { pair, esc, message, lotOptions, partOptions, setOptions, readRecords, reconciled, unfinished } from './presentation';
 import { allParts, read, type ready, type MoveRequest, type MovePreview, type StockContext } from './bridge';
 import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
@@ -121,7 +121,7 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
   }
   function showRecovery(submitted: MoveRequest) {
     const recovery = control<HTMLElement>('recovery'); recovery.hidden = false;
-    recovery.innerHTML = `<h3>Verify uncertain move</h3>${pair('Submitted part', submitted.part_number)}${pair('Lot', submitted.lot_number)}${pair('From → To', `${submitted.location} → ${submitted.destination}`)}${pair('Quantity / operator', `${submitted.quantity} / ${submitted.operator}`)}${pair('Reference', submitted.reference || '—')}<button class="btn" data-recovery="read">Read current stock and audit</button><div class="recovery-records"></div>`;
+    recovery.innerHTML = `<h3>Verify uncertain move</h3>${pair('Submitted part', submitted.part_number)}${pair('Lot', submitted.lot_number)}${pair('From → To', `${submitted.location} → ${submitted.destination}`)}${pair('Quantity / operator', `${submitted.quantity} / ${submitted.operator}`)}${pair('Reference', submitted.reference || '—')}${readRecords}`;
   }
   async function review() {
     if (blocked() || !context) return;
@@ -158,7 +158,7 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
       clearEntry(); feedback('Ready for the next move.'); toast(text, `Moved ${fields.quantity} × ${fields.part_number} to ${fields.destination}.`); void changed();
     } else {
       const uncertain = outcome.kind === 'uncertain';
-      feedback(message(outcome.error) + (uncertain ? ' Completion is uncertain. Do not repeat this entry. Read current audit records below and verify whether it completed.' : ''), true);
+      feedback(unfinished(outcome.error, uncertain), true);
       if (uncertain) showRecovery(fields);
     }
     dialog().close();
@@ -174,8 +174,7 @@ export function moveWorkflow(getAPI: () => API, operator: () => string, changed:
     if (outcome.kind !== 'fresh') return;
     const stock = context = outcome.value;
     const { request: submitted, before } = flow.state.sent!;
-    const recent = stock.transactions.slice(0, Math.max(0, stock.transactions.length - before));
-    records.innerHTML = `${pair(`Current total stock at ${submitted.location}`, stock.part.location_balances[submitted.location] ?? 0)}${pair(`Current total stock at ${submitted.destination}`, stock.part.location_balances[submitted.destination] ?? 0)}<h3>Audit records added since review</h3>${recent.length ? recent.map(tx => `<div class="status">${esc(tx.timestamp)} · ${esc(tx.tx_type)} · ${tx.quantity_change} · ${esc(tx.lot_number)} · ${esc(tx.location_from)} → ${esc(tx.location_to)} · ${esc(tx.operator)} · ${esc(tx.reference)}</div>`).join('') : '<p>No new audit records were found.</p>'}<p class="help">Other operators may also have recorded stock. Compare the submitted entry with the records; stock totals alone cannot prove completion. No request is retried automatically.</p><button class="btn" data-recovery="completed">I verified completion</button> <button class="btn" data-recovery="absent">I verified it did not complete — unlock draft</button>`;
+    records.innerHTML = `${pair(`Current total stock at ${submitted.location}`, stock.part.location_balances[submitted.location] ?? 0)}${pair(`Current total stock at ${submitted.destination}`, stock.part.location_balances[submitted.destination] ?? 0)}${reconciled(stock.transactions, before)}`;
     renderReview();
   }
   return {

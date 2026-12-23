@@ -129,7 +129,8 @@ fixes in Adjust and Receive and for migrating the stock workflows to one Mutatio
 recovery module; at that issue's checkpoint the budget is lowered to the measured size
 plus a small margin. The module and Move's migration took `app.js` from 34,050 B to
 34,975 B gzip. Adjust's migration, with the Part and Lot option helpers it now shares
-with Move, Receive, Ship and BOM, leaves it at 34,950 B, **50 B under the budget**.
+with Move, Receive, Ship and BOM, leaves it at 34,950 B. Receive and Ship, with the recovery wording and audit list all four
+pages now share, leave it at 34,878 B, **122 B under the budget**.
 
 ## Standalone bundle
 
@@ -282,7 +283,8 @@ Parts, and History reload.
 ## Drafts and uncertain submissions
 
 Drafts stay in the mounted forms for this session. Returning refreshes current
-availability and invalidates any prior shipment review. Input is locked while a
+availability and invalidates any prior shipment review; leaving Receive before its
+pre-submit read finishes sends nothing. Input is locked while a
 mutation is pending; no mutation is automatically retried. If its response is
 lost or Python reports an unexpected failure, preserve the submitted request and
 lock further submissions. Read current stock and the audit records added since
