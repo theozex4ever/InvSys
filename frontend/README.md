@@ -38,7 +38,7 @@ server or build plugin. All icons and styles are bundled locally.
   back to fixture data or retries mutations.
 - `src/mutationRecovery.ts`: when a mutating workflow may read, submit, reconcile and
   unlock. No DOM and no imports; the page passes its transport calls and draws the
-  locks. Used by `src/stock.ts`, `src/move.ts`, `src/adjust.ts` and `src/bom.ts`.
+  locks. Used by every mutating page except `src/imports.ts` and `src/settings.ts`.
 - `src/move.ts`: Move draft, review and uncertain submission reconciliation.
 - `src/main.ts`: shell, Ctrl+1–9/Ctrl+K navigation, dashboard, Parts catalog and drawer, dialogs, theme.
 - `src/partEdit.ts`: Part editing, deactivate/reactivate, discard confirmation, and
