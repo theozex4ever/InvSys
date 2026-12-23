@@ -1,15 +1,19 @@
-import { esc, message, pair } from './presentation';
-import { read, RequestError, type ready, type CountDraft, type CountReview, type CountSubmission, type StockContext } from './bridge';
+import { esc, message, pair, partOptions, setOptions } from './presentation';
+import { allParts, read, type ready, type CountDraft, type CountReview, type CountSubmission, type StockContext } from './bridge';
+import { isBusy, isLocked, isUncertain, recovery } from './mutationRecovery';
 
 type API = Awaited<ReturnType<typeof ready>>;
 const signed = (value: number) => `${value > 0 ? '+' : ''}${value}`;
 
 // Adjust Count is self-contained: Python owns expected stock, the large-correction threshold and the ledger.
+// `mutationRecovery.ts` keeps one request at a time and locks the form after an Uncertain outcome until Reconciliation.
 export function adjustWorkflow(getAPI: () => API, operator: () => string, changed: () => Promise<void>, toast: (text: string, summary?: string) => void) {
-  const state = { pending: false, uncertain: false, version: 0, context: null as StockContext | null, submitted: null as CountSubmission | null, before: 0, reconciled: false };
+  // `before` counts the Part's audit records at submission, so Reconciliation can show the newer ones.
+  const flow = recovery<{ request: CountSubmission; before: number }>({ draw: lock, operator, reread: () => { void refresh(); }, explain: () => feedback('Verify the uncertain count correction before starting another.', true) });
+  const blocked = () => isLocked(flow.state);
+  let context: StockContext | null = null;
   let review: CountReview | null = null;
   let reviewing = false;
-  let reviewVersion = 0;
   let reviewTimer: ReturnType<typeof setTimeout> | undefined;
   let proposal: CountSubmission | null = null;
   let active = false;
@@ -29,26 +33,26 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
   control<HTMLElement>('recovery').onclick = event => {
     const action = (event.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.recovery;
     if (action === 'read') void reconcile();
-    if (!state.reconciled) return;
-    if (action === 'completed' || action === 'absent') {
-      state.uncertain = false; state.reconciled = false; control<HTMLElement>('recovery').hidden = true;
-      feedback(action === 'completed' ? 'Completion verified. Start another count when ready.' : 'You verified no matching correction. Review the preserved draft before submitting.');
-      if (action === 'completed') {
-        const s = state.submitted!;
-        const text = `Verified count correction of ${s.part_number} lot ${s.lot_number} at ${s.location}: expected ${s.expected}, counted ${s.counted}. Current total stock: ${state.context!.part.quantity}.`;
-        control<HTMLElement>('result').innerHTML = `<div class="status success">${esc(text)}</div>`;
-        clearEntry(); toast(text, `Count correction verified for ${s.part_number}.`); void changed();
-      }
-      lock(); scheduleReview();
+    if (action !== 'completed' && action !== 'absent') return;
+    const decided = flow.decide(action);
+    if (!decided) return;
+    control<HTMLElement>('recovery').hidden = true;
+    feedback(action === 'completed' ? 'Completion verified. Start another count when ready.' : 'You verified no matching correction. Review the preserved draft before submitting.');
+    if (action === 'completed') {
+      const s = decided.sent.request;
+      const text = `Verified count correction of ${s.part_number} lot ${s.lot_number} at ${s.location}: expected ${s.expected}, counted ${s.counted}. Current total stock: ${context!.part.quantity}.`;
+      control<HTMLElement>('result').innerHTML = `<div class="status success">${esc(text)}</div>`;
+      clearEntry(); toast(text, `Count correction verified for ${s.part_number}.`); void changed();
     }
+    scheduleReview();
   };
   document.querySelector<HTMLButtonElement>('#adjust-cancel')!.onclick = () => dialog().close();
-  dialog().addEventListener('cancel', event => { if (state.pending) event.preventDefault(); });
+  dialog().addEventListener('cancel', event => { if (isBusy(flow.state)) event.preventDefault(); });
   // A queued close event can arrive after the dialog has already reopened for a new review.
-  dialog().addEventListener('close', () => { if (dialog().open) return; if (proposal) feedback('Count correction cancelled. Nothing was recorded.'); proposal = null; (state.uncertain ? control<HTMLElement>('recovery').querySelector<HTMLButtonElement>('[data-recovery=read]') : control<HTMLButtonElement>('submit'))?.focus(); });
+  dialog().addEventListener('close', () => { if (dialog().open) return; if (proposal) feedback('Count correction cancelled. Nothing was recorded.'); proposal = null; (isUncertain(flow.state) ? control<HTMLElement>('recovery').querySelector<HTMLButtonElement>('[data-recovery=read]') : control<HTMLButtonElement>('submit'))?.focus(); });
   document.querySelector<HTMLButtonElement>('#adjust-confirm-submit')!.onclick = () => { void confirm(); };
 
-  const lots = () => state.context?.part.balances.filter(b => b.location === value('location')) ?? [];
+  const lots = () => context?.part.balances.filter(b => b.location === value('location')) ?? [];
   function draft(): CountDraft | null {
     const input = control<HTMLInputElement>('counted'); const counted = input.valueAsNumber;
     const part = value('part_number'), location = value('location'), lot = value('lot_number');
@@ -56,38 +60,28 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
     return { part_number: part, location, lot_number: lot, counted };
   }
   function lock() {
-    const blocked = state.pending || state.uncertain;
-    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(element => { element.disabled = blocked; });
-    control<HTMLButtonElement>('submit').disabled = blocked || !state.context;
-    control<HTMLButtonElement>('refresh').disabled = state.pending;
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(element => { element.disabled = blocked(); });
+    control<HTMLButtonElement>('submit').disabled = blocked() || !context;
+    control<HTMLButtonElement>('refresh').disabled = blocked();
   }
   function renderLots() {
-    const select = control<HTMLSelectElement>('lot_number'); const saved = select.value;
-    select.innerHTML = '<option value="">Select a lot…</option>' + lots().map(b => `<option value="${esc(b.lot_number)}">${esc(b.lot_number)} · ${b.quantity} in system</option>`).join('');
-    if (saved && !lots().some(b => b.lot_number === saved)) select.insertAdjacentHTML('beforeend', `<option value="${esc(saved)}">${esc(saved)} · unavailable</option>`);
-    select.value = saved;
+    setOptions(control('lot_number'), '<option value="">Select a lot…</option>' + lots().map(b => `<option value="${esc(b.lot_number)}">${esc(b.lot_number)} · ${b.quantity} in system</option>`).join(''));
   }
   function scheduleReview() {
-    review = null; ++reviewVersion; clearTimeout(reviewTimer); reviewing = false;
-    if (state.uncertain || state.pending) { renderReview(); return; }
-    renderReview();
+    clearTimeout(reviewTimer); review = null;
     const requested = draft();
-    if (!requested || !state.context || !active) return;
-    reviewing = true; renderReview();
-    reviewTimer = setTimeout(() => { void loadReview(requested, reviewVersion); }, 150);
-  }
-  async function loadReview(requested: CountDraft, version: number) {
-    try {
-      const result = await read(getAPI().preview_count(requested));
-      if (version !== reviewVersion) return;
-      review = result; state.context = result.context; reviewing = false; renderReview();
-    } catch (error) {
-      if (version !== reviewVersion) return;
-      reviewing = false; renderReview(message(error));
-    }
+    reviewing = !!requested && !!context && active && !blocked(); renderReview();
+    if (!reviewing) return;
+    const timer = reviewTimer = setTimeout(async () => {
+      const outcome = await flow.read(() => read(getAPI().preview_count(requested!)));
+      // An edit since then has scheduled its own review.
+      if (timer !== reviewTimer || outcome.kind === 'dropped' || outcome.kind === 'locked') return;
+      reviewing = false;
+      if (outcome.kind === 'fresh') { review = outcome.value; context = review.context; }
+      renderReview(outcome.kind === 'failed' ? message(outcome.error) : '');
+    }, 150);
   }
   function renderReview(problem = '') {
-    const context = state.context;
     if (!context) { control<HTMLElement>('review').textContent = 'Select a part to read current inventory.'; return; }
     const selected = lots().find(b => b.lot_number === value('lot_number'));
     let figures = '<p class="help">Select a lot and enter the counted total to review the correction.</p>';
@@ -100,108 +94,103 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
     control<HTMLElement>('review').innerHTML = `<div class="review-part">${esc(context.part.part_number)}</div><p class="description help">${esc(context.part.description)}</p>${pair('Location', value('location') || 'Select a location')}${pair('Lot', value('lot_number') || 'Select a lot')}${figures}${pair('Reason', value('reason') || 'Required')}${pair('Operator', operator() || 'Name required in header')}${!context.part.active ? '<div class="status">This part is inactive. Counts can still be corrected.</div>' : ''}`;
   }
   async function refresh(adoptLocation = false) {
-    if (state.pending || state.uncertain) return;
-    const version = ++state.version; state.context = null; lock();
+    if (blocked()) return;
+    // A review still waiting to be read would replace this read.
+    clearTimeout(reviewTimer); context = null; lock();
     control<HTMLElement>('review').textContent = 'Reading current stock…';
-    try {
-      const api = getAPI();
-      const [parts, locations] = await Promise.all([read(api.search_parts({ query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false })), read(api.locations())]);
-      if (version !== state.version) return;
-      const part = value('part_number');
-      control<HTMLSelectElement>('part_number').innerHTML = '<option value="">Select a part…</option>' + parts.map(p => `<option value="${esc(p.part_number)}">${esc(p.part_number)} · ${esc(p.description)}${p.active ? '' : ' (inactive)'}</option>`).join('');
-      if (part && !parts.some(p => p.part_number === part)) control<HTMLSelectElement>('part_number').insertAdjacentHTML('beforeend', `<option value="${esc(part)}">${esc(part)} · unavailable</option>`);
-      control<HTMLSelectElement>('part_number').value = part;
-      const location = value('location');
-      control<HTMLSelectElement>('location').innerHTML = locations.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
-      control<HTMLSelectElement>('location').value = locations.includes(location) ? location : locations[0] ?? '';
-      if (part) {
-        const context = await read(api.stock_context(part));
-        if (version !== state.version) return;
-        state.context = context;
-        if (adoptLocation) control<HTMLSelectElement>('location').value = context.part.location;
-      }
-      renderLots(); lock(); scheduleReview();
-    } catch (error) {
-      if (version !== state.version) return;
-      state.context = null; feedback(`${message(error)} Use Refresh availability to try again.`, true); lock();
+    const unavailable = (error: unknown) => {
+      feedback(`${message(error)} Use Refresh availability to try again.`, true); lock();
       control<HTMLElement>('review').textContent = 'Current availability is unavailable.';
+    };
+    const lists = await flow.read(() => Promise.all([allParts(getAPI()), read(getAPI().locations())]));
+    if (lists.kind === 'failed') unavailable(lists.error);
+    if (lists.kind !== 'fresh') return;
+    const [parts, locations] = lists.value;
+    setOptions(control('part_number'), partOptions(parts));
+    const part = value('part_number');
+    const location = value('location');
+    control<HTMLSelectElement>('location').innerHTML = locations.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+    control<HTMLSelectElement>('location').value = locations.includes(location) ? location : locations[0] ?? '';
+    if (part) {
+      const stock = await flow.read(() => read(getAPI().stock_context(part)));
+      if (stock.kind === 'failed') unavailable(stock.error);
+      if (stock.kind !== 'fresh') return;
+      context = stock.value;
+      if (adoptLocation) control<HTMLSelectElement>('location').value = context.part.location;
     }
+    renderLots(); lock(); scheduleReview();
   }
   function clearEntry() { control<HTMLInputElement>('counted').value = ''; control<HTMLInputElement>('reason').value = ''; }
   async function submit() {
-    if (state.pending || state.uncertain || !state.context) return;
+    if (blocked() || !context) return;
     const requested = draft(); const name = operator().trim(); const reason = value('reason');
     if (!requested) { feedback('Select a lot and enter a whole-number counted total of 0 or more.', true); return; }
     if (!name) { feedback('Enter your operator name in the header before submitting.', true); return; }
-    state.pending = true; const version = ++state.version; lock(); feedback('Reading the current count…');
-    let next: CountSubmission | null = null;
-    try {
-      const fresh = await read(getAPI().preview_count(requested));
-      if (version !== state.version || !active) return;
-      state.context = fresh.context; renderLots();
-      const shown = review; review = fresh; renderReview();
-      if (!shown || shown.expected !== fresh.expected || shown.counted !== fresh.counted) { feedback('Expected count refreshed. Check the review below, then submit again.', true); return; }
-      if (operator().trim() !== name) { feedback('Operator changed. Review the count again.', true); return; }
-      next = { ...requested, expected: fresh.expected, operator: name, reason, confirmed: false };
-      if (fresh.requires_confirmation) {
-        proposal = next; next = null;
-        document.querySelector('#adjust-confirm-data')!.innerHTML = pair('Part', requested.part_number) + pair('Location / lot', `${requested.location} / ${requested.lot_number}`) + pair('Expected in system', fresh.expected) + pair('Counted total', fresh.counted) + pair('Difference', signed(fresh.difference)) + pair('Reason', reason) + pair('Operator', name) + '<p class="help">This is a large correction. Confirmation records a real count correction. Python rechecks the current count at submission.</p>';
-        feedback('Large correction. Confirm or cancel.'); dialog().showModal();
-      }
-    } catch (error) {
-      if (version === state.version) feedback(`${message(error)} No count correction was sent.`, true);
-    } finally { state.pending = false; lock(); }
-    if (next) await send(next);
+    const shown = review; clearTimeout(reviewTimer); reviewing = false;
+    feedback('Reading the current count…');
+    const outcome = await flow.read(() => read(getAPI().preview_count(requested)), true);
+    if (outcome.kind === 'dropped') {
+      // Navigation also drops the read; then there is nothing left to say.
+      const renamed = operator().trim() !== name;
+      feedback(renamed ? 'Operator changed. Review the count again.' : '', renamed);
+    }
+    if (outcome.kind === 'failed') feedback(`${message(outcome.error)} No count correction was sent.`, true);
+    if (outcome.kind !== 'fresh') return;
+    review = outcome.value; context = review.context; renderLots(); renderReview(); lock();
+    if (!shown || shown.expected !== review.expected || shown.counted !== review.counted) { feedback('Expected count refreshed. Check the review below, then submit again.', true); return; }
+    const next = { ...requested, expected: review.expected, operator: name, reason, confirmed: false };
+    if (review.requires_confirmation) {
+      proposal = next;
+      document.querySelector('#adjust-confirm-data')!.innerHTML = pair('Part', requested.part_number) + pair('Location / lot', `${requested.location} / ${requested.lot_number}`) + pair('Expected in system', review.expected) + pair('Counted total', review.counted) + pair('Difference', signed(review.difference)) + pair('Reason', reason) + pair('Operator', name) + '<p class="help">This is a large correction. Confirmation records a real count correction. Python rechecks the current count at submission.</p>';
+      feedback('Large correction. Confirm or cancel.'); dialog().showModal();
+    } else await send(next);
   }
   async function confirm() {
-    if (state.pending || state.uncertain || !proposal) return;
-    const pending = proposal;
-    if (operator().trim() !== pending.operator) { proposal = null; dialog().close(); feedback('Operator changed. Review the count again.', true); return; }
-    proposal = null; dialog().close(); await send({ ...pending, confirmed: true });
+    if (!proposal) return;
+    const request = { ...proposal, confirmed: true };
+    proposal = null; dialog().close(); await send(request);
   }
-  async function send(submission: CountSubmission) {
-    if (state.pending || state.uncertain) return;
-    state.submitted = submission; state.before = state.context?.transactions.length ?? 0;
-    state.pending = true; ++state.version; lock(); feedback('Recording count correction…'); control<HTMLElement>('result').textContent = '';
-    try {
-      const result = await read(getAPI().adjust_count(submission));
-      state.context = result.context; renderLots();
-      const text = `Corrected ${submission.part_number} lot ${submission.lot_number} at ${submission.location} from ${submission.expected} to ${submission.counted} (${signed(result.difference)}). Updated total stock: ${result.context.part.quantity}.`;
+  async function send(request: CountSubmission) {
+    feedback('Recording count correction…'); control<HTMLElement>('result').textContent = '';
+    const outcome = await flow.submit({ request, before: context!.transactions.length }, () => read(getAPI().adjust_count(request)));
+    if (outcome.kind === 'locked') return;
+    if (outcome.kind === 'dropped') { feedback('Operator changed. Review the count again.', true); return; }
+    if (outcome.kind === 'done') {
+      const result = outcome.value;
+      context = result.context; renderLots();
+      const text = `Corrected ${request.part_number} lot ${request.lot_number} at ${request.location} from ${request.expected} to ${request.counted} (${signed(result.difference)}). Updated total stock: ${result.context.part.quantity}.`;
       control<HTMLElement>('result').innerHTML = `<div class="status success">${esc(text)}</div>`;
-      clearEntry(); feedback('Ready for the next count.'); toast(text, `Count corrected for ${submission.part_number}.`); void changed();
-    } catch (error) {
-      const uncertain = error instanceof RequestError && ['TRANSPORT', 'INTERNAL'].includes(error.code);
-      state.uncertain = uncertain;
-      feedback(message(error) + (uncertain ? ' Completion is uncertain. Do not repeat this entry. Read current audit records below and verify whether it completed.' : ' No count correction was recorded.'), true);
-      if (uncertain) showRecovery(submission);
-      else if (error instanceof RequestError && error.code === 'STALE') void refresh();
-    } finally { state.pending = false; lock(); scheduleReview(); }
+      clearEntry(); feedback('Ready for the next count.'); toast(text, `Count corrected for ${request.part_number}.`); void changed();
+    } else {
+      const uncertain = outcome.kind === 'uncertain';
+      feedback(message(outcome.error) + (uncertain ? ' Completion is uncertain. Do not repeat this entry. Read current audit records below and verify whether it completed.' : ' No count correction was recorded.'), true);
+      if (uncertain) showRecovery(request);
+    }
+    // A rejected correction wrote nothing and is being re-read.
+    if (outcome.kind !== 'rejected') { lock(); scheduleReview(); }
   }
   function showRecovery(s: CountSubmission) {
-    const recovery = control<HTMLElement>('recovery'); recovery.hidden = false; state.reconciled = false;
+    const recovery = control<HTMLElement>('recovery'); recovery.hidden = false;
     recovery.innerHTML = `<h3>Verify uncertain count correction</h3>${pair('Submitted lot / location', `${s.lot_number} / ${s.location}`)}${pair('Expected / counted', `${s.expected} / ${s.counted}`)}${pair('Reason / operator', `${s.reason} / ${s.operator}`)}<button class="btn" data-recovery="read">Read current stock and audit</button><div class="recovery-records"></div>`;
   }
   async function reconcile() {
-    const submitted = state.submitted;
-    if (!state.uncertain || state.pending || !submitted) return;
-    state.pending = true; state.reconciled = false;
+    if (isBusy(flow.state)) return;
     const records = control<HTMLElement>('recovery').querySelector<HTMLElement>('.recovery-records')!;
-    records.textContent = 'Reading authoritative stock and audit…'; lock();
-    try {
-      const context = await read(getAPI().stock_context(submitted.part_number)); state.context = context;
-      const current = context.part.balances.find(b => b.location === submitted.location && b.lot_number === submitted.lot_number)?.quantity ?? 0;
-      const recent = context.transactions.slice(0, Math.max(0, context.transactions.length - state.before));
-      records.innerHTML = `${pair('Current lot stock', current)}<h3>Audit records added since review</h3>${recent.length ? recent.map(tx => `<div class="status">${esc(tx.timestamp)} · ${esc(tx.tx_type)} · ${signed(tx.quantity_change)} · ${esc(tx.part_number)} · ${esc(tx.lot_number)} · ${esc(tx.location_from || tx.location_to)} · ${esc(tx.operator)} · ${esc(tx.reference)}</div>`).join('') : '<p>No new audit records were found.</p>'}<p class="help">Other operators may also have recorded stock. Compare the submitted entry with the records; a stock total alone cannot prove completion. No request is retried automatically.</p><button class="btn" data-recovery="completed">I verified completion</button> <button class="btn" data-recovery="absent">I verified it did not complete — unlock draft</button>`;
-      state.reconciled = true;
-    } catch (error) { records.textContent = `${message(error)} Completion remains uncertain. Read again before taking action.`; }
-    finally { state.pending = false; lock(); }
+    records.textContent = 'Reading authoritative stock and audit…';
+    const outcome = await flow.reconcile(({ request }) => read(getAPI().stock_context(request.part_number)));
+    if (outcome.kind === 'failed') records.textContent = `${message(outcome.error)} Completion remains uncertain. Read again before taking action.`;
+    if (outcome.kind !== 'fresh') return;
+    const stock = context = outcome.value;
+    const { request: submitted, before } = flow.state.sent!;
+    const current = stock.part.balances.find(b => b.location === submitted.location && b.lot_number === submitted.lot_number)?.quantity ?? 0;
+    const recent = stock.transactions.slice(0, Math.max(0, stock.transactions.length - before));
+    records.innerHTML = `${pair('Current lot stock', current)}<h3>Audit records added since review</h3>${recent.length ? recent.map(tx => `<div class="status">${esc(tx.timestamp)} · ${esc(tx.tx_type)} · ${signed(tx.quantity_change)} · ${esc(tx.part_number)} · ${esc(tx.lot_number)} · ${esc(tx.location_from || tx.location_to)} · ${esc(tx.operator)} · ${esc(tx.reference)}</div>`).join('') : '<p>No new audit records were found.</p>'}<p class="help">Other operators may also have recorded stock. Compare the submitted entry with the records; a stock total alone cannot prove completion. No request is retried automatically.</p><button class="btn" data-recovery="completed">I verified completion</button> <button class="btn" data-recovery="absent">I verified it did not complete — unlock draft</button>`;
   }
   return {
     async open(number?: string) {
-      active = true;
-      if (dialog().open && !state.pending) dialog().close();
-      if (state.pending) { ++state.version; return; }
-      if (state.uncertain) { if (number && number !== state.submitted?.part_number) feedback('Verify the uncertain count correction for the earlier part before starting another.', true); return; }
+      active = true; flow.enter(!!number);
+      if (dialog().open && !isBusy(flow.state)) dialog().close();
+      if (blocked()) return;
       if (number && value('part_number') !== number) {
         const select = control<HTMLSelectElement>('part_number');
         if (!Array.from(select.options).some(o => o.value === number)) select.insertAdjacentHTML('beforeend', `<option value="${esc(number)}">${esc(number)}</option>`);
@@ -209,7 +198,7 @@ export function adjustWorkflow(getAPI: () => API, operator: () => string, change
       }
       await refresh(!!number);
     },
-    leave() { active = false; ++state.version; ++reviewVersion; clearTimeout(reviewTimer); reviewing = false; if (dialog().open && !state.pending) dialog().close(); },
-    operatorChanged() { proposal = null; if (dialog().open && !state.pending) dialog().close(); renderReview(); },
+    leave() { active = false; flow.leave(); clearTimeout(reviewTimer); reviewing = false; if (dialog().open && !isBusy(flow.state)) dialog().close(); },
+    operatorChanged() { proposal = null; if (dialog().open && !isBusy(flow.state)) dialog().close(); renderReview(); },
   };
 }

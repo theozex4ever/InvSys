@@ -1,5 +1,5 @@
-import { pair, esc, message } from './presentation';
-import { read, RequestError, type ready, type Receipt, type ShipmentRequest, type ShipmentPreview, type BOMPreview, type StockContext } from './bridge';
+import { pair, esc, message, lotOptions, partOptions, setOptions } from './presentation';
+import { allParts, read, RequestError, type ready, type Receipt, type ShipmentRequest, type ShipmentPreview, type BOMPreview, type StockContext } from './bridge';
 
 type Mode = 'receive' | 'ship';
 type API = Awaited<ReturnType<typeof ready>>;
@@ -83,11 +83,8 @@ export function stockWorkflows(getAPI: () => API, operator: () => string, change
   }
   function renderLots(mode: Mode) {
     if (mode !== 'ship') return;
-    const select = control<HTMLSelectElement>(mode, 'lot_number'); const saved = select.value;
     const lots = states[mode].context?.part.balances.filter(b => b.location === value(mode, 'location') && b.quantity > 0) ?? [];
-    select.innerHTML = '<option value="">Select an available lot…</option>' + lots.map(b => `<option value="${esc(b.lot_number)}">${esc(b.lot_number)} · ${b.quantity} available</option>`).join('');
-    if (saved && !lots.some(b => b.lot_number === saved)) select.insertAdjacentHTML('beforeend', `<option value="${esc(saved)}">${esc(saved)} · unavailable</option>`);
-    select.value = saved;
+    setOptions(control(mode, 'lot_number'), lotOptions(lots));
   }
   // The page keeps the plan beside the form while the dialog shows it in full: a large plan is
   // collapsed on the page so each plan is not laid out twice.
@@ -128,12 +125,9 @@ export function stockWorkflows(getAPI: () => API, operator: () => string, change
       // Choosing a part in the list keeps the lists already shown: re-reading and rebuilding every part
       // option for each selection is the cost of a large catalog (Refresh availability reloads them).
       if (!keepLists) {
-        const [parts, locations] = await Promise.all([read(api.search_parts({ query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false })), read(api.locations())]);
+        const [parts, locations] = await Promise.all([allParts(api), read(api.locations())]);
         if (version !== state.version) return;
-        const part = value(mode, 'part_number');
-        control<HTMLSelectElement>(mode, 'part_number').innerHTML = '<option value="">Select a part…</option>' + parts.map(p => `<option value="${esc(p.part_number)}">${esc(p.part_number)} · ${esc(p.description)}${p.active ? '' : ' (inactive)'}</option>`).join('');
-        if (part && !parts.some(p => p.part_number === part)) control<HTMLSelectElement>(mode, 'part_number').insertAdjacentHTML('beforeend', `<option value="${esc(part)}">${esc(part)} · unavailable</option>`);
-        control<HTMLSelectElement>(mode, 'part_number').value = part;
+        setOptions(control(mode, 'part_number'), partOptions(parts));
         const location = value(mode, 'location');
         control<HTMLSelectElement>(mode, 'location').innerHTML = locations.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
         control<HTMLSelectElement>(mode, 'location').value = locations.includes(location) ? location : locations[0] ?? '';

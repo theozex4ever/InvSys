@@ -31,6 +31,8 @@ export function transition<S>(state: State<S>, event: Event<S>): State<S> {
 export const isBusy = ({ phase }: { phase: Phase }) => phase === 'reading' || phase === 'submitting' || phase === 'reconciling';
 // There is an Uncertain outcome the operator has not decided yet.
 export const isUncertain = ({ phase }: { phase: Phase }) => phase === 'uncertain' || phase === 'reconciling' || phase === 'decidable';
+// Nothing may be edited, read or submitted now.
+export const isLocked = (state: { phase: Phase }) => isBusy(state) || isUncertain(state);
 
 export type ReadResult<T> = { kind: 'fresh'; value: T } | { kind: 'failed'; error: unknown } | { kind: 'dropped' } | { kind: 'locked' };
 // `dropped` means nothing was sent.
@@ -89,7 +91,7 @@ export function recovery<S>(page: Page<S>) {
     },
     // `run` must only be the transport call: whatever it throws classifies the outcome.
     async submit<T>(sent: S, run: () => Promise<T>): Promise<SubmitResult<T>> {
-      if (isBusy(state) || isUncertain(state)) return { kind: 'locked' };
+      if (isLocked(state)) return { kind: 'locked' };
       if (page.operator && (state.phase !== 'holding' || name() !== stamp)) {
         apply({ type: 'release' });
         return { kind: 'dropped' };

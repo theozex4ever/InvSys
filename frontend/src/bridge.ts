@@ -145,3 +145,4 @@ export async function read<T>(request: Promise<Response<T>>): Promise<T> {
   if (!response.ok) throw new RequestError(response.error.code, response.error.message);
   return response.data;
 }
+export const allParts = (api: Awaited<ReturnType<typeof ready>>) => read(api.search_parts({ query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false }));

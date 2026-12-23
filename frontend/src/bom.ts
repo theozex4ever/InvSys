@@ -1,5 +1,5 @@
-import { esc, message, pair } from './presentation';
-import { read, RequestError, type ready, type BOMDefinition, type BOMLink } from './bridge';
+import { esc, message, pair, partOptions } from './presentation';
+import { allParts, read, RequestError, type ready, type BOMDefinition, type BOMLink } from './bridge';
 
 type API = Awaited<ReturnType<typeof ready>>;
 type Change = { kind: 'save'; parent: string; component: string; quantity_per: number } | { kind: 'remove'; parent: string; component: string };
@@ -63,8 +63,7 @@ export function bomWorkflow(getAPI: () => API) {
   async function refresh() {
     if (pending || uncertain) return;
     try {
-      const parts = await read(getAPI().search_parts({ query: '', status: 'all', low_stock: false, sort: 'part_number', descending: false }));
-      const options = '<option value="">Select a part…</option>' + parts.map(p => `<option value="${esc(p.part_number)}">${esc(p.part_number)} · ${esc(p.description)}${p.active ? '' : ' (inactive)'}</option>`).join('');
+      const options = partOptions(await allParts(getAPI()));
       for (const name of ['parent', 'component']) { const element = select(name); const saved = element.value; element.innerHTML = options; element.value = saved; }
       parent = select('parent').value;
     } catch (error) { feedback(`${message(error)} Use Refresh to try again.`, true); return; }
