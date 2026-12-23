@@ -128,7 +128,8 @@ decision. That decision (issue #91) is an explicit, **temporary** raise of the
 fixes in Adjust and Receive and for migrating the stock workflows to one Mutation
 recovery module; at that issue's checkpoint the budget is lowered to the measured size
 plus a small margin. The module and Move's migration took `app.js` from 34,050 B to
-34,975 B gzip, **25 B under the budget**.
+34,975 B gzip. Adjust's migration, with the Part and Lot option helpers it now shares
+with Move, Receive, Ship and BOM, leaves it at 34,941 B, **59 B under the budget**.
 
 ## Standalone bundle
 
@@ -353,9 +354,9 @@ confirmation. `adjust_count` re-reads the Lot, rejects a changed expected quanti
 (`STALE`) or an unconfirmed large correction (`CONFIRMATION_REQUIRED`), then posts
 the `COUNT_CORRECTION` transaction with the reason as its reference. A Lot with no
 balance row at the Location cannot be counted there. Inputs are preserved on
-rejection; success clears count and reason and keeps a persistent result. A lost
-response locks the draft until the operator reads current stock and audit records
-and explicitly verifies completion or absence; a failed recovery read keeps the lock.
+rejection, which also re-reads availability; success clears count and reason and keeps
+a persistent result. An Uncertain outcome locks the draft exactly as Move's does,
+through the same `mutationRecovery.ts`.
 
 ## Settings: CSV exports, backups and folders
 
