@@ -129,7 +129,7 @@ fixes in Adjust and Receive and for migrating the stock workflows to one Mutatio
 recovery module; at that issue's checkpoint the budget is lowered to the measured size
 plus a small margin. The module and Move's migration took `app.js` from 34,050 B to
 34,975 B gzip. Adjust's migration, with the Part and Lot option helpers it now shares
-with Move, Receive, Ship and BOM, leaves it at 34,941 B, **59 B under the budget**.
+with Move, Receive, Ship and BOM, leaves it at 34,950 B, **50 B under the budget**.
 
 ## Standalone bundle
 

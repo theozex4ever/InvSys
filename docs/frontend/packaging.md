@@ -457,7 +457,9 @@ holds the full record. Earlier runs of this ticket's tree failed the second nati
 run intermittently: a confirmation dialog's queued `close` event arrived after the
 next review had reopened it and discarded that review, so Confirm did nothing. The
 smoke's event trace showed it, and Ship, Move and Adjust now ignore a close event
-that arrives while their dialog is open again (History already did). Attempt 2 of the same run (a
+that arrives while their dialog is open again (History already did). The Part drawer had
+the same gap: it stayed on "Loading part…" in three Windows CI runs on 2026-12-23, and
+now ignores a late event too (#111). Attempt 2 of the same run (a
 re-run of the Windows job) passed as well. Qt WebEngine
 logs harmless `SharedImageManager::ProduceMemory` errors on stderr with software
 rendering.
