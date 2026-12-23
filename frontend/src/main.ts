@@ -208,7 +208,7 @@ async function openPart(number: string, focus: HTMLElement | null = document.act
   document.querySelectorAll('#parts-data tr').forEach(row => row.classList.toggle('selected', row.querySelector<HTMLElement>('[data-part]')?.dataset.part === number));
   const version = ++detailVersion;
   $('#drawer-data').innerHTML = status('Loading part…');
-  if (!$<HTMLDialogElement>('#drawer').open) { drawerScroll = { x: scrollX, y: scrollY }; $<HTMLDialogElement>('#drawer').showModal(); }
+  if (!$<HTMLDialogElement>('#drawer').open) { editor.reset(); drawerScroll = { x: scrollX, y: scrollY }; $<HTMLDialogElement>('#drawer').showModal(); }
   try { const part = await read(api.part_detail(number)); if (version === detailVersion) { currentPart = part; $('#drawer-data').innerHTML = detailHTML(part); } }
   catch (error) { if (version === detailVersion) $('#drawer-data').innerHTML = `${status(message(error), true)}<button id="retry-detail" class="btn">Retry</button>`; }
 }
@@ -226,7 +226,13 @@ function openCreate(trigger: HTMLElement = document.activeElement as HTMLElement
 // away and back; only an ordinary close returns focus and scroll to the catalog.
 let leftDrawer = false;
 const leaveDrawer = () => { leftDrawer = true; $<HTMLDialogElement>('#drawer').close(); };
-$<HTMLDialogElement>('#drawer').addEventListener('close', () => { ++detailVersion; editor.reset(); if (!leftDrawer) { restoreFocus(); window.scrollTo(drawerScroll.x, drawerScroll.y); } leftDrawer = false; });
+$<HTMLDialogElement>('#drawer').addEventListener('close', () => {
+  const left = leftDrawer; leftDrawer = false;
+  // It can also arrive after the drawer has reopened: dropping that Part's read would leave it loading forever.
+  if ($<HTMLDialogElement>('#drawer').open) return;
+  ++detailVersion; editor.reset();
+  if (!left) { restoreFocus(); window.scrollTo(drawerScroll.x, drawerScroll.y); }
+});
 $('#close-drawer').onclick = async () => { if (await editor.mayClose()) $<HTMLDialogElement>('#drawer').close(); };
 $<HTMLDialogElement>('#drawer').addEventListener('cancel', event => { if (editor.active()) { event.preventDefault(); $('#close-drawer').click(); } });
 $('#add-part').onclick = () => openCreate($('#add-part'));
