@@ -9,7 +9,8 @@
 # a manifest edit without a lock refresh (or a hand-edited lock) cannot merge.
 # requirements-package.lock.txt is compiled after requirements.lock.txt because it
 # is constrained to it.
-# Locks are universal: one file covers Linux, Windows and macOS on Python 3.12+.
+# Locks are universal: one file covers Linux and Windows on Python 3.12+ (the
+# platforms are `environments` in pyproject.toml).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -3,7 +3,7 @@
 # dependency audit all pass with it.
 #
 # Python is deliberately absent: requirements.lock.txt is a *universal*
-# (Linux/Windows/macOS) hash-pinned lock compiled by uv, which Dependabot's pip
+# (Linux/Windows) hash-pinned lock compiled by uv, which Dependabot's pip
 # updater cannot regenerate faithfully. The weekly "Dependency canary"
 # workflow tests the newest allowed versions instead, and `scripts/lock.sh
 # --upgrade` applies them. Vulnerability alerts still cover the lock file.

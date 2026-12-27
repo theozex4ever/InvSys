@@ -61,7 +61,7 @@ No stock label at zero; blocked shipment shortages and errors use red.
 Part details have a contextual View History action; failed transaction or
 shipment detail reads offer Retry details inside the open drawer.
 
-Ctrl+1–9 (Cmd on macOS) open Dashboard, Parts, BOM, Receive, Ship, Move, History,
+Ctrl+1–9 open Dashboard, Parts, BOM, Receive, Ship, Move, History,
 Settings and Adjust, then focus the page's
 primary input; Ctrl+K opens Parts search. Shortcuts are ignored while a dialog is
 open and preserve drafts, filters and selections.

@@ -71,3 +71,5 @@ ignore_missing_imports = true
 [tool.uv]
 # Lock output format can change between uv minor versions; CI pins the same line.
 required-version = ">=0.11,<0.12"
+# The supported platforms; scripts/lock.sh leaves out packages only others need.
+environments = ["sys_platform == 'linux'", "sys_platform == 'win32'"]

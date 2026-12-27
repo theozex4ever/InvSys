@@ -1,18 +1,14 @@
 # Standalone offline bundle
 
 **Target platforms:** Windows 11 is the primary operator platform and Linux is
-occasional. macOS is not a target; its build path and evidence below are retained
-history, and its CI legs are paused.
+occasional. macOS is not supported; the macOS evidence below is retained history and
+describes older commits only.
 
 `scripts/package_bundle.py` turns the built frontend and the pywebview launcher into
 a self-contained, one-directory bundle that runs without Python, Node, a frontend
-development server, a CDN or any inventory HTTP service. Linux (ticket #52),
-Windows (ticket #53) and macOS (ticket #54) have retained automated package
-evidence. Native Cocoa-panel and Finder acceptance on macOS was given by the owner in
-an issue comment on an unidentified build, without per-action detail; its mapping to
-the current candidate is not established
-[below](#recorded-macos-evidence). All three platforms share the same
-script, lock file and CI job. Full installers, Developer ID signing, notarization,
+development server, a CDN or any inventory HTTP service. Linux (ticket #52)
+and Windows (ticket #53) have retained automated package evidence. Both platforms share the same
+script, lock file and CI job. Full installers,
 auto-update and release publication are out of scope.
 
 What the bundle is: PyInstaller (`--onedir`) freezing `inventory_desktop.py` with
@@ -25,13 +21,6 @@ bundled asset.
 | --- | --- | --- | --- |
 | Windows | `invsys-desktop/` folder | `invsys-desktop/invsys-desktop.exe` | `invsys-desktop/bundle-manifest.json` |
 | Linux | `invsys-desktop/` folder | `invsys-desktop/invsys-desktop` | `invsys-desktop/bundle-manifest.json` |
-| macOS | `invsys-desktop.app` application (`--windowed`, bundle identifier `io.github.theozex4ever.invsys`) | `invsys-desktop.app/Contents/MacOS/invsys-desktop` | `invsys-desktop.app/Contents/Resources/bundle-manifest.json` |
-
-On macOS the folder PyInstaller builds the application from is removed; only the
-`.app` is delivered. PyInstaller signs the application ad hoc; adding the manifest
-breaks that seal, so the build re-signs it ad hoc (`codesign --force --sign -`) and
-fails unless `codesign --verify --deep --strict` accepts it. An ad-hoc signature
-is not a Developer ID signature: see [unsigned distribution](#unsigned-distribution-macos).
 
 ## Build
 
@@ -47,16 +36,12 @@ npm run build:assets --prefix frontend && npm run check:dist --prefix frontend
 python scripts/package_bundle.py build --assets frontend/dist --dist /tmp/invsys-dist --work /tmp/invsys-work
 ```
 
-The commands are the same on macOS (`codesign`, part of macOS, re-seals the
-application). Output: `/tmp/invsys-dist/invsys-desktop/` and an
-`invsys-desktop-linux-x86_64.tar.gz` archive on Linux;
-`/tmp/invsys-dist/invsys-desktop.app` and `invsys-desktop-darwin-arm64.tar.gz` on
-Apple silicon. Archives have sorted entries, keep symbolic links and permissions,
+Output: `/tmp/invsys-dist/invsys-desktop/` and an
+`invsys-desktop-linux-x86_64.tar.gz` archive on Linux. Archives have sorted entries, keep symbolic links and permissions,
 neutral ownership and
 no embedded timestamps; an archive is deterministic for identical bundle
 contents, but the frozen binaries themselves are not claimed to be bit-reproducible).
-Build with Python 3.12, the CI baseline. A macOS bundle contains the build
-machine's architecture only (the CI builds arm64 on Apple silicon). The build refuses to run without the
+Build with Python 3.12, the CI baseline. The build refuses to run without the
 built assets, verifies the bundled assets byte-for-byte against `frontend/dist`
 after freezing, and keeps the `.spec` file and scratch files in `--work`, outside
 the checkout. Choose `--dist` and `--work` outside the repository; the default
@@ -154,67 +139,6 @@ at once. Remove by deleting the folder (and the shortcut); upgrading replaces th
 folder only. The bundle is not signed: SmartScreen or antivirus software may ask
 before the first launch.
 
-## Install and run (macOS)
-
-Prerequisites on the operator's Mac:
-
-- macOS 13 Ventura or later: the bundled PySide6 6.11.2 (Qt 6.11) wheels are
-  built for macOS 13 and newer. **Verified automated target:** the GitHub-hosted
-  `macos-15` runner (macOS 15.7.9, Apple silicon virtual machine); see
-  [the retained run](#recorded-macos-evidence). macOS 13/14 and Intel Macs have
-  not been tested.
-- Apple silicon (arm64). The bundle holds one architecture, the build machine's;
-  an Intel Mac needs a bundle built on an Intel Mac, which is untested.
-- A logged-in desktop session. Nothing else to install: the bundle carries
-  Python, Qt and Qt WebEngine, and the Settings folder buttons use the built-in
-  `open` command.
-
-```bash
-mkdir -p ~/Applications
-tar -xzf invsys-desktop-darwin-arm64.tar.gz -C ~/Applications
-~/Applications/invsys-desktop.app/Contents/MacOS/invsys-desktop --database ~/invsys-data/inventory.db
-```
-
-Launch from Terminal as above, so the readable startup failures (table below) are
-visible. `open ~/Applications/invsys-desktop.app --args --database <file>` also
-works but discards those messages. Opening the application from Finder or the Dock
-passes no `--database`, so it exits at once without a window: by design, a bundle
-never opens an inventory it was not told to open. Remove by deleting the `.app`;
-upgrade by replacing it. Nothing is written inside the application; inventory data,
-backups, exports and logs live beside the selected database.
-
-Choose a database folder such as `~/invsys-data`. Desktop, Documents, Downloads,
-iCloud Drive and removable or network volumes are privacy-protected: macOS asks
-whether Terminal (or the application) may access them, and a refusal ends the
-launch with "Cannot open the inventory database ... Operation not permitted".
-
-### Unsigned distribution (macOS)
-
-The application carries only an ad-hoc signature: no Developer ID, no
-notarization. Its seal is intact (the build and the smoke check it), but Gatekeeper
-does not trust it: the package smoke records the actual `spctl --assess`
-verdict rather than treating an ad-hoc signature as distribution approval.
-What that means for operators:
-
-- A copy that arrived through a browser, mail, AirDrop or a messaging app is
-  quarantined, and macOS refuses its first launch ("Apple could not verify ...").
-  Approve it once: after the refused launch, open System Settings > Privacy &
-  Security, choose **Open Anyway** for `invsys-desktop` and confirm (macOS 15 no
-  longer offers the Control-click > Open shortcut). Alternatively, after checking
-  the archive's SHA-256 against the build record, clear the quarantine flag of
-  this application only:
-  `xattr -dr com.apple.quarantine ~/Applications/invsys-desktop.app`.
-- Archives copied by `scp`, `rsync` or a USB drive, and local builds, are not
-  quarantined and launch directly.
-- Do not modify or re-sign files inside the application. A broken seal makes macOS
-  report the application as damaged, with no **Open Anyway** option.
-- A quarantined application started from Finder without being moved may run from
-  a randomized read-only location (App Translocation). Nothing is written inside
-  the bundle, so this does not affect data, which always follows `--database`.
-
-None of these Gatekeeper prompts were exercised: the CI bundle is never
-quarantined, and no Developer ID signature, notarized build or installer exists.
-
 ## Data selection
 
 Packaged launch **requires** `--database`, so a bundle can never silently open an
@@ -244,7 +168,7 @@ failures, and after an unexpected error (its traceback is printed first).
 | file that is not SQLite, or a directory (both smoke-tested) | exit 1, same message with the reason |
 | Windows: a drive letter nothing is mapped to (smoke-tested on Windows) | exit 1, same message with the reason |
 
-These messages and exit statuses passed the applicable Linux, Windows and macOS package smokes
+These messages and exit statuses passed the applicable Linux and Windows package smokes
 recorded below.
 
 ## Package smoke
@@ -265,14 +189,6 @@ Expand-Archive $env:TEMP\invsys-dist\invsys-desktop-win32-amd64.zip -Destination
 python scripts/package_bundle.py smoke --bundle $env:TEMP\invsys-installed\invsys-desktop `
   --assets frontend/dist --workdir $env:TEMP\invsys-package-smoke `
   --evidence $env:TEMP\invsys-package-evidence.json --isolate-network
-```
-
-On macOS, from a logged-in session:
-
-```bash
-python scripts/package_bundle.py smoke --bundle /tmp/invsys-dist/invsys-desktop.app \
-  --assets frontend/dist --workdir /tmp/invsys-package-smoke \
-  --evidence /tmp/invsys-package-evidence.json
 ```
 
 The workdir
@@ -300,9 +216,6 @@ touches operational data. It:
    `QtWebEngineProcess.exe`), checks Windows lists them all, and deletes them when
    the smoke ends, also on failure. Windows never filters loopback, so a local HTTP
    server is caught by the launcher's "no HTTP server" check on both systems.
-6. on macOS, after both runs, requires `codesign --verify --deep --strict` to
-   accept the application (which also shows nothing was written inside it) and
-   records its signature details and Gatekeeper's verdict.
 
 On Windows the import step of the native smoke selects its CSV files through the real
 Windows file dialog (typing the path and pressing Open or Cancel). Both Settings
@@ -318,24 +231,10 @@ snapshot, opener, navigation and cleanup), with five seconds reserved for cleanu
 each PowerShell snapshot is capped by the remaining observation budget. Only the
 three Windows folder-click UI waits allow 45 seconds for that probe and the bridge
 response. General workflow waits and approved performance thresholds are unchanged.
-Linux/macOS keep their recording folder host. The Windows smoke also
+Linux keeps its recording folder host. The Windows smoke also
 launches against a drive letter nothing is mapped to. It needs
 English `netsh` output to read the firewall profile states and refuses to run
 isolated otherwise.
-
-macOS differences, stated plainly:
-
-- **Offline:** macOS has no unprivileged network namespace, so `--isolate-network`
-  stops with a readable error there. Offline operation on macOS rests on the same
-  in-process checks as everywhere (assets load over `file://`, the smoke fails if
-  pywebview starts an HTTP server) and on `npm run check:dist`, which rejects
-  built assets containing network URLs. Network use by the
-  bundle itself is not ruled out by isolation on macOS.
-- **Import dialogs:** NSOpenPanel, the Cocoa panel Qt shows for file selection,
-  cannot be operated by another program. On macOS the smoke therefore switches Qt
-  to its own file dialog (`AA_DontUseNativeDialogs`, smoke runs only) before it
-  drives the three CSV imports. The bridge, pywebview and Qt selection path is the
-  one operators use; the Cocoa panel itself is exercised only by an operator.
 
 It exits non-zero on any failure and writes a JSON evidence record: reference
 machine (OS, kernel, glibc, CPU, memory, session), bundle size, file count,
@@ -350,8 +249,7 @@ parity acceptance is ticket 18 and is not claimed here.
 
 ## CI
 
-The `package-build` matrix (`ubuntu-24.04`, `windows-2025`; `macos-15` is
-[paused](../ci.md#shape), with its steps kept for re-enabling)
+The `package-build` matrix (`ubuntu-24.04`, `windows-2025`)
 downloads the exact `frontend-dist` artifact, installs the hash-locked packaging
 tools, builds one archive per OS and verifies the checkout stayed clean. It
 uploads archives as `package-archive-<os>` for one day, and build logs as
@@ -360,17 +258,12 @@ uploads archives as `package-archive-<os>` for one day, and build logs as
 The `package-smoke` matrix downloads and extracts each OS archive on three
 separate runners for smoke, upgrade/restore and performance checks. Every check
 uses the same built bytes. Linux smoke/upgrade uses Xvfb and empty network
-namespaces; Windows uses an interactive desktop and outbound firewall rules;
-macOS uses the logged-in session and verifies the application seal. Performance
+namespaces; Windows uses an interactive desktop and outbound firewall rules. Performance
 runs in isolation from the other probes. All builds and all six checks feed
 **CI gate**.
 
 Validation records, logs, captures and archive checksums remain in
-`package-evidence-<os>-<check>` for 90 days, including failed-step output. When enabled, the
-macOS smoke leg also uploads the intact archive and `SHA256SUMS` as
-`macos-standalone-bundle` for seven days for native-panel acceptance. It appears
-once smoke passes, before upgrade and performance finish, so use it only from a run
-whose **CI gate** passed. These are CI artifacts, not release publications.
+`package-evidence-<os>-<check>` for 90 days, including failed-step output. These are CI artifacts, not release publications.
 
 Upgrade/restore still exercises copied-data upgrade, restart, closed-app restore,
 reopen, rollback and roll-forward using the pinned release and disposable data
@@ -380,8 +273,8 @@ See [CI design](../ci.md) for measurements and the improvement plan.
 
 ## Extending packaging
 
-Extend, do not fork: add a runner to the matrix with its `bundle` name and its
-display/runtime steps; adapt `bundle_path`, `executable_path`, `manifest_path`,
+Extend, do not fork: add a runner to the matrix and its
+display/runtime steps; adapt `executable_path`,
 `pyinstaller_args`, `archive_name`, `make_archive` and `network_isolation` in
 `scripts/package_bundle.py`; keep `requirements-package.txt` as the single
 bundling dependency list, with platform markers if a tool is OS-specific. The
@@ -389,12 +282,11 @@ launcher contract (explicit `--database`, `--smoke-check`) is unchanged.
 
 ## Limitations and evidence
 
-See the recorded Linux, Windows and macOS runs and pending manual acceptance below. Not established
+See the recorded runs and pending manual acceptance below. Not established
 by these tickets:
-Windows 11 desktop editions, Linux distributions and macOS versions other than the recorded
-ones, Intel Macs, the glibc compatibility matrix, Gatekeeper approval of a
-quarantined download, performance on designated workstations (measured on the hosted runners and one local Linux machine: [performance.md](performance.md)), human
-operator acceptance, Developer ID signing, notarization, installers, auto-update
+Windows 11 desktop editions, Linux distributions other than the recorded
+ones, the glibc compatibility matrix, performance on designated workstations (measured on the hosted runners and one local Linux machine: [performance.md](performance.md)), human
+operator acceptance, installers, auto-update
 and release publication.
 
 ## Recorded Linux evidence
@@ -531,6 +423,8 @@ gaps, see [signoff.md](signoff.md#operator-sign-off-record); retirement is #58).
 its own CI result must be checked on PR #78 before completion.
 
 ## Recorded macOS evidence
+
+> History only: macOS is no longer supported or built.
 
 Recorded 2026-10-21 by the successful
 [`package-smoke (macos-15)` job](https://github.com/theozex4ever/InvSys/actions/runs/39539186064/job/119022829801).

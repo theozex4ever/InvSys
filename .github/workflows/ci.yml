@@ -148,8 +148,6 @@ jobs:
           # at the minimum supported Python.
           - os: windows-2025
             python: "3.12"
-          # macOS legs are paused (slow, hosted-runner capacity queues); the
-          # macOS-only steps below stay in place for re-enabling.
     env:
       QT_QPA_PLATFORM: offscreen
       # Coverage is measured on one leg only. Python 3.14 traces branches with
@@ -384,7 +382,6 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-          # macOS (macos-15, Apple silicon) is paused; see python-tests.
           - os: windows-2025
     steps:
       - name: Check out source
@@ -468,15 +465,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS (macos-15, bundle invsys-desktop.app) is paused; its steps remain.
         os: [ubuntu-24.04, windows-2025]
         check: [smoke, upgrade, performance]
-        # Includes augment every check on the matching OS.
-        include:
-          - os: ubuntu-24.04
-            bundle: invsys-desktop
-          - os: windows-2025
-            bundle: invsys-desktop
     env:
       QTWEBENGINE_CHROMIUM_FLAGS: --force-prefers-reduced-motion
     steps:
@@ -524,13 +514,11 @@ jobs:
       # Smoke the installed archive, including its symlinks and executable modes,
       # rather than only the directory PyInstaller left behind.
       - name: Extract standalone archive
-        if: runner.os != 'Windows'
-        env:
-          BUNDLE: ${{ matrix.bundle }}
+        if: runner.os == 'Linux'
         run: |
           mkdir -p "$RUNNER_TEMP/bundle-installed"
           tar -xzf "$RUNNER_TEMP"/bundle-dist/invsys-desktop-*.tar.gz -C "$RUNNER_TEMP/bundle-installed"
-          test -d "$RUNNER_TEMP/bundle-installed/$BUNDLE"
+          test -d "$RUNNER_TEMP/bundle-installed/invsys-desktop"
           python - <<'PY'
           import hashlib
           import os
@@ -571,21 +559,6 @@ jobs:
           --isolate-network
           2>&1 | tee "$RUNNER_TEMP/package-smoke.log"
 
-      # The runner's logged-in session is the display. macOS has no unprivileged
-      # network namespace, so offline rests on the smoke's file:// and
-      # no-HTTP-server checks there (see docs/frontend/packaging.md).
-      - name: Package smoke (macOS)
-        if: matrix.check == 'smoke' && runner.os == 'macOS'
-        env:
-          BUNDLE: ${{ matrix.bundle }}
-        run: >-
-          python scripts/package_bundle.py smoke
-          --bundle "$RUNNER_TEMP/bundle-installed/$BUNDLE"
-          --assets frontend/dist
-          --workdir "$RUNNER_TEMP/invsys-package-smoke"
-          --evidence "$RUNNER_TEMP/package-evidence.json"
-          2>&1 | tee "$RUNNER_TEMP/package-smoke.log"
-
       - name: Package smoke
         if: matrix.check == 'smoke' && runner.os == 'Windows'
         run: >-
@@ -612,18 +585,6 @@ jobs:
           --isolate-network
           2>&1 | tee "$RUNNER_TEMP/upgrade-rehearsal.log"
 
-      - name: Upgrade and restore rehearsal (macOS)
-        if: matrix.check == 'upgrade' && runner.os == 'macOS'
-        env:
-          BUNDLE: ${{ matrix.bundle }}
-        run: >-
-          python scripts/upgrade_rehearsal.py rehearse
-          --bundle "$RUNNER_TEMP/bundle-installed/$BUNDLE"
-          --assets frontend/dist
-          --workdir "$RUNNER_TEMP/invsys-upgrade-rehearsal"
-          --evidence "$RUNNER_TEMP/upgrade-evidence.json"
-          2>&1 | tee "$RUNNER_TEMP/upgrade-rehearsal.log"
-
       - name: Upgrade and restore rehearsal (Windows)
         if: matrix.check == 'upgrade' && runner.os == 'Windows'
         run: >-
@@ -648,17 +609,6 @@ jobs:
           --evidence "$RUNNER_TEMP/perf-evidence.json"
           2>&1 | tee "$RUNNER_TEMP/package-perf.log"
 
-      - name: Package performance (macOS)
-        if: matrix.check == 'performance' && runner.os == 'macOS'
-        env:
-          BUNDLE: ${{ matrix.bundle }}
-        run: >-
-          python scripts/package_perf.py run
-          --bundle "$RUNNER_TEMP/bundle-installed/$BUNDLE"
-          --workdir "$RUNNER_TEMP/invsys-package-perf"
-          --evidence "$RUNNER_TEMP/perf-evidence.json"
-          2>&1 | tee "$RUNNER_TEMP/package-perf.log"
-
       - name: Package performance (Windows)
         if: matrix.check == 'performance' && runner.os == 'Windows'
         run: >-
@@ -676,7 +626,7 @@ jobs:
           {
             echo "### Package smoke (${RUNNER_OS})"
             echo '```json'
-            python -c "import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k: d.get(k) for k in ('result','machine','network_isolated','network_isolation','application_seal')}, indent=2))" "$RUNNER_TEMP/package-evidence.json"
+            python -c "import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k: d.get(k) for k in ('result','machine','network_isolated','network_isolation')}, indent=2))" "$RUNNER_TEMP/package-evidence.json"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -696,24 +646,10 @@ jobs:
             ${{ runner.temp }}/package-perf.log
             ${{ runner.temp }}/bundle-dist/SHA256SUMS
             ${{ runner.temp }}/bundle-installed/invsys-desktop/bundle-manifest.json
-            ${{ runner.temp }}/bundle-installed/invsys-desktop.app/Contents/Resources/bundle-manifest.json
             ${{ runner.temp }}/invsys-package-smoke/inventory/smoke-captures/
             ${{ runner.temp }}/invsys-package-smoke/inventory/logs/
           retention-days: 90
           if-no-files-found: warn
-
-      # A CI artifact for native-panel acceptance, not a published release.
-      # Keep the tar intact: uploading the .app directly would lose its symlinks/modes.
-      - name: Upload macOS acceptance bundle
-        if: matrix.check == 'smoke' && runner.os == 'macOS'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: macos-standalone-bundle
-          path: |
-            ${{ runner.temp }}/bundle-dist/*.tar.gz
-            ${{ runner.temp }}/bundle-dist/SHA256SUMS
-          retention-days: 7
-          if-no-files-found: error
 
   dependency-audit:
     name: Dependency audit

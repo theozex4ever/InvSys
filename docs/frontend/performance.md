@@ -100,7 +100,7 @@ keeps the window open after the result is written so a DevTools client can trace
 
 ## CI
 
-The `package-smoke` job (`ubuntu-24.04`, `windows-2025`, `macos-15`) runs the
+The `package-smoke` job (`ubuntu-24.04`, `windows-2025`) runs the
 performance check on a separate runner, using the same archive as smoke and
 upgrade validation, and fails if any
 measured repeat is over its limit. These are **shared virtual machines**: timings are

@@ -98,7 +98,7 @@ sign-off for later observable changes was given on 2026-12-23
 
 Performance with large catalogs, histories, and BOMs; screen-reader and contrast
 review; failure cases (database errors, missing files, failed imports, bridge
-errors, stale state); macOS native file-operation acceptance and installers; human operator
+errors, stale state); installers; human operator
 acceptance. The human review and acceptance items have no recorded observation; the owner
 accepted that gap in the blanket #57 sign-off of 2026-11-05 ([signoff.md](signoff.md)), and
 later changes up to `991778e` in the #58 sign-off of 2026-12-23

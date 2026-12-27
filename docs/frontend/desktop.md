@@ -139,15 +139,15 @@ brings `app.js` to 34,051 B.
 
 ## Standalone bundle
 
-Repeatable offline Linux, Windows and macOS bundles (PyInstaller one-directory, a `.app`
-on macOS, exact built assets, Qt WebEngine) are built and smoke-tested with
+Repeatable offline Linux and Windows bundles (PyInstaller one-directory, exact built
+assets, Qt WebEngine) are built and smoke-tested with
 `scripts/package_bundle.py`; see
 [standalone offline bundle](packaging.md) for build, install, prerequisites, data
 selection, readable failures, the twice-run package smoke, CI and recorded
 evidence. Packaged launch requires `--database` explicitly, so it cannot silently
 open an inventory file inside a bundle or temporary extraction directory. `--assets`
 overrides the built asset directory for local review; it is not needed for bundled
-assets. Installers, Developer ID signing, notarization and release publication remain
+assets. Installers and release publication remain
 outstanding.
 
 ## Scope and contract
@@ -178,8 +178,8 @@ Deferred workflows are identified in the shell and drawer (see
 History record using its existing database transaction ID.
 
 Keyboard destinations are Ctrl+1 Dashboard,
-2 Parts, 3 BOM, 4 Receive, 5 Ship, 6 Move, 7 History, 8 Settings and 9 Adjust (Cmd on
-macOS). Ctrl+K opens Parts search. Shortcuts work from any field, are ignored while
+2 Parts, 3 BOM, 4 Receive, 5 Ship, 6 Move, 7 History, 8 Settings and 9 Adjust.
+Ctrl+K opens Parts search. Shortcuts work from any field, are ignored while
 a dialog is open, and keep drafts, filters and selections like the sidebar. After
 the page loads they focus its primary input: the first Needs-attention Part, catalog
 search, BOM parent, the Part of Receive/Ship/Move/Adjust, History search, or the page
@@ -564,12 +564,11 @@ There is no location administration (the retired application had none either).
 Backup restoration requires closing the app as described above.
 Global search is part search only.
 
-Not yet validated: installers on any platform (Linux/Windows/macOS automated package
+Not yet validated: installers on any platform (Linux/Windows automated package
 evidence: [packaging](packaging.md)) and release hardening. No human screen-reader review,
 human operator observation or designated-workstation timing is recorded; the repository
 owner accepted that gap in the blanket #57 sign-off of 2026-11-05 ([sign-off](signoff.md)).
-macOS Cocoa-panel/Finder operations rest on the owner's #54 statement alone, on an
-unidentified build, and on that blanket sign-off. The native smoke is
+The native smoke is
 scripted desktop acceptance, including a rendered contrast/name audit, not an
 exhaustive accessibility review (see the [accessibility record](acceptance.md#accessibility-review-record)). Mutation
 reconciliation is operator-assisted, without durable request deduplication.
