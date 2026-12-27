@@ -226,7 +226,7 @@ ${req ? `${pair('Required across all paths', req.quantity_required)}${pair('Shor
   document.addEventListener('pointerup', endDrag);
   document.addEventListener('pointercancel', endDrag);
   document.addEventListener('wheel', event => {
-    if (!(event.ctrlKey || event.metaKey) || !(event.target as HTMLElement).closest?.('#bomx-viewport')) return;
+    if (!event.ctrlKey || !(event.target as HTMLElement).closest?.('#bomx-viewport')) return;
     event.preventDefault();
     const box = viewport()!.getBoundingClientRect();
     zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - box.left, event.clientY - box.top);

@@ -33,12 +33,8 @@ skip. A failed build fails that OS's legs while the other OSes still validate. T
 full test matrix, coverage floor, native scenarios, network isolation, security
 checks and performance limits remain enforced on every change.
 
-**macOS is paused.** The macOS test, package build and package validation legs
-were removed from the matrices: they were the slowest legs and often queued for
-a hosted runner until cancelled. The macOS-only workflow steps stay in place, so
-restoring the `macos-15` matrix entries re-enables them. Until then no change is
-validated on macOS, and the recorded macOS evidence in
-[packaging](frontend/packaging.md) describes older commits only.
+**macOS is not supported.** Nothing is built or tested there. The recorded macOS
+evidence in [packaging](frontend/packaging.md) describes older commits only.
 
 Archives expire after a day and **Re-run failed jobs** does not rebuild them, so a
 validation leg re-run later fails at its download; use **Re-run all jobs** then.
@@ -51,8 +47,7 @@ repository is public; [standard GitHub-hosted runners are free](https://docs.git
 No larger runners, external providers, paid cache services or account settings
 are required. Transport archives expire after one day and use no extra zip
 compression because their payloads are already compressed. Build logs remain for
-14 days; validation evidence remains for 90 days. The macOS acceptance archive
-(seven days) is not produced while macOS is paused.
+14 days; validation evidence remains for 90 days.
 
 Baseline: [successful run 41209837250](https://github.com/theozex4ever/InvSys/actions/runs/41209837250),
 before this change. These are observed step seconds, excluding queues and setup,
@@ -114,14 +109,14 @@ local-check workflow, so no hooks are installed.
 | **Coverage floor** (85 % branch) | coverage drops below the floor | A ratchet: raise it as coverage grows, never lower it to pass. Measured on the Ubuntu 3.14 leg only, where `sys.monitoring` makes branch tracing cheap; under the older Pythons' tracer it roughly doubled each leg's runtime. |
 | **Per-test timeout** (60 s) | a hung Qt event loop | Fails one test fast instead of burning the 20-minute job. |
 | **Hermetic tests** | the run writes anything into the checkout | Tests once created `data/inventory.db`, the *operational* database path. `INVSYS_HOME` now points them at a throwaway directory. |
-| **OS matrix** | Windows-only failures (macOS paused, see above) | It is a desktop app; operators are unlikely to run Ubuntu. |
+| **OS matrix** | Windows-only failures | It is a desktop app; operators are unlikely to run Ubuntu. |
 | **npm ci --ignore-scripts** + `npm audit signatures` | install hooks, unsigned or tampered packages | No dependency code runs during install. |
 | **Strict tsc** | type errors incl. unchecked indexing, inexact optionals | `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and friends. Page code and Node-run code (tests, Vite config) are separate programs, so neither sees the other's globals. |
 | **node:test** (`npm test`) | a Mutation recovery rule breaks: what locks, what counts as a rejection, what unlocks | The lock that stops a repeated stock submission is a pure module, so every phase is tested without a browser. |
 | **check-dist** | missing/empty assets, any network URL, gzipped size over budget, module scripts | The desktop shell loads `file://` with no server: a CDN link or `type="module"` would break offline use. |
 | **Reproducible build** | two builds of one commit differ | Cheap proof the artifact depends only on the source and lockfile. |
 | **Desktop E2E** | any step of the native smoke | Real pywebview + Qt WebEngine against the *exact* bytes the frontend job built: receipts, shipments, BOM review, reconciliation after lost responses, both themes, four viewports, keyboard focus, restart persistence, a startup backup on the second launch. Screenshots are uploaded. |
-| **Package smoke** (Ubuntu 24.04, Windows 2025; macOS 15 paused) | the frozen bundle differs from the built assets, a startup failure is unreadable, either native run fails, the second run takes no startup backup, a run touches a default data path or (Linux/Windows) the network, the macOS application's seal is broken | The bundle is what operators install, so it is built from the hash-locked `requirements-package.lock.txt` and the exact `frontend-dist` bytes, then run twice: under Xvfb in an empty network namespace on Linux, from the extracted zip behind outbound firewall rules on Windows, in the runner's desktop session as an ad-hoc-signed `.app` on macOS. Evidence is uploaded. Separate legs rehearse the upgrade and measure the approved performance envelope on the same archive (a measured repeat over 2 s / 5 s / 10 s fails it; hosted VMs are noisy, so read `perf-evidence.json` before blaming a change). See [packaging](frontend/packaging.md) and [performance](frontend/performance.md). |
+| **Package smoke** (Ubuntu 24.04, Windows 2025) | the frozen bundle differs from the built assets, a startup failure is unreadable, either native run fails, the second run takes no startup backup, a run touches a default data path or the network | The bundle is what operators install, so it is built from the hash-locked `requirements-package.lock.txt` and the exact `frontend-dist` bytes, then run twice: under Xvfb in an empty network namespace on Linux, and from the extracted zip behind outbound firewall rules on Windows. Evidence is uploaded. Separate legs rehearse the upgrade and measure the approved performance envelope on the same archive (a measured repeat over 2 s / 5 s / 10 s fails it; hosted VMs are noisy, so read `perf-evidence.json` before blaming a change). See [packaging](frontend/packaging.md) and [performance](frontend/performance.md). |
 | **pip-audit / npm audit** | a known vulnerability anywhere in the locked trees | Full-tree view, also on the weekly schedule. |
 | **Dependency review** | a PR *adds* a vulnerable dependency | Diff view with OpenSSF Scorecard data for new packages. |
 | **actionlint** | invalid workflow syntax, expressions, shell bugs | Workflows are code. |
@@ -138,8 +133,8 @@ local-check workflow, so no hooks are installed.
 - **`persist-credentials: false`** on every checkout, so later steps cannot
   reuse the token from `.git/config`.
 - **Hash-locked Python.** `requirements.lock.txt` and `requirements-ci.lock.txt`
-  pin every transitive dependency with sha256 hashes for Linux, Windows and
-  macOS (`uv pip compile --universal`). CI installs with `--require-hashes`, so
+  pin every transitive dependency with sha256 hashes for Linux and
+  Windows (`uv pip compile --universal`). CI installs with `--require-hashes`, so
   a re-published wheel fails instead of running.
 - **Separate tool environment.** Linters and auditors come from
   `requirements-ci.txt`, isolated from the application's dependency tree.

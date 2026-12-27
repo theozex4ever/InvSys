@@ -73,8 +73,8 @@ passed its package smoke and the upgrade rehearsal (see [evidence](#evidence)).
 3. **Keep the last known-good artifact**: leave the old bundle where it is (or
    archive it) and write its name and SHA-256 down. Do not delete it.
 4. **Install the accepted bundle** by extracting its archive into a **new** folder
-   ([Linux](packaging.md#install-and-run-linux), [Windows](packaging.md#install-and-run-windows),
-   [macOS](packaging.md#install-and-run-macos)). Check the archive's SHA-256 against
+   ([Linux](packaging.md#install-and-run-linux), [Windows](packaging.md#install-and-run-windows)).
+   Check the archive's SHA-256 against
    the build record first. Never extract over the old one.
 5. **Select the existing inventory explicitly**: launch with `--database <path to
    the operational inventory.db>`. A bundle refuses to start without it, and nothing
@@ -106,7 +106,7 @@ backup exist only in the displaced file, so restoring is always followed by
    and shipment the restore is about to remove from the live inventory.
 2. **Close every InvSys program.** On Windows a program that still holds the file makes
    step 4 fail with a "being used by another process" error, which is the safe
-   outcome. Linux and macOS do **not** stop you from replacing a file a running
+   outcome. Linux does **not** stop you from replacing a file a running
    program has open: confirm the application is closed yourself.
 3. **Choose the backup** in the selected inventory's `backups/` folder. A startup
    backup is the inventory as it was before that launch; a manual backup is as it was
@@ -128,7 +128,7 @@ sidecars) aside, and move the displaced files back together.
 
 The rehearsal's restore helper follows exactly these steps and is run against each
 failure below on every platform where the situation can occur (the read-only folder
-applies on Linux and macOS, a program holding the file open on Windows; a full disk
+applies on Linux, a program holding the file open on Windows; a full disk
 is simulated by an injected error, and failing to put the files back is covered by a
 unit test rather than the native rehearsal); it checks the database is byte-for-byte
 unchanged afterwards. The messages are the helper's; doing the steps by hand, the same

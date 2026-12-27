@@ -70,5 +70,4 @@ def test_slow_folder_navigation_finishes_inside_the_folder_ui_wait(tmp_path, mon
     assert timeouts[2] == pytest.approx(0.8)
     assert probe.opened_folders == [tmp_path]
     assert json.loads(evidence.read_text())[0]["closed_after_probe"] is True
-    for platform in ("linux", "darwin"):
-        assert desktop_smoke_windows.folder_wait_seconds(platform) == 20
+    assert desktop_smoke_windows.folder_wait_seconds("linux") == 20

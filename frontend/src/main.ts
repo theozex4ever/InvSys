@@ -101,7 +101,7 @@ const destinations: Page[] = ['dashboard', 'parts', 'bom', 'receive', 'ship', 'm
 const primaryInputs: Partial<Record<Page, string>> = { dashboard: '#dashboard-data .attention-row [data-part]', parts: '#query', bom: '#bom-parent', receive: '#receive-part_number', ship: '#ship-part_number', move: '#move-part_number', adjust: '#adjust-part_number', history: '#history-query' };
 destinations.forEach((name, index) => {
   const button = $(`.nav-button[data-page="${name}"]`);
-  button.setAttribute('aria-keyshortcuts', `Control+${index + 1} Meta+${index + 1}`);
+  button.setAttribute('aria-keyshortcuts', `Control+${index + 1}`);
   button.insertAdjacentHTML('beforeend', `<kbd class="nav-key" aria-hidden="true">Ctrl ${index + 1}</kbd>`);
 });
 function focusPrimary(target: Page) {
@@ -285,7 +285,7 @@ $('#operator').addEventListener('input', () => { stock.operatorChanged(); move.o
 // Select the kept query so typing replaces it.
 $('#global-search').onclick = () => { navigate('parts'); $('#query').focus(); $<HTMLInputElement>('#query').select(); };
 document.addEventListener('keydown', event => {
-  if (!(event.ctrlKey || event.metaKey) || event.altKey || document.querySelector('dialog[open]')) return;
+  if (!event.ctrlKey || event.altKey || document.querySelector('dialog[open]')) return;
   if (event.key.toLowerCase() === 'k') { event.preventDefault(); $('#global-search').click(); return; }
   // Synthetic native key events may lack a physical code; fall back to the typed digit.
   const digit = /^(?:Digit|Numpad)([1-9])$/.exec(event.code)?.[1] ?? (/^[1-9]$/.test(event.key) ? event.key : '');

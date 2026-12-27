@@ -41,11 +41,10 @@ def patch_popen(monkeypatch, process: FakeProcess | None = None, error: OSError 
     return commands
 
 
-def test_linux_and_macos_open_the_folder_with_the_platform_opener(monkeypatch, tmp_path):
+def test_linux_opens_the_folder_with_the_platform_opener(monkeypatch, tmp_path):
     commands = patch_popen(monkeypatch, FakeProcess(0))
     open_with_system(tmp_path, platform="linux")
-    open_with_system(tmp_path, platform="darwin")
-    assert commands == [["xdg-open", str(tmp_path)], ["open", str(tmp_path)]]
+    assert commands == [["xdg-open", str(tmp_path)]]
 
 
 def test_opener_failure_is_reported_instead_of_ignored(monkeypatch, tmp_path):

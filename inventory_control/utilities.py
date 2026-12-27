@@ -46,17 +46,13 @@ class DesktopHost(Protocol):
         """Ask the operator for one existing file; None means the dialog was cancelled."""
 
 
-def _open_command(path: Path, platform: str) -> list[str]:
-    return ["open" if platform == "darwin" else "xdg-open", str(path)]
-
-
 def open_with_system(path: Path, platform: str = sys.platform) -> None:
     if platform == "win32":
         os.startfile(path)  # type: ignore[attr-defined,unused-ignore]  # noqa: S606  # Windows-only API; path comes from the launch context, never operator input
         return
     # Fixed opener binary plus a path derived from the launch context, no shell.
     process = subprocess.Popen(  # noqa: S603
-        _open_command(path, platform),
+        ["xdg-open", str(path)],  # noqa: S607  # resolved from PATH like any desktop program
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
